@@ -1,0 +1,29 @@
+[step8 22:06:40] repeat 1/5 xgb (a) 94.1 FPR 56.7% (b) 8.6 FPR 0.68%
+[step8 22:06:45] repeat 1/5 lgbm (a) 86.9 FPR 23.9% (b) 18.1 FPR 0.42%
+[step8 22:06:50] repeat 1/5 rf (a) 88.5 FPR 26.8% (b) 11.3 FPR 0.75%
+[step8 22:06:58] repeat 1/5 ens (a) 93.3 FPR 52.9% (b) 12.5 FPR 0.57%
+[step8 22:10:35] repeat 2/5 xgb (a) 93.9 FPR 52.6% (b) 3.9 FPR 0.44%
+[step8 22:10:40] repeat 2/5 lgbm (a) 86.6 FPR 19.2% (b) 24.9 FPR 0.43%
+[step8 22:10:46] repeat 2/5 rf (a) 87.3 FPR 20.4% (b) 13.3 FPR 0.79%
+[step8 22:10:54] repeat 2/5 ens (a) 93.1 FPR 49.1% (b) 17.5 FPR 0.59%
+[step8 22:14:22] repeat 3/5 xgb (a) 91.1 FPR 53.5% (b) 10.6 FPR 0.55%
+[step8 22:14:27] repeat 3/5 lgbm (a) 85.9 FPR 19.9% (b) 12.0 FPR 0.56%
+[step8 22:14:34] repeat 3/5 rf (a) 88.5 FPR 27.9% (b) 10.9 FPR 0.86%
+[step8 22:14:41] repeat 3/5 ens (a) 92.8 FPR 51.2% (b) 13.5 FPR 0.63%
+[step8 22:18:12] repeat 4/5 xgb (a) 92.3 FPR 51.3% (b) 5.6 FPR 0.50%
+[step8 22:18:17] repeat 4/5 lgbm (a) 86.2 FPR 19.7% (b) 16.5 FPR 0.51%
+[step8 22:18:23] repeat 4/5 rf (a) 84.8 FPR 18.5% (b) 9.9 FPR 0.88%
+[step8 22:18:30] repeat 4/5 ens (a) 93.1 FPR 49.4% (b) 12.4 FPR 0.64%
+[step8 22:22:12] repeat 5/5 xgb (a) 93.3 FPR 51.4% (b) 0.7 FPR 1.09%
+[step8 22:22:16] repeat 5/5 lgbm (a) 86.6 FPR 17.2% (b) 4.9 FPR 0.91%
+[step8 22:22:22] repeat 5/5 rf (a) 87.9 FPR 23.7% (b) 0.0 FPR 0.00%
+[step8 22:22:30] repeat 5/5 ens (a) 93.0 FPR 48.3% (b) 3.9 FPR 0.73%
+
+STEP 8 - BurST-ADMA (outside data, 18 features), per-attack recall:
+  xgb   (b) 5.9 +- 3.9% at 0.65% false alarms | (a) VEYRA alarm level: 92.9% at 53.1% false alarms
+  lgbm  (b) 15.3 +- 7.4% at 0.57% false alarms | (a) VEYRA alarm level: 86.5% at 20.0% false alarms
+  rf    (b) 9.1 +- 5.2% at 0.66% false alarms | (a) VEYRA alarm level: 87.4% at 23.5% false alarms
+  ens   (b) 11.9 +- 5.0% at 0.63% false alarms | (a) VEYRA alarm level: 93.1% at 50.2% false alarms
+
+Confirmation (protocol 6.5): LightGBM - Combined on BurST = +3.35 points (no review trigger on BurST).
+Done. Send results/step8_burst.json to the coordinator.

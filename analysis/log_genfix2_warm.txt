@@ -1,0 +1,24 @@
+  calibration route0 (VEYRA seeds 1-6): robust rsu[0] 402 m, rsu[1] 506 m, rsu[2] 329 m | naive p99.5 rsu[0] 339 m, rsu[1] 856 m, rsu[2] 1966 m  (343028 readings, labels unused)
+  calibration trainmix (TR seeds 21-23): robust rsu[0] 394 m, rsu[1] 507 m, rsu[2] 410 m | naive p99.5 rsu[0] 1304 m, rsu[1] 492 m, rsu[2] 362 m  (51766 readings, labels unused)
+  calibration dev confirmation roads (CF seed 16): robust rsu[1] 516 m, rsu[2] 598 m | naive p99.5 rsu[1] 433 m, rsu[2] 533 m  (2418 readings, labels unused)
+  calibration Step-5 Dense (seed 11): robust rsu[0] 404 m, rsu[1] 500 m, rsu[2] 328 m | naive p99.5 rsu[0] 340 m, rsu[1] 917 m, rsu[2] 733 m  (14463 readings, labels unused)
+  calibration Step-5 Routes (seed 11): robust rsu[0] 470 m, rsu[1] 482 m, rsu[2] 387 m | naive p99.5 rsu[0] 403 m, rsu[1] 486 m, rsu[2] 363 m  (3695 readings, labels unused)
+[genfix2c 10:47:01] A cap at 1 km + gap + warm-up repeat 1/5 dev FPR 1.49 dev recall 83.14 | known 94.93
+[genfix2c 10:47:18] A cap at 1 km + gap + warm-up repeat 2/5 dev FPR 1.55 dev recall 83.4 | known 94.87
+[genfix2c 10:47:35] A cap at 1 km + gap + warm-up repeat 3/5 dev FPR 1.61 dev recall 83.14 | known 94.86
+[genfix2c 10:47:52] A cap at 1 km + gap + warm-up repeat 4/5 dev FPR 1.41 dev recall 83.2 | known 94.87
+[genfix2c 10:48:09] A cap at 1 km + gap + warm-up repeat 5/5 dev FPR 1.38 dev recall 83.0 | known 94.86
+[genfix2c 10:48:26] B drop rcv_ratio + gap + warm-up repeat 1/5 dev FPR 1.56 dev recall 83.29 | known 94.87
+[genfix2c 10:48:43] B drop rcv_ratio + gap + warm-up repeat 2/5 dev FPR 1.6 dev recall 83.05 | known 94.83
+[genfix2c 10:49:00] B drop rcv_ratio + gap + warm-up repeat 3/5 dev FPR 1.71 dev recall 83.29 | known 94.91
+[genfix2c 10:49:17] B drop rcv_ratio + gap + warm-up repeat 4/5 dev FPR 1.44 dev recall 83.0 | known 94.85
+[genfix2c 10:49:35] B drop rcv_ratio + gap + warm-up repeat 5/5 dev FPR 1.65 dev recall 83.29 | known 94.83
+# Generalisation fix round 2c - gap-aware features + warm-up rule (development set)
+
+| Variant | Dev roads: honest false alarms | of which >450 m | ≤450 m | Dev roads: caught | Known attacks caught | Manoeuvre FA | Subtle (C) | Step-5 routes FA | Dense FA |
+|---|---|---|---|---|---|---|---|---|---|
+| A cap at 1 km + gap + warm-up | 1.49% | 0.60% | 1.63% | 83.18% | 94.88% | 1.53% | 82.89% | 2.32% | 0.69% |
+| B drop rcv_ratio + gap + warm-up | 1.59% | 0.63% | 1.74% | 83.19% | 94.86% | 1.53% | 83.09% | 2.41% | 0.70% |
+
+Eligible (known recall >= 98% and >= V0 - 0.5): {'A cap at 1 km + gap + warm-up': False, 'B drop rcv_ratio + gap + warm-up': False}
+Winner: **None**, backup: **None**

@@ -1,0 +1,38 @@
+TR-: 86205 readings, 55 runs, seeds [np.int64(21), np.int64(22), np.int64(23), np.int64(24), np.int64(25)], attack share 22.0%
+CF-: 13105 readings, 10 runs, seeds [np.int64(16), np.int64(17), np.int64(18), np.int64(19), np.int64(20)], attack share 14.0%
+[genfix 13:58:35] baseline repeat 1/5 confirm FPR 38.43 recall 99.29 | VEYRA test 98.96
+[genfix 13:58:54] baseline repeat 2/5 confirm FPR 39.77 recall 99.01 | VEYRA test 98.98
+[genfix 13:59:12] baseline repeat 3/5 confirm FPR 38.72 recall 99.6 | VEYRA test 98.99
+[genfix 13:59:32] baseline repeat 4/5 confirm FPR 39.25 recall 99.33 | VEYRA test 98.98
+[genfix 13:59:52] baseline repeat 5/5 confirm FPR 39.38 recall 99.31 | VEYRA test 98.97
+[genfix 14:00:12] candidate repeat 1/5 confirm FPR 23.07 recall 97.91 | VEYRA test 98.7
+[genfix 14:00:32] candidate repeat 2/5 confirm FPR 22.56 recall 97.86 | VEYRA test 98.58
+[genfix 14:00:52] candidate repeat 3/5 confirm FPR 22.69 recall 98.08 | VEYRA test 98.67
+[genfix 14:01:11] candidate repeat 4/5 confirm FPR 22.97 recall 97.86 | VEYRA test 98.72
+[genfix 14:01:30] candidate repeat 5/5 confirm FPR 22.25 recall 97.43 | VEYRA test 98.58
+[genfix 14:01:51] 22 features + TR repeat 1/5 confirm FPR 26.47 recall 98.47 | VEYRA test 98.82
+[genfix 14:02:13] 22 features + TR repeat 2/5 confirm FPR 26.5 recall 98.25 | VEYRA test 98.77
+[genfix 14:02:35] 22 features + TR repeat 3/5 confirm FPR 25.73 recall 98.21 | VEYRA test 98.81
+[genfix 14:02:55] 22 features + TR repeat 4/5 confirm FPR 25.58 recall 97.76 | VEYRA test 98.86
+[genfix 14:03:16] 22 features + TR repeat 5/5 confirm FPR 25.71 recall 98.58 | VEYRA test 98.73
+[genfix 14:03:34] 20 features, old data repeat 1/5 confirm FPR 33.88 recall 98.38 | VEYRA test 98.82
+[genfix 14:03:51] 20 features, old data repeat 2/5 confirm FPR 34.06 recall 98.38 | VEYRA test 98.74
+[genfix 14:04:10] 20 features, old data repeat 3/5 confirm FPR 33.58 recall 98.09 | VEYRA test 98.79
+[genfix 14:04:28] 20 features, old data repeat 4/5 confirm FPR 34.69 recall 98.57 | VEYRA test 98.78
+[genfix 14:04:46] 20 features, old data repeat 5/5 confirm FPR 33.81 recall 98.42 | VEYRA test 98.78
+# Generalisation fix - results
+
+| Variant | Unseen routes: honest false alarms | Unseen routes: caught | Known attacks caught | Honest FPR (old route) | Manoeuvre false alarms | Subtle (C) | Dev routes FPR | Dense FPR |
+|---|---|---|---|---|---|---|---|---|
+| baseline | 39.11% | 99.31% | 98.98% | 1.01% | 2.33% | 86.89% | 22.24% | 1.16% |
+| candidate | 22.71% | 97.83% | 98.65% | 0.62% | 1.60% | 85.53% | 5.02% | 0.96% |
+| 22 features + TR | 26.00% | 98.25% | 98.80% | 0.56% | 1.45% | 84.40% | 6.91% | 0.72% |
+| 20 features, old data | 34.00% | 98.36% | 98.78% | 0.97% | 2.61% | 87.23% | 12.08% | 1.39% |
+
+**Success criteria (candidate):**
+- 1 confirm honest false alarms <= 2%: **FAIL**
+- 2 confirm recall >= 98%: **FAIL**
+- 3 VEYRA recall >= 98% and >= baseline - 0.5: **PASS**
+- 4 manoeuvre false alarms <= 3%: **PASS**
+
+Overall: **NOT ALL PASS**

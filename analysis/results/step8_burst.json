@@ -1,0 +1,933 @@
+{
+ "features": [
+  "spd_mismatch",
+  "spd_mismatch_mean_w10",
+  "acl_mismatch",
+  "implied_acl",
+  "move_hed_diff",
+  "kin_pred_err",
+  "kin_err_mean_w10",
+  "dist_moved",
+  "dt",
+  "spd_std_w",
+  "spd",
+  "acl",
+  "spd_zero_while_moving",
+  "same_as_prev",
+  "spd_repeat_run",
+  "msg_rate_w",
+  "copies_other",
+  "nn_dist"
+ ],
+ "tuned": {
+  "xgb": {
+   "n": 447,
+   "depth": 9,
+   "lr": 0.17660009604300636,
+   "sub": 0.9553581705266707,
+   "col": 0.8104677326000247,
+   "mcw": 4.045211940693326,
+   "lam": 7.836536606262525
+  },
+  "lgbm": {
+   "n": 299,
+   "leaves": 135,
+   "lr": 0.09175569044879545,
+   "sub": 0.7418933821881458,
+   "col": 0.9669162544945972,
+   "mcs": 183,
+   "lam": 1.308914876011731
+  },
+  "rf": {
+   "n": 248,
+   "ms": 0.3320113812082225,
+   "leaf": 2,
+   "mf": "sqrt",
+   "md": 30
+  }
+ },
+ "repeats": {
+  "xgb": [
+   {
+    "repeat": 0,
+    "a_keep_veyra_threshold": {
+     "per_attack": {
+      "constPosition": 0.9976303317535545,
+      "constSpeedOffset+10": 0.999364406779661,
+      "constSpeedOffset-10": 1.0,
+      "randomPosOffset": 0.7914450354609929,
+      "randomPosition": 0.9094430992736078,
+      "randomSpeed": 0.895031660983926,
+      "reversedHeading": 0.9942946058091287
+     },
+     "honest_fpr": 0.5672183398119932,
+     "macro_recall": 0.941029877151553
+    },
+    "b_reset_threshold": {
+     "per_attack": {
+      "constPosition": 0.13222748815165877,
+      "constSpeedOffset+10": 0.000423728813559322,
+      "constSpeedOffset-10": 0.3228180862250263,
+      "randomPosOffset": 0.030585106382978722,
+      "randomPosition": 0.015254237288135594,
+      "randomSpeed": 0.10277642474427667,
+      "reversedHeading": 0.001037344398340249
+     },
+     "honest_fpr": 0.006794517007828231,
+     "fpr_by_entity": {
+      "bike": 0.0003593429158110883,
+      "bus": 0.007962898144907245,
+      "moto": 0.00039154267815191856,
+      "ped": 0.014530048642711438,
+      "pt": 0.005296610169491525,
+      "truck": 0.00231629392971246,
+      "veh": 0.0027410207939508506
+     },
+     "macro_recall": 0.08644605942913938
+    }
+   },
+   {
+    "repeat": 1,
+    "a_keep_veyra_threshold": {
+     "per_attack": {
+      "constPosition": 0.9976303317535545,
+      "constSpeedOffset+10": 0.9976694915254237,
+      "constSpeedOffset-10": 1.0,
+      "randomPosOffset": 0.774822695035461,
+      "randomPosition": 0.8975786924939467,
+      "randomSpeed": 0.9094008767657087,
+      "reversedHeading": 0.9937759336099585
+     },
+     "honest_fpr": 0.5256759521476488,
+     "macro_recall": 0.9386968601691504
+    },
+    "b_reset_threshold": {
+     "per_attack": {
+      "constPosition": 0.0,
+      "constSpeedOffset+10": 0.0,
+      "constSpeedOffset-10": 0.24815983175604628,
+      "randomPosOffset": 0.012632978723404254,
+      "randomPosition": 0.00847457627118644,
+      "randomSpeed": 0.0,
+      "reversedHeading": 0.001037344398340249
+     },
+     "honest_fpr": 0.004404053020921944,
+     "fpr_by_entity": {
+      "bike": 0.0003080082135523614,
+      "bus": 0.0007000350017500875,
+      "moto": 0.0005873140172278779,
+      "ped": 0.01032480778283383,
+      "pt": 0.003707627118644068,
+      "truck": 0.0005591054313099042,
+      "veh": 0.0046313799621928164
+     },
+     "macro_recall": 0.03861496159271103
+    }
+   },
+   {
+    "repeat": 2,
+    "a_keep_veyra_threshold": {
+     "per_attack": {
+      "constPosition": 0.9971563981042654,
+      "constSpeedOffset+10": 0.7991525423728814,
+      "constSpeedOffset-10": 1.0,
+      "randomPosOffset": 0.7701684397163121,
+      "randomPosition": 0.8966101694915254,
+      "randomSpeed": 0.9227959084266927,
+      "reversedHeading": 0.9945539419087137
+     },
+     "honest_fpr": 0.5348286295749928,
+     "macro_recall": 0.9114910571457701
+    },
+    "b_reset_threshold": {
+     "per_attack": {
+      "constPosition": 0.0009478672985781991,
+      "constSpeedOffset+10": 0.012711864406779662,
+      "constSpeedOffset-10": 0.6830704521556257,
+      "randomPosOffset": 0.036125886524822695,
+      "randomPosition": 0.011864406779661017,
+      "randomSpeed": 0.00024354603019970775,
+      "reversedHeading": 0.00025933609958506224
+     },
+     "honest_fpr": 0.005480838600609461,
+     "fpr_by_entity": {
+      "bike": 0.0004106776180698152,
+      "bus": 0.00043752187609380467,
+      "moto": 0.00019577133907595928,
+      "ped": 0.015032166954338616,
+      "pt": 0.001059322033898305,
+      "truck": 0.0003194888178913738,
+      "veh": 0.000945179584120983
+     },
+     "macro_recall": 0.10646047989932172
+    }
+   },
+   {
+    "repeat": 3,
+    "a_keep_veyra_threshold": {
+     "per_attack": {
+      "constPosition": 0.9966824644549763,
+      "constSpeedOffset+10": 0.9180084745762712,
+      "constSpeedOffset-10": 1.0,
+      "randomPosOffset": 0.7624113475177305,
+      "randomPosition": 0.8966101694915254,
+      "randomSpeed": 0.8945445689235265,
+      "reversedHeading": 0.9932572614107884
+     },
+     "honest_fpr": 0.5128406680377736,
+     "macro_recall": 0.9230734694821169
+    },
+    "b_reset_threshold": {
+     "per_attack": {
+      "constPosition": 0.13270142180094788,
+      "constSpeedOffset+10": 0.0,
+      "constSpeedOffset-10": 0.12534174553101998,
+      "randomPosOffset": 0.02726063829787234,
+      "randomPosition": 0.003389830508474576,
+      "randomSpeed": 0.10131514856307842,
+      "reversedHeading": 0.0007780082987551867
+     },
+     "honest_fpr": 0.005039356512937579,
+     "fpr_by_entity": {
+      "bike": 0.0,
+      "bus": 0.0,
+      "moto": 0.0,
+      "ped": 0.014592813431664835,
+      "pt": 0.0,
+      "truck": 7.987220447284345e-05,
+      "veh": 0.0001890359168241966
+     },
+     "macro_recall": 0.055826684714306914
+    }
+   },
+   {
+    "repeat": 4,
+    "a_keep_veyra_threshold": {
+     "per_attack": {
+      "constPosition": 0.9985781990521327,
+      "constSpeedOffset+10": 0.9991525423728813,
+      "constSpeedOffset-10": 1.0,
+      "randomPosOffset": 0.7553191489361702,
+      "randomPosition": 0.8920096852300242,
+      "randomSpeed": 0.8899171943497322,
+      "reversedHeading": 0.9945539419087137
+     },
+     "honest_fpr": 0.5137667036363049,
+     "macro_recall": 0.9327901016928077
+    },
+    "b_reset_threshold": {
+     "per_attack": {
+      "constPosition": 0.0,
+      "constSpeedOffset+10": 0.0,
+      "constSpeedOffset-10": 0.0002103049421661409,
+      "randomPosOffset": 0.04343971631205674,
+      "randomPosition": 0.0,
+      "randomSpeed": 0.0,
+      "reversedHeading": 0.0028526970954356845
+     },
+     "honest_fpr": 0.010929373633828296,
+     "fpr_by_entity": {
+      "bike": 0.0006673511293634497,
+      "bus": 0.012600630031501575,
+      "moto": 0.0029365700861393894,
+      "ped": 0.02108896908834144,
+      "pt": 0.015360169491525424,
+      "truck": 0.004712460063897764,
+      "veh": 0.007844990548204159
+     },
+     "macro_recall": 0.006643245478522651
+    }
+   }
+  ],
+  "lgbm": [
+   {
+    "repeat": 0,
+    "a_keep_veyra_threshold": {
+     "per_attack": {
+      "constPosition": 0.999526066350711,
+      "constSpeedOffset+10": 0.9991525423728813,
+      "constSpeedOffset-10": 1.0,
+      "randomPosOffset": 0.5835549645390071,
+      "randomPosition": 0.7174334140435835,
+      "randomSpeed": 0.8027277155382367,
+      "reversedHeading": 0.9818464730290456
+     },
+     "honest_fpr": 0.23931559508555061,
+     "macro_recall": 0.8691773108390664
+    },
+    "b_reset_threshold": {
+     "per_attack": {
+      "constPosition": 0.13554502369668248,
+      "constSpeedOffset+10": 0.04957627118644068,
+      "constSpeedOffset-10": 0.8145110410094637,
+      "randomPosOffset": 0.07380319148936171,
+      "randomPosition": 0.045036319612590796,
+      "randomSpeed": 0.10180224062347784,
+      "reversedHeading": 0.04771784232365145
+     },
+     "honest_fpr": 0.004199463760781315,
+     "fpr_by_entity": {
+      "bike": 0.0001026694045174538,
+      "bus": 0.001225061253062653,
+      "moto": 0.00019577133907595928,
+      "ped": 0.008253569747371724,
+      "pt": 0.03866525423728814,
+      "truck": 0.0007987220447284345,
+      "veh": 0.002551984877126654
+     },
+     "macro_recall": 0.18114170427738122
+    }
+   },
+   {
+    "repeat": 1,
+    "a_keep_veyra_threshold": {
+     "per_attack": {
+      "constPosition": 0.9990521327014218,
+      "constSpeedOffset+10": 0.9951271186440678,
+      "constSpeedOffset-10": 1.0,
+      "randomPosOffset": 0.5660460992907801,
+      "randomPosition": 0.6973365617433414,
+      "randomSpeed": 0.8246468582562104,
+      "reversedHeading": 0.9810684647302904
+     },
+     "honest_fpr": 0.19236774381117488,
+     "macro_recall": 0.8661824621951588
+    },
+    "b_reset_threshold": {
+     "per_attack": {
+      "constPosition": 0.16635071090047393,
+      "constSpeedOffset+10": 0.03855932203389831,
+      "constSpeedOffset-10": 0.8982124079915877,
+      "randomPosOffset": 0.07424645390070922,
+      "randomPosition": 0.07239709443099274,
+      "randomSpeed": 0.10594252313687287,
+      "reversedHeading": 0.38641078838174275
+     },
+     "honest_fpr": 0.004307142318750067,
+     "fpr_by_entity": {
+      "bike": 0.0002566735112936345,
+      "bus": 0.0021001050052502626,
+      "moto": 0.003523884103367267,
+      "ped": 0.0024792091636591873,
+      "pt": 0.08739406779661017,
+      "truck": 0.0018370607028753993,
+      "veh": 0.008128544423440454
+     },
+     "macro_recall": 0.24887418582518253
+    }
+   },
+   {
+    "repeat": 2,
+    "a_keep_veyra_threshold": {
+     "per_attack": {
+      "constPosition": 0.999526066350711,
+      "constSpeedOffset+10": 0.9046610169491526,
+      "constSpeedOffset-10": 1.0,
+      "randomPosOffset": 0.581781914893617,
+      "randomPosition": 0.6987893462469734,
+      "randomSpeed": 0.8468095470043838,
+      "reversedHeading": 0.9823651452282157
+     },
+     "honest_fpr": 0.198570028750175,
+     "macro_recall": 0.8591332909532933
+    },
+    "b_reset_threshold": {
+     "per_attack": {
+      "constPosition": 0.16540284360189572,
+      "constSpeedOffset+10": 0.0,
+      "constSpeedOffset-10": 0.4302839116719243,
+      "randomPosOffset": 0.03679078014184397,
+      "randomPosition": 0.06004842615012106,
+      "randomSpeed": 0.10228933268387726,
+      "reversedHeading": 0.04304979253112033
+     },
+     "honest_fpr": 0.005566981446984462,
+     "fpr_by_entity": {
+      "bike": 0.0,
+      "bus": 0.0008750437521876093,
+      "moto": 0.00019577133907595928,
+      "ped": 0.01010513102149694,
+      "pt": 0.0847457627118644,
+      "truck": 0.0003194888178913738,
+      "veh": 0.001890359168241966
+     },
+     "macro_recall": 0.11969501239725468
+    }
+   },
+   {
+    "repeat": 3,
+    "a_keep_veyra_threshold": {
+     "per_attack": {
+      "constPosition": 1.0,
+      "constSpeedOffset+10": 0.9211864406779661,
+      "constSpeedOffset-10": 1.0,
+      "randomPosOffset": 0.574468085106383,
+      "randomPosition": 0.7123486682808716,
+      "randomSpeed": 0.8451047247929859,
+      "reversedHeading": 0.9808091286307054
+     },
+     "honest_fpr": 0.19718097535237808,
+     "macro_recall": 0.8619881496412731
+    },
+    "b_reset_threshold": {
+     "per_attack": {
+      "constPosition": 0.14834123222748816,
+      "constSpeedOffset+10": 0.01843220338983051,
+      "constSpeedOffset-10": 0.7486855941114616,
+      "randomPosOffset": 0.07092198581560284,
+      "randomPosition": 0.03753026634382567,
+      "randomSpeed": 0.10253287871407696,
+      "reversedHeading": 0.02982365145228216
+     },
+     "honest_fpr": 0.00512549935931258,
+     "fpr_by_entity": {
+      "bike": 0.0001026694045174538,
+      "bus": 0.0008750437521876093,
+      "moto": 0.001370399373531715,
+      "ped": 0.010575866938647418,
+      "pt": 0.05190677966101695,
+      "truck": 0.00039936102236421724,
+      "veh": 0.0016068052930056712
+     },
+     "macro_recall": 0.1651811160077954
+    }
+   },
+   {
+    "repeat": 4,
+    "a_keep_veyra_threshold": {
+     "per_attack": {
+      "constPosition": 1.0,
+      "constSpeedOffset+10": 0.963135593220339,
+      "constSpeedOffset-10": 1.0,
+      "randomPosOffset": 0.5651595744680851,
+      "randomPosition": 0.6932203389830508,
+      "randomSpeed": 0.8602045786653677,
+      "reversedHeading": 0.9813278008298755
+     },
+     "honest_fpr": 0.1724149070195652,
+     "macro_recall": 0.8661496980238168
+    },
+    "b_reset_threshold": {
+     "per_attack": {
+      "constPosition": 0.13981042654028436,
+      "constSpeedOffset+10": 0.0,
+      "constSpeedOffset-10": 0.04037854889589906,
+      "randomPosOffset": 0.0350177304964539,
+      "randomPosition": 0.021307506053268765,
+      "randomSpeed": 0.10837798343886995,
+      "reversedHeading": 0.0007780082987551867
+     },
+     "honest_fpr": 0.009131141715750142,
+     "fpr_by_entity": {
+      "bike": 0.0006673511293634497,
+      "bus": 0.005250262513125656,
+      "moto": 0.0025450274079874707,
+      "ped": 0.010042366232543544,
+      "pt": 0.07203389830508475,
+      "truck": 0.019329073482428114,
+      "veh": 0.0060491493383742915
+     },
+     "macro_recall": 0.04938145767479017
+    }
+   }
+  ],
+  "rf": [
+   {
+    "repeat": 0,
+    "a_keep_veyra_threshold": {
+     "per_attack": {
+      "constPosition": 1.0,
+      "constSpeedOffset+10": 0.999364406779661,
+      "constSpeedOffset-10": 1.0,
+      "randomPosOffset": 0.6032801418439716,
+      "randomPosition": 0.7380145278450363,
+      "randomSpeed": 0.8650754992693619,
+      "reversedHeading": 0.9865145228215768
+     },
+     "honest_fpr": 0.2683349664581292,
+     "macro_recall": 0.8846070140799439
+    },
+    "b_reset_threshold": {
+     "per_attack": {
+      "constPosition": 0.14170616113744075,
+      "constSpeedOffset+10": 0.059957627118644066,
+      "constSpeedOffset-10": 0.1573080967402734,
+      "randomPosOffset": 0.09375,
+      "randomPosition": 0.04067796610169491,
+      "randomSpeed": 0.10155869459327813,
+      "reversedHeading": 0.19605809128630705
+     },
+     "honest_fpr": 0.0075159633462188674,
+     "fpr_by_entity": {
+      "bike": 0.0,
+      "bus": 8.750437521876094e-05,
+      "moto": 0.00019577133907595928,
+      "ped": 0.021214498666248235,
+      "pt": 0.00847457627118644,
+      "truck": 0.00023961661341853036,
+      "veh": 9.45179584120983e-05
+     },
+     "macro_recall": 0.11300237671109119
+    }
+   },
+   {
+    "repeat": 1,
+    "a_keep_veyra_threshold": {
+     "per_attack": {
+      "constPosition": 1.0,
+      "constSpeedOffset+10": 0.9989406779661016,
+      "constSpeedOffset-10": 1.0,
+      "randomPosOffset": 0.5636081560283688,
+      "randomPosition": 0.714043583535109,
+      "randomSpeed": 0.8546030199707745,
+      "reversedHeading": 0.9828838174273858
+     },
+     "honest_fpr": 0.20390011736962818,
+     "macro_recall": 0.8734398935611056
+    },
+    "b_reset_threshold": {
+     "per_attack": {
+      "constPosition": 0.13459715639810427,
+      "constSpeedOffset+10": 0.012711864406779662,
+      "constSpeedOffset-10": 0.3631966351209253,
+      "randomPosOffset": 0.08754432624113476,
+      "randomPosition": 0.04019370460048426,
+      "randomSpeed": 0.10326351680467609,
+      "reversedHeading": 0.18983402489626555
+     },
+     "honest_fpr": 0.007935909722297,
+     "fpr_by_entity": {
+      "bike": 0.0001540041067761807,
+      "bus": 0.00035001750087504374,
+      "moto": 0.00019577133907595928,
+      "ped": 0.021622469794445317,
+      "pt": 0.015360169491525424,
+      "truck": 0.0003194888178913738,
+      "veh": 0.0006616257088846881
+     },
+     "macro_recall": 0.13304874692405283
+    }
+   },
+   {
+    "repeat": 2,
+    "a_keep_veyra_threshold": {
+     "per_attack": {
+      "constPosition": 1.0,
+      "constSpeedOffset+10": 0.9989406779661016,
+      "constSpeedOffset-10": 1.0,
+      "randomPosOffset": 0.6070478723404256,
+      "randomPosition": 0.7406779661016949,
+      "randomSpeed": 0.8648319532391622,
+      "reversedHeading": 0.9857365145228216
+     },
+     "honest_fpr": 0.2791243579665981,
+     "macro_recall": 0.8853192834528866
+    },
+    "b_reset_threshold": {
+     "per_attack": {
+      "constPosition": 0.13175355450236967,
+      "constSpeedOffset+10": 0.000847457627118644,
+      "constSpeedOffset-10": 0.22250262881177707,
+      "randomPosOffset": 0.09020390070921985,
+      "randomPosition": 0.03583535108958838,
+      "randomSpeed": 0.10326351680467609,
+      "reversedHeading": 0.17531120331950206
+     },
+     "honest_fpr": 0.008571213214312635,
+     "fpr_by_entity": {
+      "bike": 0.0001026694045174538,
+      "bus": 0.0002625131256562828,
+      "moto": 0.001370399373531715,
+      "ped": 0.022155970500549193,
+      "pt": 0.02489406779661017,
+      "truck": 0.0006389776357827476,
+      "veh": 0.002173913043478261
+     },
+     "macro_recall": 0.10853108755203597
+    }
+   },
+   {
+    "repeat": 3,
+    "a_keep_veyra_threshold": {
+     "per_attack": {
+      "constPosition": 1.0,
+      "constSpeedOffset+10": 0.850635593220339,
+      "constSpeedOffset-10": 1.0,
+      "randomPosOffset": 0.5516400709219859,
+      "randomPosition": 0.7053268765133172,
+      "randomSpeed": 0.8453482708231855,
+      "reversedHeading": 0.9852178423236515
+     },
+     "honest_fpr": 0.18506713758089352,
+     "macro_recall": 0.8483098076860685
+    },
+    "b_reset_threshold": {
+     "per_attack": {
+      "constPosition": 0.13127962085308056,
+      "constSpeedOffset+10": 0.0,
+      "constSpeedOffset-10": 0.1501577287066246,
+      "randomPosOffset": 0.08909574468085106,
+      "randomPosition": 0.035351089588377724,
+      "randomSpeed": 0.10131514856307842,
+      "reversedHeading": 0.1841286307053942
+     },
+     "honest_fpr": 0.008797338186047013,
+     "fpr_by_entity": {
+      "bike": 0.0,
+      "bus": 0.0,
+      "moto": 0.0,
+      "ped": 0.02488623882002197,
+      "pt": 0.011122881355932203,
+      "truck": 0.0001597444089456869,
+      "veh": 9.45179584120983e-05
+     },
+     "macro_recall": 0.0987611375853438
+    }
+   },
+   {
+    "repeat": 4,
+    "a_keep_veyra_threshold": {
+     "per_attack": {
+      "constPosition": 1.0,
+      "constSpeedOffset+10": 0.9989406779661016,
+      "constSpeedOffset-10": 1.0,
+      "randomPosOffset": 0.5859929078014184,
+      "randomPosition": 0.7232445520581113,
+      "randomSpeed": 0.8611787627861666,
+      "reversedHeading": 0.9867738589211619
+     },
+     "honest_fpr": 0.23742045246530058,
+     "macro_recall": 0.8794472513618514
+    },
+    "b_reset_threshold": {
+     "per_attack": {
+      "constPosition": 0.0,
+      "constSpeedOffset+10": 0.0,
+      "constSpeedOffset-10": 0.0,
+      "randomPosOffset": 0.0,
+      "randomPosition": 0.0,
+      "randomSpeed": 0.0,
+      "reversedHeading": 0.0
+     },
+     "honest_fpr": 0.0,
+     "fpr_by_entity": {
+      "bike": 0.0,
+      "bus": 0.0,
+      "moto": 0.0,
+      "ped": 0.0,
+      "pt": 0.0,
+      "truck": 0.0,
+      "veh": 0.0
+     },
+     "macro_recall": 0.0
+    }
+   }
+  ],
+  "ens": [
+   {
+    "repeat": 0,
+    "a_keep_veyra_threshold": {
+     "per_attack": {
+      "constPosition": 0.999526066350711,
+      "constSpeedOffset+10": 0.9991525423728813,
+      "constSpeedOffset-10": 1.0,
+      "randomPosOffset": 0.7666223404255319,
+      "randomPosition": 0.899273607748184,
+      "randomSpeed": 0.8731125182659523,
+      "reversedHeading": 0.9961099585062241
+     },
+     "honest_fpr": 0.5291539695700396,
+     "macro_recall": 0.9333995762384978
+    },
+    "b_reset_threshold": {
+     "per_attack": {
+      "constPosition": 0.13127962085308056,
+      "constSpeedOffset+10": 0.0014830508474576272,
+      "constSpeedOffset-10": 0.5520504731861199,
+      "randomPosOffset": 0.06050531914893617,
+      "randomPosition": 0.02711864406779661,
+      "randomSpeed": 0.10082805650267901,
+      "reversedHeading": 0.0028526970954356845
+     },
+     "honest_fpr": 0.005674660004953214,
+     "fpr_by_entity": {
+      "bike": 0.0001026694045174538,
+      "bus": 0.001487574378718936,
+      "moto": 0.00019577133907595928,
+      "ped": 0.01449866624823474,
+      "pt": 0.009533898305084746,
+      "truck": 0.0003194888178913738,
+      "veh": 0.002173913043478261
+     },
+     "macro_recall": 0.12515969452878653
+    }
+   },
+   {
+    "repeat": 1,
+    "a_keep_veyra_threshold": {
+     "per_attack": {
+      "constPosition": 0.999526066350711,
+      "constSpeedOffset+10": 0.9957627118644068,
+      "constSpeedOffset-10": 1.0,
+      "randomPosOffset": 0.7464539007092199,
+      "randomPosition": 0.8876513317191284,
+      "randomSpeed": 0.8945445689235265,
+      "reversedHeading": 0.995591286307054
+     },
+     "honest_fpr": 0.49093884934692955,
+     "macro_recall": 0.9313614094105781
+    },
+    "b_reset_threshold": {
+     "per_attack": {
+      "constPosition": 0.13507109004739337,
+      "constSpeedOffset+10": 0.002754237288135593,
+      "constSpeedOffset-10": 0.7983175604626709,
+      "randomPosOffset": 0.049867021276595744,
+      "randomPosition": 0.035108958837772396,
+      "randomSpeed": 0.10082805650267901,
+      "reversedHeading": 0.10010373443983403
+     },
+     "honest_fpr": 0.005890017120890717,
+     "fpr_by_entity": {
+      "bike": 0.0003080082135523614,
+      "bus": 0.0022751137556877845,
+      "moto": 0.001957713390759593,
+      "ped": 0.011140750039227994,
+      "pt": 0.025423728813559324,
+      "truck": 0.001996805111821086,
+      "veh": 0.007277882797731569
+     },
+     "macro_recall": 0.17457866555072585
+    }
+   },
+   {
+    "repeat": 2,
+    "a_keep_veyra_threshold": {
+     "per_attack": {
+      "constPosition": 0.999526066350711,
+      "constSpeedOffset+10": 0.9444915254237288,
+      "constSpeedOffset-10": 1.0,
+      "randomPosOffset": 0.7582003546099291,
+      "randomPosition": 0.8927360774818401,
+      "randomSpeed": 0.9055041402825134,
+      "reversedHeading": 0.995850622406639
+     },
+     "honest_fpr": 0.5119146324392424,
+     "macro_recall": 0.9280441123650516
+    },
+    "b_reset_threshold": {
+     "per_attack": {
+      "constPosition": 0.13222748815165877,
+      "constSpeedOffset+10": 0.0,
+      "constSpeedOffset-10": 0.6267087276550999,
+      "randomPosOffset": 0.052969858156028365,
+      "randomPosition": 0.02857142857142857,
+      "randomSpeed": 0.10082805650267901,
+      "reversedHeading": 0.0005186721991701245
+     },
+     "honest_fpr": 0.006266892073781348,
+     "fpr_by_entity": {
+      "bike": 0.0001540041067761807,
+      "bus": 0.0007000350017500875,
+      "moto": 0.0,
+      "ped": 0.016318845127883258,
+      "pt": 0.01694915254237288,
+      "truck": 0.0001597444089456869,
+      "veh": 0.0016068052930056712
+     },
+     "macro_recall": 0.13454631874800924
+    }
+   },
+   {
+    "repeat": 3,
+    "a_keep_veyra_threshold": {
+     "per_attack": {
+      "constPosition": 0.9981042654028436,
+      "constSpeedOffset+10": 0.9972457627118644,
+      "constSpeedOffset-10": 1.0,
+      "randomPosOffset": 0.7497783687943262,
+      "randomPosition": 0.8910411622276029,
+      "randomSpeed": 0.8848027277155383,
+      "reversedHeading": 0.995850622406639
+     },
+     "honest_fpr": 0.4936523490077421,
+     "macro_recall": 0.9309747013226878
+    },
+    "b_reset_threshold": {
+     "per_attack": {
+      "constPosition": 0.13127962085308056,
+      "constSpeedOffset+10": 0.0,
+      "constSpeedOffset-10": 0.5480546792849632,
+      "randomPosOffset": 0.062278368794326244,
+      "randomPosition": 0.019612590799031476,
+      "randomSpeed": 0.10131514856307842,
+      "reversedHeading": 0.0025933609958506223
+     },
+     "honest_fpr": 0.0064391777665313505,
+     "fpr_by_entity": {
+      "bike": 5.13347022587269e-05,
+      "bus": 0.0006125306265313265,
+      "moto": 0.00019577133907595928,
+      "ped": 0.017950729640671584,
+      "pt": 0.0015889830508474577,
+      "truck": 0.00023961661341853036,
+      "veh": 0.0010396975425330812
+     },
+     "macro_recall": 0.12359053847004721
+    }
+   },
+   {
+    "repeat": 4,
+    "a_keep_veyra_threshold": {
+     "per_attack": {
+      "constPosition": 1.0,
+      "constSpeedOffset+10": 0.9987288135593221,
+      "constSpeedOffset-10": 1.0,
+      "randomPosOffset": 0.744459219858156,
+      "randomPosition": 0.8859564164648911,
+      "randomSpeed": 0.8879688261081344,
+      "reversedHeading": 0.995850622406639
+     },
+     "honest_fpr": 0.4832506003079607,
+     "macro_recall": 0.9304234140567347
+    },
+    "b_reset_threshold": {
+     "per_attack": {
+      "constPosition": 0.13127962085308056,
+      "constSpeedOffset+10": 0.0,
+      "constSpeedOffset-10": 0.0010515247108307045,
+      "randomPosOffset": 0.03634751773049645,
+      "randomPosition": 0.0012106537530266344,
+      "randomSpeed": 0.10082805650267901,
+      "reversedHeading": 0.00025933609958506224
+     },
+     "honest_fpr": 0.007300606230281364,
+     "fpr_by_entity": {
+      "bike": 0.0003593429158110883,
+      "bus": 0.0021001050052502626,
+      "moto": 0.001370399373531715,
+      "ped": 0.0176369056959046,
+      "pt": 0.01059322033898305,
+      "truck": 0.0018370607028753993,
+      "veh": 0.0033081285444234404
+     },
+     "macro_recall": 0.038710958521385494
+    }
+   }
+  ]
+ },
+ "summary": {
+  "xgb": {
+   "recall_b_mean": 0.05879828622280033,
+   "recall_b_sd": 0.03928240494487802,
+   "fpr_b": 0.006529627755225103,
+   "recall_a": 0.9294162731282796,
+   "fpr_a": 0.5308660586417426,
+   "per_attack_b": {
+    "constPosition": 0.05317535545023697,
+    "constSpeedOffset+10": 0.002627118644067797,
+    "constSpeedOffset-10": 0.2759200841219769,
+    "randomPosOffset": 0.030008865248226952,
+    "randomPosition": 0.007796610169491526,
+    "randomSpeed": 0.04086702386751096,
+    "reversedHeading": 0.0011929460580912862
+   },
+   "fpr_by_entity_b": {
+    "bike": 0.00034907597535934295,
+    "bus": 0.004340217010850543,
+    "moto": 0.000822239624119029,
+    "ped": 0.015113761179978032,
+    "pt": 0.005084745762711865,
+    "truck": 0.001597444089456869,
+    "veh": 0.0032703213610586006
+   }
+  },
+  "lgbm": {
+   "recall_b_mean": 0.15285469523648082,
+   "recall_b_sd": 0.07412508610437055,
+   "fpr_b": 0.005666045720315713,
+   "recall_a": 0.8645261823305216,
+   "fpr_a": 0.19996985000376874,
+   "per_attack_b": {
+    "constPosition": 0.1510900473933649,
+    "constSpeedOffset+10": 0.0213135593220339,
+    "constSpeedOffset-10": 0.5864143007360673,
+    "randomPosOffset": 0.058156028368794334,
+    "randomPosition": 0.04726392251815981,
+    "randomSpeed": 0.10418899171943496,
+    "reversedHeading": 0.10155601659751037
+   },
+   "fpr_by_entity_b": {
+    "bike": 0.00022587268993839839,
+    "bus": 0.0020651032551627585,
+    "moto": 0.0015661707126076742,
+    "ped": 0.008291228620743763,
+    "pt": 0.06694915254237288,
+    "truck": 0.004536741214057507,
+    "veh": 0.004045368620037808
+   }
+  },
+  "rf": {
+   "recall_b_mean": 0.09066866975450476,
+   "recall_b_sd": 0.05220207631775219,
+   "fpr_b": 0.006564084893775103,
+   "recall_a": 0.8742246500283711,
+   "fpr_a": 0.23476940636810992,
+   "per_attack_b": {
+    "constPosition": 0.10786729857819906,
+    "constSpeedOffset+10": 0.014703389830508475,
+    "constSpeedOffset-10": 0.17863301787592006,
+    "randomPosOffset": 0.07211879432624115,
+    "randomPosition": 0.03041162227602906,
+    "randomSpeed": 0.08188017535314175,
+    "reversedHeading": 0.14906639004149377
+   },
+   "fpr_by_entity_b": {
+    "bike": 5.13347022587269e-05,
+    "bus": 0.0001400070003500175,
+    "moto": 0.00035238841033672665,
+    "ped": 0.017975835556252946,
+    "pt": 0.011970338983050846,
+    "truck": 0.0002715654952076677,
+    "veh": 0.0006049149338374292
+   }
+  },
+  "ens": {
+   "recall_b_mean": 0.11931723516379086,
+   "recall_b_sd": 0.04958708995786112,
+   "fpr_b": 0.006314270639287599,
+   "recall_a": 0.9308406426787099,
+   "fpr_a": 0.5017820801343829,
+   "per_attack_b": {
+    "constPosition": 0.13222748815165875,
+    "constSpeedOffset+10": 0.000847457627118644,
+    "constSpeedOffset-10": 0.505236593059937,
+    "randomPosOffset": 0.052393617021276595,
+    "randomPosition": 0.022324455205811135,
+    "randomSpeed": 0.1009254749147589,
+    "reversedHeading": 0.021265560165975105
+   },
+   "fpr_by_entity_b": {
+    "bike": 0.0001950718685831622,
+    "bus": 0.0014350717535876795,
+    "moto": 0.0007439310884886452,
+    "ped": 0.015509179350384433,
+    "pt": 0.01281779661016949,
+    "truck": 0.0009105431309904153,
+    "veh": 0.003081285444234405
+   }
+  }
+ },
+ "lgbm_minus_ens_points": 3.3537460072689957,
+ "machine": {
+  "platform": "Linux-6.18.44-fc-v819-x86_64-with-glibc2.39",
+  "cpus": 2,
+  "python": "3.13.18",
+  "sklearn": "1.9.1",
+  "lightgbm": "4.7.0",
+  "xgboost": "3.2.0",
+  "pandas": "3.0.5",
+  "smoke": false,
+  "finished": "2026-11-24 22:22:30"
+ }
+}

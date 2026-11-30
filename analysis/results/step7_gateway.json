@@ -1,0 +1,286 @@
+{
+ "rule": "3 of last 5",
+ "repeats": {
+  "xgb": [
+   {
+    "attacker_cars": 160,
+    "attacker_cars_caught": 1.0,
+    "seconds_to_catch_median": 2.0,
+    "seconds_to_catch_p90": 3.0,
+    "honest_cars": 720,
+    "honest_cars_ever_flagged": 0.03194444444444444,
+    "false_car_alarms_per_honest_car_hour": 0.763008230598043,
+    "reading_false_alarm_rate": 0.01040143599253474,
+    "repeat": 0
+   },
+   {
+    "attacker_cars": 160,
+    "attacker_cars_caught": 1.0,
+    "seconds_to_catch_median": 2.0,
+    "seconds_to_catch_p90": 3.0999999999999943,
+    "honest_cars": 720,
+    "honest_cars_ever_flagged": 0.025,
+    "false_car_alarms_per_honest_car_hour": 0.604048182556784,
+    "reading_false_alarm_rate": 0.01047276012505498,
+    "repeat": 1
+   },
+   {
+    "attacker_cars": 160,
+    "attacker_cars_caught": 1.0,
+    "seconds_to_catch_median": 2.0,
+    "seconds_to_catch_p90": 3.0,
+    "honest_cars": 720,
+    "honest_cars_ever_flagged": 0.02638888888888889,
+    "false_car_alarms_per_honest_car_hour": 0.6358401921650358,
+    "reading_false_alarm_rate": 0.010365773926274621,
+    "repeat": 2
+   },
+   {
+    "attacker_cars": 160,
+    "attacker_cars_caught": 1.0,
+    "seconds_to_catch_median": 2.0,
+    "seconds_to_catch_p90": 3.0999999999999943,
+    "honest_cars": 720,
+    "honest_cars_ever_flagged": 0.027777777777777776,
+    "false_car_alarms_per_honest_car_hour": 0.7312162209897912,
+    "reading_false_alarm_rate": 0.009937829131153193,
+    "repeat": 3
+   },
+   {
+    "attacker_cars": 160,
+    "attacker_cars_caught": 1.0,
+    "seconds_to_catch_median": 2.0,
+    "seconds_to_catch_p90": 3.0999999999999943,
+    "honest_cars": 720,
+    "honest_cars_ever_flagged": 0.041666666666666664,
+    "false_car_alarms_per_honest_car_hour": 1.0173443074640574,
+    "reading_false_alarm_rate": 0.01047276012505498,
+    "repeat": 4
+   }
+  ],
+  "lgbm": [
+   {
+    "attacker_cars": 160,
+    "attacker_cars_caught": 1.0,
+    "seconds_to_catch_median": 2.0,
+    "seconds_to_catch_p90": 3.0999999999999943,
+    "honest_cars": 720,
+    "honest_cars_ever_flagged": 0.022222222222222223,
+    "false_car_alarms_per_honest_car_hour": 0.5404641633402805,
+    "reading_false_alarm_rate": 0.009367236070991287,
+    "repeat": 0
+   },
+   {
+    "attacker_cars": 160,
+    "attacker_cars_caught": 1.0,
+    "seconds_to_catch_median": 2.0,
+    "seconds_to_catch_p90": 3.0,
+    "honest_cars": 720,
+    "honest_cars_ever_flagged": 0.03194444444444444,
+    "false_car_alarms_per_honest_car_hour": 0.7948002402062948,
+    "reading_false_alarm_rate": 0.010544084257575217,
+    "repeat": 1
+   },
+   {
+    "attacker_cars": 160,
+    "attacker_cars_caught": 1.0,
+    "seconds_to_catch_median": 2.0,
+    "seconds_to_catch_p90": 3.0,
+    "honest_cars": 720,
+    "honest_cars_ever_flagged": 0.027777777777777776,
+    "false_car_alarms_per_honest_car_hour": 0.6676322017732876,
+    "reading_false_alarm_rate": 0.009058164830070254,
+    "repeat": 2
+   },
+   {
+    "attacker_cars": 160,
+    "attacker_cars_caught": 1.0,
+    "seconds_to_catch_median": 2.0,
+    "seconds_to_catch_p90": 3.0,
+    "honest_cars": 720,
+    "honest_cars_ever_flagged": 0.03611111111111111,
+    "false_car_alarms_per_honest_car_hour": 0.8901762690310502,
+    "reading_false_alarm_rate": 0.009593095823972041,
+    "repeat": 3
+   },
+   {
+    "attacker_cars": 160,
+    "attacker_cars_caught": 1.0,
+    "seconds_to_catch_median": 2.0,
+    "seconds_to_catch_p90": 3.0,
+    "honest_cars": 720,
+    "honest_cars_ever_flagged": 0.03194444444444444,
+    "false_car_alarms_per_honest_car_hour": 0.9537602882475538,
+    "reading_false_alarm_rate": 0.010615408390095456,
+    "repeat": 4
+   }
+  ],
+  "rf": [
+   {
+    "attacker_cars": 160,
+    "attacker_cars_caught": 1.0,
+    "seconds_to_catch_median": 2.0,
+    "seconds_to_catch_p90": 3.0,
+    "honest_cars": 720,
+    "honest_cars_ever_flagged": 0.013888888888888888,
+    "false_car_alarms_per_honest_car_hour": 0.3497121056907697,
+    "reading_false_alarm_rate": 0.008665882101208944,
+    "repeat": 0
+   },
+   {
+    "attacker_cars": 160,
+    "attacker_cars_caught": 1.0,
+    "seconds_to_catch_median": 2.0,
+    "seconds_to_catch_p90": 3.0,
+    "honest_cars": 720,
+    "honest_cars_ever_flagged": 0.015277777777777777,
+    "false_car_alarms_per_honest_car_hour": 0.3497121056907697,
+    "reading_false_alarm_rate": 0.008630220034948824,
+    "repeat": 1
+   },
+   {
+    "attacker_cars": 160,
+    "attacker_cars_caught": 1.0,
+    "seconds_to_catch_median": 2.0,
+    "seconds_to_catch_p90": 3.0,
+    "honest_cars": 720,
+    "honest_cars_ever_flagged": 0.020833333333333332,
+    "false_car_alarms_per_honest_car_hour": 0.4768801441237769,
+    "reading_false_alarm_rate": 0.009188925739690691,
+    "repeat": 2
+   },
+   {
+    "attacker_cars": 160,
+    "attacker_cars_caught": 1.0,
+    "seconds_to_catch_median": 2.0,
+    "seconds_to_catch_p90": 3.0,
+    "honest_cars": 720,
+    "honest_cars_ever_flagged": 0.018055555555555554,
+    "false_car_alarms_per_honest_car_hour": 0.4132961249072733,
+    "reading_false_alarm_rate": 0.00879664301082938,
+    "repeat": 3
+   },
+   {
+    "attacker_cars": 160,
+    "attacker_cars_caught": 1.0,
+    "seconds_to_catch_median": 2.0,
+    "seconds_to_catch_p90": 3.0,
+    "honest_cars": 720,
+    "honest_cars_ever_flagged": 0.025,
+    "false_car_alarms_per_honest_car_hour": 0.5722561729485323,
+    "reading_false_alarm_rate": 0.009426672848091485,
+    "repeat": 4
+   }
+  ],
+  "ens": [
+   {
+    "attacker_cars": 160,
+    "attacker_cars_caught": 1.0,
+    "seconds_to_catch_median": 2.0,
+    "seconds_to_catch_p90": 3.0999999999999943,
+    "honest_cars": 720,
+    "honest_cars_ever_flagged": 0.02638888888888889,
+    "false_car_alarms_per_honest_car_hour": 0.6676322017732876,
+    "reading_false_alarm_rate": 0.009890279709473034,
+    "repeat": 0
+   },
+   {
+    "attacker_cars": 160,
+    "attacker_cars_caught": 1.0,
+    "seconds_to_catch_median": 2.0,
+    "seconds_to_catch_p90": 3.0999999999999943,
+    "honest_cars": 720,
+    "honest_cars_ever_flagged": 0.03194444444444444,
+    "false_car_alarms_per_honest_car_hour": 0.7312162209897912,
+    "reading_false_alarm_rate": 0.010484647480475019,
+    "repeat": 1
+   },
+   {
+    "attacker_cars": 160,
+    "attacker_cars_caught": 1.0,
+    "seconds_to_catch_median": 2.0,
+    "seconds_to_catch_p90": 3.0,
+    "honest_cars": 720,
+    "honest_cars_ever_flagged": 0.029166666666666667,
+    "false_car_alarms_per_honest_car_hour": 0.6994242113815394,
+    "reading_false_alarm_rate": 0.009878392354052993,
+    "repeat": 2
+   },
+   {
+    "attacker_cars": 160,
+    "attacker_cars_caught": 1.0,
+    "seconds_to_catch_median": 2.0,
+    "seconds_to_catch_p90": 3.0,
+    "honest_cars": 720,
+    "honest_cars_ever_flagged": 0.04027777777777778,
+    "false_car_alarms_per_honest_car_hour": 1.0491363170723091,
+    "reading_false_alarm_rate": 0.009783293510692676,
+    "repeat": 3
+   },
+   {
+    "attacker_cars": 160,
+    "attacker_cars_caught": 1.0,
+    "seconds_to_catch_median": 2.0,
+    "seconds_to_catch_p90": 3.0999999999999943,
+    "honest_cars": 720,
+    "honest_cars_ever_flagged": 0.044444444444444446,
+    "false_car_alarms_per_honest_car_hour": 1.208096365113568,
+    "reading_false_alarm_rate": 0.010983916408116686,
+    "repeat": 4
+   }
+  ]
+ },
+ "summary": {
+  "xgb": {
+   "attacker_cars": 160.0,
+   "attacker_cars_caught": 1.0,
+   "seconds_to_catch_median": 2.0,
+   "seconds_to_catch_p90": 3.0599999999999965,
+   "honest_cars": 720.0,
+   "honest_cars_ever_flagged": 0.03055555555555555,
+   "false_car_alarms_per_honest_car_hour": 0.7502914267547423,
+   "reading_false_alarm_rate": 0.010330111860014504
+  },
+  "lgbm": {
+   "attacker_cars": 160.0,
+   "attacker_cars_caught": 1.0,
+   "seconds_to_catch_median": 2.0,
+   "seconds_to_catch_p90": 3.0199999999999987,
+   "honest_cars": 720.0,
+   "honest_cars_ever_flagged": 0.03,
+   "false_car_alarms_per_honest_car_hour": 0.7693666325196934,
+   "reading_false_alarm_rate": 0.009835597874540851
+  },
+  "rf": {
+   "attacker_cars": 160.0,
+   "attacker_cars_caught": 1.0,
+   "seconds_to_catch_median": 2.0,
+   "seconds_to_catch_p90": 3.0,
+   "honest_cars": 720.0,
+   "honest_cars_ever_flagged": 0.018611111111111113,
+   "false_car_alarms_per_honest_car_hour": 0.4323713306722244,
+   "reading_false_alarm_rate": 0.008941668746953863
+  },
+  "ens": {
+   "attacker_cars": 160.0,
+   "attacker_cars_caught": 1.0,
+   "seconds_to_catch_median": 2.0,
+   "seconds_to_catch_p90": 3.0599999999999965,
+   "honest_cars": 720.0,
+   "honest_cars_ever_flagged": 0.034444444444444444,
+   "false_car_alarms_per_honest_car_hour": 0.871101063266099,
+   "reading_false_alarm_rate": 0.010204105892562081
+  }
+ },
+ "machine": {
+  "platform": "Linux-6.18.44-fc-v726-x86_64-with-glibc2.39",
+  "cpus": 2,
+  "python": "3.13.18",
+  "sklearn": "1.9.1",
+  "lightgbm": "4.7.0",
+  "xgboost": "3.2.0",
+  "pandas": "3.0.5",
+  "smoke": false,
+  "finished": "2026-11-23 22:24:56"
+ }
+}

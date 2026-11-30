@@ -1,0 +1,193 @@
+{
+ "model": "lgbm",
+ "tuning": [
+  {
+   "params": "{'n': 400, 'leaves': 31, 'lr': 0.1}",
+   "val_macro_recall": 0.988877736065676,
+   "fit_s": 7.0
+  },
+  {
+   "params": "{'n': 400, 'leaves': 63, 'lr': 0.1}",
+   "val_macro_recall": 0.9897393996583155,
+   "fit_s": 7.3
+  },
+  {
+   "params": "{'n': 400, 'leaves': 127, 'lr': 0.1}",
+   "val_macro_recall": 0.9899561630367233,
+   "fit_s": 10.2
+  },
+  {
+   "params": "{'n': 800, 'leaves': 31, 'lr': 0.05}",
+   "val_macro_recall": 0.9884843346346126,
+   "fit_s": 11.9
+  },
+  {
+   "params": "{'n': 800, 'leaves': 127, 'lr': 0.05}",
+   "val_macro_recall": 0.9900469017704805,
+   "fit_s": 20.8
+  },
+  {
+   "params": "{'n': 800, 'leaves': 255, 'lr': 0.05}",
+   "val_macro_recall": 0.9902174403055205,
+   "fit_s": 31.3
+  }
+ ],
+ "best": "{'n': 800, 'leaves': 255, 'lr': 0.05}",
+ "repeats": [
+  {
+   "veyra_macro_recall": 0.9899758701327931,
+   "veyra_per_attack": {
+    "constPosOffset": 0.9550454328072693,
+    "constSpeedOffset": 0.9930313588850174,
+    "dataReplay": 0.9927919269581932,
+    "dos": 0.9995945507622446,
+    "feignedBraking": 0.9726775956284153,
+    "randomPosOffset": 1.0,
+    "randomSpeedOffset": 0.9971550497866287,
+    "suddenStop": 0.9994869163673679,
+    "zeroSpeed": 1.0
+   },
+   "veyra_mixed_macro_recall": 0.9887928957483404,
+   "veyra_test_fpr": 0.010691868090687652,
+   "manoeuvre_fpr": 0.022696323195642305,
+   "nextgen_macro_recall": 0.8511115517041724,
+   "extension_macro_recall": 0.7759589760446216,
+   "extension_fpr_at_veyra_threshold": 0.9917061611374408,
+   "fit_s": 114.8
+  },
+  {
+   "veyra_macro_recall": 0.9902960846100913,
+   "veyra_per_attack": {
+    "constPosOffset": 0.9564801530368244,
+    "constSpeedOffset": 0.9930313588850174,
+    "dataReplay": 0.9927919269581932,
+    "dos": 0.9996756406097956,
+    "feignedBraking": 0.9740437158469946,
+    "randomPosOffset": 1.0,
+    "randomSpeedOffset": 0.9971550497866287,
+    "suddenStop": 0.9994869163673679,
+    "zeroSpeed": 1.0
+   },
+   "veyra_mixed_macro_recall": 0.9884216042871502,
+   "veyra_test_fpr": 0.011160296046468053,
+   "manoeuvre_fpr": 0.02723558783477077,
+   "nextgen_macro_recall": 0.8504995200184939,
+   "extension_macro_recall": 0.7468452004537219,
+   "extension_fpr_at_veyra_threshold": 0.9944098669559756,
+   "fit_s": 119.8
+  },
+  {
+   "veyra_macro_recall": 0.9900579947695961,
+   "veyra_per_attack": {
+    "constPosOffset": 0.9560019129603061,
+    "constSpeedOffset": 0.9940268790443006,
+    "dataReplay": 0.9932724651609803,
+    "dos": 0.9997567304573467,
+    "feignedBraking": 0.9713114754098361,
+    "randomPosOffset": 1.0,
+    "randomSpeedOffset": 0.9971550497866287,
+    "suddenStop": 0.9994869163673679,
+    "zeroSpeed": 0.9995105237395986
+   },
+   "veyra_mixed_macro_recall": 0.9934589145342344,
+   "veyra_test_fpr": 0.010926082068577852,
+   "manoeuvre_fpr": 0.026327734906945077,
+   "nextgen_macro_recall": 0.8501418812778198,
+   "extension_macro_recall": 0.7444242038659209,
+   "extension_fpr_at_veyra_threshold": 0.9862787643464854,
+   "fit_s": 117.1
+  },
+  {
+   "veyra_macro_recall": 0.9900368699683821,
+   "veyra_per_attack": {
+    "constPosOffset": 0.9550454328072693,
+    "constSpeedOffset": 0.993529118964659,
+    "dataReplay": 0.9947140797693417,
+    "dos": 0.9995945507622446,
+    "feignedBraking": 0.9713114754098361,
+    "randomPosOffset": 1.0,
+    "randomSpeedOffset": 0.9976292081555239,
+    "suddenStop": 0.9994869163673679,
+    "zeroSpeed": 0.9990210474791973
+   },
+   "veyra_mixed_macro_recall": 0.9892539377031583,
+   "veyra_test_fpr": 0.010387389919430392,
+   "manoeuvre_fpr": 0.024058102587380843,
+   "nextgen_macro_recall": 0.8493801512521196,
+   "extension_macro_recall": 0.7500964518172295,
+   "extension_fpr_at_veyra_threshold": 0.9914806144007309,
+   "fit_s": 118.3
+  },
+  {
+   "veyra_macro_recall": 0.9899323252834846,
+   "veyra_per_attack": {
+    "constPosOffset": 0.9545671927307509,
+    "constSpeedOffset": 0.993529118964659,
+    "dataReplay": 0.9932724651609803,
+    "dos": 0.9995945507622446,
+    "feignedBraking": 0.9713114754098361,
+    "randomPosOffset": 1.0,
+    "randomSpeedOffset": 0.9976292081555239,
+    "suddenStop": 0.9994869163673679,
+    "zeroSpeed": 1.0
+   },
+   "veyra_mixed_macro_recall": 0.983755585501256,
+   "veyra_test_fpr": 0.011324245830991194,
+   "manoeuvre_fpr": 0.024058102587380843,
+   "nextgen_macro_recall": 0.8509392968885569,
+   "extension_macro_recall": 0.7784741550743047,
+   "extension_fpr_at_veyra_threshold": 0.9705789984582881,
+   "fit_s": 120.7
+  }
+ ],
+ "ms_per_reading_single": 1.6755904999854465,
+ "ms_per_reading_batch1000": 0.07569998400003897,
+ "leave_one_attack_out": {
+  "constPosOffset": {
+   "unseen": 0.15542802486848398,
+   "seen": 0.9631755141080822
+  },
+  "constSpeedOffset": {
+   "unseen": 0.987058237929318,
+   "seen": 0.9915380786460926
+  },
+  "dataReplay": {
+   "unseen": 0.32196059586737147,
+   "seen": 0.9947140797693417
+  },
+  "dos": {
+   "unseen": 0.9982971132014272,
+   "seen": 0.9996756406097956
+  },
+  "feignedBraking": {
+   "unseen": 0.337431693989071,
+   "seen": 0.9699453551912568
+  },
+  "randomPosOffset": {
+   "unseen": 1.0,
+   "seen": 1.0
+  },
+  "randomSpeedOffset": {
+   "unseen": 0.9966808914177335,
+   "seen": 0.9976292081555239
+  },
+  "suddenStop": {
+   "unseen": 0.7331965110312981,
+   "seen": 0.9994869163673679
+  },
+  "zeroSpeed": {
+   "unseen": 0.990699951052374,
+   "seen": 0.9995105237395986
+  }
+ },
+ "machine": {
+  "platform": "Linux-6.18.44-fc-v595-x86_64-with-glibc2.39",
+  "cpus": 2,
+  "python": "3.13.18",
+  "sklearn": "1.9.1",
+  "lightgbm": "4.7.0",
+  "xgboost": "3.4.1",
+  "pandas": "3.0.5",
+  "minutes": 15.8
+ }
+}

@@ -1,0 +1,15 @@
+  calibration route0 (VEYRA seeds 1-6): robust rsu[0] 402 m, rsu[1] 506 m, rsu[2] 329 m | naive p99.5 rsu[0] 339 m, rsu[1] 856 m, rsu[2] 1966 m  (343028 readings, labels unused)
+  calibration trainmix (TR seeds 21-23): robust rsu[0] 394 m, rsu[1] 507 m, rsu[2] 410 m | naive p99.5 rsu[0] 1304 m, rsu[1] 492 m, rsu[2] 362 m  (51766 readings, labels unused)
+  calibration dev roads (CF seed 16): robust rsu[1] 516 m, rsu[2] 598 m | naive p99.5 rsu[1] 433 m, rsu[2] 533 m  (2418 readings, labels unused)
+  calibration TR3A (seed 61): robust rsu[0] 795 m, rsu[1] 489 m, rsu[2] 403 m | naive p99.5 rsu[0] 1139 m, rsu[1] 482 m, rsu[2] 361 m  (27070 readings, labels unused)
+  calibration TR3B (seed 61): robust rsu[0] 396 m, rsu[1] 287 m, rsu[2] 437 m | naive p99.5 rsu[0] 504 m, rsu[1] 329 m, rsu[2] 376 m  (36561 readings, labels unused)
+  calibration TR3C (seed 61): robust rsu[0] 330 m, rsu[2] 286 m | naive p99.5 rsu[0] 300 m, rsu[2] 364 m  (46069 readings, labels unused)
+  calibration CF2: robust rsu[0] 81 m, rsu[2] 558 m | naive p99.5 rsu[0] 78 m, rsu[2] 507 m  (1146 readings, labels unused)
+  calibration CF3: robust rsu[0] 396 m, rsu[1] 477 m, rsu[2] 205 m | naive p99.5 rsu[0] 351 m, rsu[1] 423 m, rsu[2] 189 m  (2555 readings, labels unused)
+  calibration CF4 Munich: robust rsu[0] 377 m, rsu[1] 203 m, rsu[2] 367 m | naive p99.5 rsu[0] 392 m, rsu[1] 241 m, rsu[2] 327 m  (5748 readings, labels unused)
+[carscores4 16:40:59] repeat 1/5
+[carscores4 16:41:25] repeat 2/5
+[carscores4 16:41:51] repeat 3/5
+[carscores4 16:42:15] repeat 4/5
+[carscores4 16:42:40] repeat 5/5
+saved excess

@@ -1,0 +1,456 @@
+{
+ "tuned": {
+  "xgb": {
+   "n": 447,
+   "depth": 9,
+   "lr": 0.17660009604300636,
+   "sub": 0.9553581705266707,
+   "col": 0.8104677326000247,
+   "mcw": 4.045211940693326,
+   "lam": 7.836536606262525
+  },
+  "lgbm": {
+   "n": 299,
+   "leaves": 135,
+   "lr": 0.09175569044879545,
+   "sub": 0.7418933821881458,
+   "col": 0.9669162544945972,
+   "mcs": 183,
+   "lam": 1.308914876011731
+  },
+  "rf": {
+   "n": 248,
+   "ms": 0.3320113812082225,
+   "leaf": 2,
+   "mf": "sqrt",
+   "md": 30
+  }
+ },
+ "repeats": {
+  "xgb": [
+   {
+    "repeat": 0,
+    "C": 0.8515619621674336,
+    "per_attack": {
+     "constPosOffset": 0.8535031847133758,
+     "constSpeedOffset": 0.8225383751403968,
+     "dataReplay": 0.9908759124087592,
+     "dos": 0.9997486805730083,
+     "feignedBraking": 0.8798982188295166,
+     "randomPosOffset": 0.999811320754717,
+     "randomSpeedOffset": 0.7020587113991613,
+     "suddenStop": 1.0,
+     "zeroSpeed": 1.0
+    },
+    "honest_fpr": 0.009644612368966791,
+    "manoeuvre_fpr": 0.016142270861833105
+   },
+   {
+    "repeat": 1,
+    "C": 0.8562204327754885,
+    "per_attack": {
+     "constPosOffset": 0.8589359310603222,
+     "constSpeedOffset": 0.8232871583676525,
+     "dataReplay": 0.9908759124087592,
+     "dos": 0.9997486805730083,
+     "feignedBraking": 0.8926208651399491,
+     "randomPosOffset": 0.9994339622641509,
+     "randomSpeedOffset": 0.706824247045368,
+     "suddenStop": 1.0,
+     "zeroSpeed": 1.0
+    },
+    "honest_fpr": 0.009630408227039004,
+    "manoeuvre_fpr": 0.016963064295485636
+   },
+   {
+    "repeat": 2,
+    "C": 0.8572795467704287,
+    "per_attack": {
+     "constPosOffset": 0.8555638816035969,
+     "constSpeedOffset": 0.8345189067764882,
+     "dataReplay": 0.9908759124087592,
+     "dos": 0.9997486805730083,
+     "feignedBraking": 0.8763358778625954,
+     "randomPosOffset": 0.999811320754717,
+     "randomSpeedOffset": 0.7201677468547465,
+     "suddenStop": 1.0,
+     "zeroSpeed": 1.0
+    },
+    "honest_fpr": 0.009303712962699924,
+    "manoeuvre_fpr": 0.016963064295485636
+   },
+   {
+    "repeat": 3,
+    "C": 0.8574160358907227,
+    "per_attack": {
+     "constPosOffset": 0.8619333083551892,
+     "constSpeedOffset": 0.8259078996630476,
+     "dataReplay": 0.9890510948905109,
+     "dos": 0.9997486805730083,
+     "feignedBraking": 0.87735368956743,
+     "randomPosOffset": 0.999811320754717,
+     "randomSpeedOffset": 0.7220739611132291,
+     "suddenStop": 1.0,
+     "zeroSpeed": 1.0
+    },
+    "honest_fpr": 0.009580693730291754,
+    "manoeuvre_fpr": 0.014227086183310533
+   },
+   {
+    "repeat": 4,
+    "C": 0.8615570907657171,
+    "per_attack": {
+     "constPosOffset": 0.8521918321468714,
+     "constSpeedOffset": 0.8259078996630476,
+     "dataReplay": 0.9908759124087592,
+     "dos": 0.9997486805730083,
+     "feignedBraking": 0.8885496183206106,
+     "randomPosOffset": 1.0,
+     "randomSpeedOffset": 0.7411361036980557,
+     "suddenStop": 1.0,
+     "zeroSpeed": 1.0
+    },
+    "honest_fpr": 0.009168773614385955,
+    "manoeuvre_fpr": 0.016415868673050615
+   }
+  ],
+  "lgbm": [
+   {
+    "repeat": 0,
+    "C": 0.8616001665028575,
+    "per_attack": {
+     "constPosOffset": 0.8531285125515174,
+     "constSpeedOffset": 0.8274054661175589,
+     "dataReplay": 0.9890510948905109,
+     "dos": 0.9997486805730083,
+     "feignedBraking": 0.8895674300254452,
+     "randomPosOffset": 0.9996226415094339,
+     "randomSpeedOffset": 0.7382767823103317,
+     "suddenStop": 1.0,
+     "zeroSpeed": 1.0
+    },
+    "honest_fpr": 0.008749751427516264,
+    "manoeuvre_fpr": 0.016415868673050615
+   },
+   {
+    "repeat": 1,
+    "C": 0.8744398194805522,
+    "per_attack": {
+     "constPosOffset": 0.862682652678906,
+     "constSpeedOffset": 0.8418195432422314,
+     "dataReplay": 0.9908759124087592,
+     "dos": 0.9994973611460166,
+     "feignedBraking": 0.8956743002544529,
+     "randomPosOffset": 0.9994339622641509,
+     "randomSpeedOffset": 0.7725886389630194,
+     "suddenStop": 1.0,
+     "zeroSpeed": 1.0
+    },
+    "honest_fpr": 0.009353427459447174,
+    "manoeuvre_fpr": 0.02106703146374829
+   },
+   {
+    "repeat": 2,
+    "C": 0.8729587732750401,
+    "per_attack": {
+     "constPosOffset": 0.8669913825402773,
+     "constSpeedOffset": 0.832272557094721,
+     "dataReplay": 0.9890510948905109,
+     "dos": 0.9997486805730083,
+     "feignedBraking": 0.8916030534351145,
+     "randomPosOffset": 0.9996226415094339,
+     "randomSpeedOffset": 0.7743042317956539,
+     "suddenStop": 1.0,
+     "zeroSpeed": 1.0
+    },
+    "honest_fpr": 0.008629016221130081,
+    "manoeuvre_fpr": 0.02161422708618331
+   },
+   {
+    "repeat": 3,
+    "C": 0.8665058665568821,
+    "per_attack": {
+     "constPosOffset": 0.8615586361933308,
+     "constSpeedOffset": 0.842755522276301,
+     "dataReplay": 0.9872262773722628,
+     "dos": 0.9997486805730083,
+     "feignedBraking": 0.878880407124682,
+     "randomPosOffset": 0.999811320754717,
+     "randomSpeedOffset": 0.7495234464353794,
+     "suddenStop": 1.0,
+     "zeroSpeed": 1.0
+    },
+    "honest_fpr": 0.008778159711371835,
+    "manoeuvre_fpr": 0.02079343365253078
+   },
+   {
+    "repeat": 4,
+    "C": 0.8688027693365085,
+    "per_attack": {
+     "constPosOffset": 0.855751217684526,
+     "constSpeedOffset": 0.8362036690378135,
+     "dataReplay": 0.9908759124087592,
+     "dos": 0.9994973611460166,
+     "feignedBraking": 0.8895674300254452,
+     "randomPosOffset": 0.9994339622641509,
+     "randomSpeedOffset": 0.7630575676706062,
+     "suddenStop": 1.0,
+     "zeroSpeed": 1.0
+    },
+    "honest_fpr": 0.009069344620891451,
+    "manoeuvre_fpr": 0.01969904240766074
+   }
+  ],
+  "rf": [
+   {
+    "repeat": 0,
+    "C": 0.8521030401208357,
+    "per_attack": {
+     "constPosOffset": 0.8578119145747471,
+     "constSpeedOffset": 0.7901535005615874,
+     "dataReplay": 0.9890510948905109,
+     "dos": 0.9994973611460166,
+     "feignedBraking": 0.899236641221374,
+     "randomPosOffset": 0.999245283018868,
+     "randomSpeedOffset": 0.714067861227602,
+     "suddenStop": 1.0,
+     "zeroSpeed": 1.0
+    },
+    "honest_fpr": 0.00848697480185222,
+    "manoeuvre_fpr": 0.029548563611491108
+   },
+   {
+    "repeat": 1,
+    "C": 0.8500053474165128,
+    "per_attack": {
+     "constPosOffset": 0.8563132259273136,
+     "constSpeedOffset": 0.7920254586297267,
+     "dataReplay": 0.9890510948905109,
+     "dos": 0.9994973611460166,
+     "feignedBraking": 0.9007633587786259,
+     "randomPosOffset": 0.9990566037735849,
+     "randomSpeedOffset": 0.701868089973313,
+     "suddenStop": 1.0,
+     "zeroSpeed": 1.0
+    },
+    "honest_fpr": 0.008692934859805119,
+    "manoeuvre_fpr": 0.028180574555403556
+   },
+   {
+    "repeat": 2,
+    "C": 0.8542195424818966,
+    "per_attack": {
+     "constPosOffset": 0.8623079805170476,
+     "constSpeedOffset": 0.791089479595657,
+     "dataReplay": 0.9890510948905109,
+     "dos": 0.9994973611460166,
+     "feignedBraking": 0.9007633587786259,
+     "randomPosOffset": 0.9990566037735849,
+     "randomSpeedOffset": 0.7178802897445673,
+     "suddenStop": 1.0,
+     "zeroSpeed": 1.0
+    },
+    "honest_fpr": 0.00883497627908298,
+    "manoeuvre_fpr": 0.03036935704514364
+   },
+   {
+    "repeat": 3,
+    "C": 0.850144328038826,
+    "per_attack": {
+     "constPosOffset": 0.8623079805170476,
+     "constSpeedOffset": 0.7895919131411456,
+     "dataReplay": 0.9872262773722628,
+     "dos": 0.9994973611460166,
+     "feignedBraking": 0.8946564885496183,
+     "randomPosOffset": 0.9990566037735849,
+     "randomSpeedOffset": 0.7051086542127335,
+     "suddenStop": 1.0,
+     "zeroSpeed": 1.0
+    },
+    "honest_fpr": 0.008295218885827108,
+    "manoeuvre_fpr": 0.028454172366621067
+   },
+   {
+    "repeat": 4,
+    "C": 0.8485526015689407,
+    "per_attack": {
+     "constPosOffset": 0.8572499063319595,
+     "constSpeedOffset": 0.7920254586297267,
+     "dataReplay": 0.9908759124087592,
+     "dos": 0.9994973611460166,
+     "feignedBraking": 0.899236641221374,
+     "randomPosOffset": 0.999245283018868,
+     "randomSpeedOffset": 0.6950057186427755,
+     "suddenStop": 1.0,
+     "zeroSpeed": 1.0
+    },
+    "honest_fpr": 0.008955711485469163,
+    "manoeuvre_fpr": 0.026265389876880985
+   }
+  ],
+  "ens": [
+   {
+    "repeat": 0,
+    "C": 0.862601299094041,
+    "per_attack": {
+     "constPosOffset": 0.8594979393031098,
+     "constSpeedOffset": 0.8287158367652565,
+     "dataReplay": 0.9908759124087592,
+     "dos": 0.9997486805730083,
+     "feignedBraking": 0.8865139949109415,
+     "randomPosOffset": 0.999811320754717,
+     "randomSpeedOffset": 0.7384674037361799,
+     "suddenStop": 1.0,
+     "zeroSpeed": 1.0
+    },
+    "honest_fpr": 0.009090650833783132,
+    "manoeuvre_fpr": 0.015595075239398085
+   },
+   {
+    "repeat": 1,
+    "C": 0.870738364900912,
+    "per_attack": {
+     "constPosOffset": 0.8639940052454103,
+     "constSpeedOffset": 0.8347061025833021,
+     "dataReplay": 0.9908759124087592,
+     "dos": 0.9997486805730083,
+     "feignedBraking": 0.8982188295165394,
+     "randomPosOffset": 0.9994339622641509,
+     "randomSpeedOffset": 0.7573389248951582,
+     "suddenStop": 1.0,
+     "zeroSpeed": 1.0
+    },
+    "honest_fpr": 0.009495468878725035,
+    "manoeuvre_fpr": 0.018057455540355677
+   },
+   {
+    "repeat": 2,
+    "C": 0.8711153436469317,
+    "per_attack": {
+     "constPosOffset": 0.8675533907830648,
+     "constSpeedOffset": 0.8384500187195807,
+     "dataReplay": 0.9908759124087592,
+     "dos": 0.9997486805730083,
+     "feignedBraking": 0.8880407124681934,
+     "randomPosOffset": 1.0,
+     "randomSpeedOffset": 0.7615325962638201,
+     "suddenStop": 1.0,
+     "zeroSpeed": 1.0
+    },
+    "honest_fpr": 0.00911195704667481,
+    "manoeuvre_fpr": 0.019151846785225718
+   },
+   {
+    "repeat": 3,
+    "C": 0.8671528070692396,
+    "per_attack": {
+     "constPosOffset": 0.8673660547021357,
+     "constSpeedOffset": 0.837701235492325,
+     "dataReplay": 0.9890510948905109,
+     "dos": 0.9997486805730083,
+     "feignedBraking": 0.8819338422391858,
+     "randomPosOffset": 0.999811320754717,
+     "randomSpeedOffset": 0.7489515821578345,
+     "suddenStop": 1.0,
+     "zeroSpeed": 1.0
+    },
+    "honest_fpr": 0.009246896394988779,
+    "manoeuvre_fpr": 0.014500683994528044
+   },
+   {
+    "repeat": 4,
+    "C": 0.8708085819427686,
+    "per_attack": {
+     "constPosOffset": 0.8602472836268266,
+     "constSpeedOffset": 0.8360164732309996,
+     "dataReplay": 0.9908759124087592,
+     "dos": 0.9994973611460166,
+     "feignedBraking": 0.8926208651399491,
+     "randomPosOffset": 0.9996226415094339,
+     "randomSpeedOffset": 0.7655356462066336,
+     "suddenStop": 1.0,
+     "zeroSpeed": 1.0
+    },
+    "honest_fpr": 0.009417346098122212,
+    "manoeuvre_fpr": 0.018878248974008208
+   }
+  ]
+ },
+ "summary": {
+  "xgb": {
+   "C_mean": 0.8568070136739582,
+   "C_sd": 0.0035711367385599475,
+   "honest_fpr_mean": 0.009465640180676686,
+   "per_attack_mean": {
+    "constPosOffset": 0.8564256275758713,
+    "constSpeedOffset": 0.8264320479221265,
+    "dataReplay": 0.9905109489051096,
+    "dos": 0.9997486805730083,
+    "feignedBraking": 0.8829516539440204,
+    "randomPosOffset": 0.9997735849056605,
+    "randomSpeedOffset": 0.7184521540221122,
+    "suddenStop": 1.0,
+    "zeroSpeed": 1.0
+   }
+  },
+  "lgbm": {
+   "C_mean": 0.8688614790303681,
+   "C_sd": 0.005152298489052239,
+   "honest_fpr_mean": 0.00891593988807136,
+   "per_attack_mean": {
+    "constPosOffset": 0.8600224803297115,
+    "constSpeedOffset": 0.8360913515537252,
+    "dataReplay": 0.9894160583941606,
+    "dos": 0.9996481528022116,
+    "feignedBraking": 0.889058524173028,
+    "randomPosOffset": 0.9995849056603774,
+    "randomSpeedOffset": 0.7595501334349981,
+    "suddenStop": 1.0,
+    "zeroSpeed": 1.0
+   }
+  },
+  "rf": {
+   "C_mean": 0.8510049719254024,
+   "C_sd": 0.0021962066756129432,
+   "honest_fpr_mean": 0.008653163262407318,
+   "per_attack_mean": {
+    "constPosOffset": 0.859198201573623,
+    "constSpeedOffset": 0.7909771621115687,
+    "dataReplay": 0.989051094890511,
+    "dos": 0.9994973611460166,
+    "feignedBraking": 0.8989312977099237,
+    "randomPosOffset": 0.999132075471698,
+    "randomSpeedOffset": 0.7067861227601984,
+    "suddenStop": 1.0,
+    "zeroSpeed": 1.0
+   }
+  },
+  "ens": {
+   "C_mean": 0.8684832793307787,
+   "C_sd": 0.0036670169645917133,
+   "honest_fpr_mean": 0.009272463850458794,
+   "per_attack_mean": {
+    "constPosOffset": 0.8637317347321094,
+    "constSpeedOffset": 0.8351179333582927,
+    "dataReplay": 0.9905109489051096,
+    "dos": 0.99969841668761,
+    "feignedBraking": 0.8894656488549618,
+    "randomPosOffset": 0.9997358490566037,
+    "randomSpeedOffset": 0.7543652306519253,
+    "suddenStop": 1.0,
+    "zeroSpeed": 1.0
+   }
+  }
+ },
+ "machine": {
+  "platform": "Linux-6.18.44-fc-v726-x86_64-with-glibc2.39",
+  "cpus": 2,
+  "python": "3.13.18",
+  "sklearn": "1.9.1",
+  "lightgbm": "4.7.0",
+  "xgboost": "3.2.0",
+  "pandas": "3.0.5",
+  "smoke": false,
+  "finished": "2026-11-23 14:02:06"
+ }
+}

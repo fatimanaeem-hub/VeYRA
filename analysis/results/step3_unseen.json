@@ -1,0 +1,792 @@
+{
+ "tuned": {
+  "xgb": {
+   "n": 447,
+   "depth": 9,
+   "lr": 0.17660009604300636,
+   "sub": 0.9553581705266707,
+   "col": 0.8104677326000247,
+   "mcw": 4.045211940693326,
+   "lam": 7.836536606262525
+  },
+  "lgbm": {
+   "n": 299,
+   "leaves": 135,
+   "lr": 0.09175569044879545,
+   "sub": 0.7418933821881458,
+   "col": 0.9669162544945972,
+   "mcs": 183,
+   "lam": 1.308914876011731
+  },
+  "rf": {
+   "n": 248,
+   "ms": 0.3320113812082225,
+   "leaf": 2,
+   "mf": "sqrt",
+   "md": 30
+  }
+ },
+ "machine": {
+  "platform": "Linux-6.18.44-fc-v726-x86_64-with-glibc2.39",
+  "cpus": 2,
+  "python": "3.13.18",
+  "sklearn": "1.9.1",
+  "lightgbm": "4.7.0",
+  "xgboost": "3.2.0",
+  "pandas": "3.0.5",
+  "smoke": false,
+  "finished": "2026-11-21 19:33:57"
+ },
+ "step3": {
+  "A": {
+   "xgb": 0.7019189257571012,
+   "lgbm": 0.7103271869806372,
+   "rf": 0.7404449829269087,
+   "ens": 0.7103298691061934
+  },
+  "families": {
+   "xgb": {
+    "position": [
+     {
+      "repeat": 0,
+      "recall": 0.5592483944797432,
+      "per_attack": {
+       "constPosOffset": 0.12147297943567671,
+       "randomPosOffset": 0.9970238095238095
+      }
+     },
+     {
+      "repeat": 1,
+      "recall": 0.5817612614151352,
+      "per_attack": {
+       "constPosOffset": 0.16451458632233382,
+       "randomPosOffset": 0.9990079365079365
+      }
+     },
+     {
+      "repeat": 2,
+      "recall": 0.565695739677985,
+      "per_attack": {
+       "constPosOffset": 0.13486370157819225,
+       "randomPosOffset": 0.9965277777777778
+      }
+     },
+     {
+      "repeat": 3,
+      "recall": 0.5824608298603995,
+      "per_attack": {
+       "constPosOffset": 0.16690578670492587,
+       "randomPosOffset": 0.998015873015873
+      }
+     },
+     {
+      "repeat": 4,
+      "recall": 0.575021421170094,
+      "per_attack": {
+       "constPosOffset": 0.15351506456241032,
+       "randomPosOffset": 0.9965277777777778
+      }
+     }
+    ],
+    "speed": [
+     {
+      "repeat": 0,
+      "recall": 0.949246763202384,
+      "per_attack": {
+       "constSpeedOffset": 0.9492284718765555,
+       "randomSpeedOffset": 0.9492650545282124
+      }
+     },
+     {
+      "repeat": 1,
+      "recall": 0.961206930123123,
+      "per_attack": {
+       "constSpeedOffset": 0.95370831259333,
+       "randomSpeedOffset": 0.968705547652916
+      }
+     },
+     {
+      "repeat": 2,
+      "recall": 0.9445523829349246,
+      "per_attack": {
+       "constSpeedOffset": 0.9512195121951219,
+       "randomSpeedOffset": 0.9378852536747273
+      }
+     },
+     {
+      "repeat": 3,
+      "recall": 0.9491394934270416,
+      "per_attack": {
+       "constSpeedOffset": 0.9547038327526133,
+       "randomSpeedOffset": 0.9435751541014699
+      }
+     },
+     {
+      "repeat": 4,
+      "recall": 0.9525648097076669,
+      "per_attack": {
+       "constSpeedOffset": 0.9591836734693877,
+       "randomSpeedOffset": 0.9459459459459459
+      }
+     }
+    ],
+    "replay_dos": [
+     {
+      "repeat": 0,
+      "recall": 0.6335758927891144,
+      "per_attack": {
+       "dataReplay": 0.26893576222435284,
+       "dos": 0.998216023353876
+      }
+     },
+     {
+      "repeat": 1,
+      "recall": 0.6344941206361923,
+      "per_attack": {
+       "dataReplay": 0.2708533077660594,
+       "dos": 0.998134933506325
+      }
+     },
+     {
+      "repeat": 2,
+      "recall": 0.6500741781625585,
+      "per_attack": {
+       "dataReplay": 0.30201342281879195,
+       "dos": 0.998134933506325
+      }
+     },
+     {
+      "repeat": 3,
+      "recall": 0.6362900314065723,
+      "per_attack": {
+       "dataReplay": 0.27468839884947266,
+       "dos": 0.9978916639636718
+      }
+     },
+     {
+      "repeat": 4,
+      "recall": 0.6345752104837433,
+      "per_attack": {
+       "dataReplay": 0.2708533077660594,
+       "dos": 0.9982971132014272
+      }
+     }
+    ],
+    "braking_stop_zero": [
+     {
+      "repeat": 0,
+      "recall": 0.6332781023438713,
+      "per_attack": {
+       "feignedBraking": 0.021242697822623474,
+       "suddenStop": 0.8967022308438409,
+       "zeroSpeed": 0.9818893783651493
+      }
+     },
+     {
+      "repeat": 1,
+      "recall": 0.6433680170460948,
+      "per_attack": {
+       "feignedBraking": 0.016994158258098777,
+       "suddenStop": 0.9219204655674103,
+       "zeroSpeed": 0.9911894273127754
+      }
+     },
+     {
+      "repeat": 2,
+      "recall": 0.6483954033232892,
+      "per_attack": {
+       "feignedBraking": 0.022304832713754646,
+       "suddenStop": 0.9238603297769156,
+       "zeroSpeed": 0.9990210474791973
+      }
+     },
+     {
+      "repeat": 3,
+      "recall": 0.6536590739323402,
+      "per_attack": {
+       "feignedBraking": 0.025491237387148168,
+       "suddenStop": 0.9369544131910766,
+       "zeroSpeed": 0.9985315712187959
+      }
+     },
+     {
+      "repeat": 4,
+      "recall": 0.6497704590197527,
+      "per_attack": {
+       "feignedBraking": 0.01964949548592671,
+       "suddenStop": 0.9316197866149369,
+       "zeroSpeed": 0.9980420949583945
+      }
+     }
+    ]
+   },
+   "lgbm": {
+    "position": [
+     {
+      "repeat": 0,
+      "recall": 0.5910513595682175,
+      "per_attack": {
+       "constPosOffset": 0.18507890961262555,
+       "randomPosOffset": 0.9970238095238095
+      }
+     },
+     {
+      "repeat": 1,
+      "recall": 0.5704870362779259,
+      "per_attack": {
+       "constPosOffset": 0.1439502630320421,
+       "randomPosOffset": 0.9970238095238095
+      }
+     },
+     {
+      "repeat": 2,
+      "recall": 0.5704781404431691,
+      "per_attack": {
+       "constPosOffset": 0.1444285031085605,
+       "randomPosOffset": 0.9965277777777778
+      }
+     },
+     {
+      "repeat": 3,
+      "recall": 0.5939119041925713,
+      "per_attack": {
+       "constPosOffset": 0.1912960306073649,
+       "randomPosOffset": 0.9965277777777778
+      }
+     },
+     {
+      "repeat": 4,
+      "recall": 0.6001646085263374,
+      "per_attack": {
+       "constPosOffset": 0.20181731229076996,
+       "randomPosOffset": 0.9985119047619048
+      }
+     }
+    ],
+    "speed": [
+     {
+      "repeat": 0,
+      "recall": 0.9654378908000767,
+      "per_attack": {
+       "constSpeedOffset": 0.9621702339472374,
+       "randomSpeedOffset": 0.968705547652916
+      }
+     },
+     {
+      "repeat": 1,
+      "recall": 0.9688160036592093,
+      "per_attack": {
+       "constSpeedOffset": 0.9646590343454455,
+       "randomSpeedOffset": 0.972972972972973
+      }
+     },
+     {
+      "repeat": 2,
+      "recall": 0.9541653597219342,
+      "per_attack": {
+       "constSpeedOffset": 0.9566948730711797,
+       "randomSpeedOffset": 0.9516358463726885
+      }
+     },
+     {
+      "repeat": 3,
+      "recall": 0.9532288438395169,
+      "per_attack": {
+       "constSpeedOffset": 0.9571926331508213,
+       "randomSpeedOffset": 0.9492650545282124
+      }
+     },
+     {
+      "repeat": 4,
+      "recall": 0.9555631710408897,
+      "per_attack": {
+       "constSpeedOffset": 0.9656545545047287,
+       "randomSpeedOffset": 0.9454717875770507
+      }
+     }
+    ],
+    "replay_dos": [
+     {
+      "repeat": 0,
+      "recall": 0.6506751993193118,
+      "per_attack": {
+       "dataReplay": 0.3029721955896453,
+       "dos": 0.9983782030489783
+      }
+     },
+     {
+      "repeat": 1,
+      "recall": 0.6420056994578565,
+      "per_attack": {
+       "dataReplay": 0.2857142857142857,
+       "dos": 0.9982971132014272
+      }
+     },
+     {
+      "repeat": 2,
+      "recall": 0.654429200555174,
+      "per_attack": {
+       "dataReplay": 0.31064237775647174,
+       "dos": 0.998216023353876
+      }
+     },
+     {
+      "repeat": 3,
+      "recall": 0.6324179717493235,
+      "per_attack": {
+       "dataReplay": 0.2665388302972196,
+       "dos": 0.9982971132014272
+      }
+     },
+     {
+      "repeat": 4,
+      "recall": 0.6417660062651431,
+      "per_attack": {
+       "dataReplay": 0.28523489932885904,
+       "dos": 0.9982971132014272
+      }
+     }
+    ],
+    "braking_stop_zero": [
+     {
+      "repeat": 0,
+      "recall": 0.6476427806647206,
+      "per_attack": {
+       "feignedBraking": 0.030801911842804036,
+       "suddenStop": 0.9224054316197866,
+       "zeroSpeed": 0.9897209985315712
+      }
+     },
+     {
+      "repeat": 1,
+      "recall": 0.6469002834611978,
+      "per_attack": {
+       "feignedBraking": 0.026553372278279343,
+       "suddenStop": 0.915615906886518,
+       "zeroSpeed": 0.9985315712187959
+      }
+     },
+     {
+      "repeat": 2,
+      "recall": 0.6536094987070148,
+      "per_attack": {
+       "feignedBraking": 0.029208709506107277,
+       "suddenStop": 0.9316197866149369,
+       "zeroSpeed": 1.0
+      }
+     },
+     {
+      "repeat": 3,
+      "recall": 0.6550643968641437,
+      "per_attack": {
+       "feignedBraking": 0.029208709506107277,
+       "suddenStop": 0.9359844810863239,
+       "zeroSpeed": 1.0
+      }
+     },
+     {
+      "repeat": 4,
+      "recall": 0.6587283844990118,
+      "per_attack": {
+       "feignedBraking": 0.032926181625066386,
+       "suddenStop": 0.9432589718719689,
+       "zeroSpeed": 1.0
+      }
+     }
+    ]
+   },
+   "rf": {
+    "position": [
+     {
+      "repeat": 0,
+      "recall": 0.5663953081232493,
+      "per_attack": {
+       "constPosOffset": 0.13725490196078433,
+       "randomPosOffset": 0.9955357142857143
+      }
+     },
+     {
+      "repeat": 1,
+      "recall": 0.5934247682812963,
+      "per_attack": {
+       "constPosOffset": 0.1908177905308465,
+       "randomPosOffset": 0.996031746031746
+      }
+     },
+     {
+      "repeat": 2,
+      "recall": 0.5707083646466717,
+      "per_attack": {
+       "constPosOffset": 0.14538498326159732,
+       "randomPosOffset": 0.996031746031746
+      }
+     },
+     {
+      "repeat": 3,
+      "recall": 0.5893597276308897,
+      "per_attack": {
+       "constPosOffset": 0.18268770923003347,
+       "randomPosOffset": 0.996031746031746
+      }
+     },
+     {
+      "repeat": 4,
+      "recall": 0.5903339994534399,
+      "per_attack": {
+       "constPosOffset": 0.1836441893830703,
+       "randomPosOffset": 0.9970238095238095
+      }
+     }
+    ],
+    "speed": [
+     {
+      "repeat": 0,
+      "recall": 0.9795907746577103,
+      "per_attack": {
+       "constSpeedOffset": 0.96913887506222,
+       "randomSpeedOffset": 0.9900426742532006
+      }
+     },
+     {
+      "repeat": 1,
+      "recall": 0.9798396546975311,
+      "per_attack": {
+       "constSpeedOffset": 0.9696366351418616,
+       "randomSpeedOffset": 0.9900426742532006
+      }
+     },
+     {
+      "repeat": 2,
+      "recall": 0.9805626931062471,
+      "per_attack": {
+       "constSpeedOffset": 0.9701343952215032,
+       "randomSpeedOffset": 0.990990990990991
+      }
+     },
+     {
+      "repeat": 3,
+      "recall": 0.9748502530457417,
+      "per_attack": {
+       "constSpeedOffset": 0.9591836734693877,
+       "randomSpeedOffset": 0.9905168326220958
+      }
+     },
+     {
+      "repeat": 4,
+      "recall": 0.9798514555529043,
+      "per_attack": {
+       "constSpeedOffset": 0.9701343952215032,
+       "randomSpeedOffset": 0.9895685158843054
+      }
+     }
+    ],
+    "replay_dos": [
+     {
+      "repeat": 0,
+      "recall": 0.6636591766496069,
+      "per_attack": {
+       "dataReplay": 0.3288590604026846,
+       "dos": 0.9984592928965293
+      }
+     },
+     {
+      "repeat": 1,
+      "recall": 0.6631797902641803,
+      "per_attack": {
+       "dataReplay": 0.32790028763183127,
+       "dos": 0.9984592928965293
+      }
+     },
+     {
+      "repeat": 2,
+      "recall": 0.6628590072239159,
+      "per_attack": {
+       "dataReplay": 0.3274209012464046,
+       "dos": 0.9982971132014272
+      }
+     },
+     {
+      "repeat": 3,
+      "recall": 0.6636186317258315,
+      "per_attack": {
+       "dataReplay": 0.3288590604026846,
+       "dos": 0.9983782030489783
+      }
+     },
+     {
+      "repeat": 4,
+      "recall": 0.6626193140312026,
+      "per_attack": {
+       "dataReplay": 0.32694151486097794,
+       "dos": 0.9982971132014272
+      }
+     }
+    ],
+    "braking_stop_zero": [
+     {
+      "repeat": 0,
+      "recall": 0.7413399540926385,
+      "per_attack": {
+       "feignedBraking": 0.2857142857142857,
+       "suddenStop": 0.9495635305528612,
+       "zeroSpeed": 0.9887420460107684
+      }
+     },
+     {
+      "repeat": 1,
+      "recall": 0.7334660799361666,
+      "per_attack": {
+       "feignedBraking": 0.2527881040892193,
+       "suddenStop": 0.949078564500485,
+       "zeroSpeed": 0.9985315712187959
+      }
+     },
+     {
+      "repeat": 2,
+      "recall": 0.7417599125292598,
+      "per_attack": {
+       "feignedBraking": 0.2766861391396707,
+       "suddenStop": 0.9485935984481086,
+       "zeroSpeed": 1.0
+      }
+     },
+     {
+      "repeat": 3,
+      "recall": 0.7428066802893278,
+      "per_attack": {
+       "feignedBraking": 0.2793414763674987,
+       "suddenStop": 0.949078564500485,
+       "zeroSpeed": 1.0
+      }
+     },
+     {
+      "repeat": 4,
+      "recall": 0.7286741126003634,
+      "per_attack": {
+       "feignedBraking": 0.2379182156133829,
+       "suddenStop": 0.9485935984481086,
+       "zeroSpeed": 0.9995105237395986
+      }
+     }
+    ]
+   },
+   "ens": {
+    "position": [
+     {
+      "repeat": 0,
+      "recall": 0.575021421170094,
+      "per_attack": {
+       "constPosOffset": 0.15351506456241032,
+       "randomPosOffset": 0.9965277777777778
+      }
+     },
+     {
+      "repeat": 1,
+      "recall": 0.5793611651977865,
+      "per_attack": {
+       "constPosOffset": 0.1602104256336681,
+       "randomPosOffset": 0.9985119047619048
+      }
+     },
+     {
+      "repeat": 2,
+      "recall": 0.5704781404431691,
+      "per_attack": {
+       "constPosOffset": 0.1444285031085605,
+       "randomPosOffset": 0.9965277777777778
+      }
+     },
+     {
+      "repeat": 3,
+      "recall": 0.595851552002915,
+      "per_attack": {
+       "constPosOffset": 0.19368723098995697,
+       "randomPosOffset": 0.998015873015873
+      }
+     },
+     {
+      "repeat": 4,
+      "recall": 0.5908300311994716,
+      "per_attack": {
+       "constPosOffset": 0.1836441893830703,
+       "randomPosOffset": 0.998015873015873
+      }
+     }
+    ],
+    "speed": [
+     {
+      "repeat": 0,
+      "recall": 0.9666586892884343,
+      "per_attack": {
+       "constSpeedOffset": 0.9636635141861623,
+       "randomSpeedOffset": 0.9696538643907064
+      }
+     },
+     {
+      "repeat": 1,
+      "recall": 0.9711395920821926,
+      "per_attack": {
+       "constSpeedOffset": 0.9626679940268791,
+       "randomSpeedOffset": 0.979611190137506
+      }
+     },
+     {
+      "repeat": 2,
+      "recall": 0.9613603412429746,
+      "per_attack": {
+       "constSpeedOffset": 0.960179193628671,
+       "randomSpeedOffset": 0.9625414888572783
+      }
+     },
+     {
+      "repeat": 3,
+      "recall": 0.9584917893188569,
+      "per_attack": {
+       "constSpeedOffset": 0.9591836734693877,
+       "randomSpeedOffset": 0.9577999051683262
+      }
+     },
+     {
+      "repeat": 4,
+      "recall": 0.9619643090209751,
+      "per_attack": {
+       "constSpeedOffset": 0.9656545545047287,
+       "randomSpeedOffset": 0.9582740635372214
+      }
+     }
+    ],
+    "replay_dos": [
+     {
+      "repeat": 0,
+      "recall": 0.6473194946213252,
+      "per_attack": {
+       "dataReplay": 0.2962607861936721,
+       "dos": 0.9983782030489783
+      }
+     },
+     {
+      "repeat": 1,
+      "recall": 0.6408072334942898,
+      "per_attack": {
+       "dataReplay": 0.28331735378715245,
+       "dos": 0.9982971132014272
+      }
+     },
+     {
+      "repeat": 2,
+      "recall": 0.654868042016825,
+      "per_attack": {
+       "dataReplay": 0.311601150527325,
+       "dos": 0.998134933506325
+      }
+     },
+     {
+      "repeat": 3,
+      "recall": 0.6352537451381077,
+      "per_attack": {
+       "dataReplay": 0.2722914669223394,
+       "dos": 0.998216023353876
+      }
+     },
+     {
+      "repeat": 4,
+      "recall": 0.6442034831160519,
+      "per_attack": {
+       "dataReplay": 0.2900287631831256,
+       "dos": 0.9983782030489783
+      }
+     }
+    ],
+    "braking_stop_zero": [
+     {
+      "repeat": 0,
+      "recall": 0.6435512523204898,
+      "per_attack": {
+       "feignedBraking": 0.02389803505045141,
+       "suddenStop": 0.9209505334626577,
+       "zeroSpeed": 0.9858051884483603
+      }
+     },
+     {
+      "repeat": 1,
+      "recall": 0.6478845463211247,
+      "per_attack": {
+       "feignedBraking": 0.02177376526818906,
+       "suddenStop": 0.9262851600387972,
+       "zeroSpeed": 0.9955947136563876
+      }
+     },
+     {
+      "repeat": 2,
+      "recall": 0.6514004092292757,
+      "per_attack": {
+       "feignedBraking": 0.025491237387148168,
+       "suddenStop": 0.9287099903006789,
+       "zeroSpeed": 1.0
+      }
+     },
+     {
+      "repeat": 3,
+      "recall": 0.6546949847693703,
+      "per_attack": {
+       "feignedBraking": 0.027615507169410514,
+       "suddenStop": 0.9364694471387003,
+       "zeroSpeed": 1.0
+      }
+     },
+     {
+      "repeat": 4,
+      "recall": 0.6554571601301415,
+      "per_attack": {
+       "feignedBraking": 0.026022304832713755,
+       "suddenStop": 0.9403491755577109,
+       "zeroSpeed": 1.0
+      }
+     }
+    ]
+   }
+  }
+ },
+ "step3b": {
+  "xgb": {
+   "per_attack_mean": {
+    "accelerationMultiplication": 0.018042388744641025,
+    "positionMirroring": 0.029723991507431,
+    "reversedHeading": 0.003556411165712549,
+    "suddenConstantSpeed": 0.4650749217849498,
+    "timeDelayAttack": 0.008616358053410253
+   },
+   "macro": 0.10500281425122893
+  },
+  "lgbm": {
+   "per_attack_mean": {
+    "accelerationMultiplication": 0.010506611919570074,
+    "positionMirroring": 0.02331764054278593,
+    "reversedHeading": 0.005856426364050864,
+    "suddenConstantSpeed": 0.3210933640704759,
+    "timeDelayAttack": 0.006439006234297944
+   },
+   "macro": 0.07344260982623614
+  },
+  "rf": {
+   "per_attack_mean": {
+    "accelerationMultiplication": 0.004456252641748687,
+    "positionMirroring": 0.020788331948675347,
+    "reversedHeading": 0.0006281979836871168,
+    "suddenConstantSpeed": 0.519446731434217,
+    "timeDelayAttack": 0.005666697683074346
+   },
+   "macro": 0.11019724233828052
+  },
+  "ens": {
+   "per_attack_mean": {
+    "accelerationMultiplication": 0.01443149568262786,
+    "positionMirroring": 0.02773008400258469,
+    "reversedHeading": 0.004204873600486348,
+    "suddenConstantSpeed": 0.45862012185081513,
+    "timeDelayAttack": 0.008244161161254305
+   },
+   "macro": 0.10264614725955365
+  }
+ }
+}

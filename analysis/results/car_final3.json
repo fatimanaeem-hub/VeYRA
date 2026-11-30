@@ -1,0 +1,72 @@
+{
+ "D + TR3 (frozen)": {
+  "metrics": {
+   "cf4_honest_flagged": 0.02236842105263158,
+   "cf4_attackers_caught": 1.0,
+   "cf4_ttc_median": 3.0,
+   "cf4_ttc_p90": 11.0,
+   "cf4_lies_through": 0.03764857051076132,
+   "cf4_manoeuvre_cars_flagged": 0.05714285714285714,
+   "known_honest_flagged": 0.0005555555555555556,
+   "known_attackers_caught": 1.0,
+   "known_ttc_median": 3.0,
+   "known_ttc_p90": 7.0,
+   "known_lies_through": 0.021292303194210948,
+   "known_manoeuvre_cars_flagged": 0.0,
+   "subtle_honest_flagged": 0.0,
+   "subtle_attackers_caught": 0.9758333333333333,
+   "subtle_ttc_median": 6.0,
+   "subtle_ttc_p90": 14.0,
+   "subtle_lies_through": 0.08070775458923711,
+   "subtle_manoeuvre_cars_flagged": 0.0
+  },
+  "reading_level": {
+   "fpr": 0.013372360443236461,
+   "recall": 0.9486668808223577
+  },
+  "rule": [
+   0.005,
+   4,
+   8,
+   0
+  ]
+ },
+ "option-1 model (D, no TR3; reference)": {
+  "metrics": {
+   "cf4_honest_flagged": 0.12401315789473684,
+   "cf4_attackers_caught": 1.0,
+   "cf4_ttc_median": 4.0,
+   "cf4_ttc_p90": 10.500000000000114,
+   "cf4_lies_through": 0.04702858978477353,
+   "cf4_manoeuvre_cars_flagged": 0.21142857142857144,
+   "known_honest_flagged": 0.0011111111111111111,
+   "known_attackers_caught": 1.0,
+   "known_ttc_median": 4.0,
+   "known_ttc_p90": 9.0,
+   "known_lies_through": 0.028265477669760983,
+   "known_manoeuvre_cars_flagged": 0.005063291139240506,
+   "subtle_honest_flagged": 0.0005172413793103448,
+   "subtle_attackers_caught": 0.9733333333333334,
+   "subtle_ttc_median": 6.0,
+   "subtle_ttc_p90": 31.999999999999993,
+   "subtle_lies_through": 0.08984434982899421,
+   "subtle_manoeuvre_cars_flagged": 0.002181818181818182
+  },
+  "reading_level": {
+   "fpr": 0.061965293748693286,
+   "recall": 0.9792161901702539
+  },
+  "rule": [
+   0.01,
+   5,
+   8,
+   0
+  ]
+ },
+ "criteria": {
+  "1 CF4 honest cars flagged <= 2%": 0.0,
+  "2 CF4 attacker cars caught >= 98%": 1.0,
+  "3 CF4 median time to catch <= 10 s": 1.0,
+  "4 known: caught >= 98%, honest cars <= 2%, manoeuvre cars <= 3%": 1.0
+ }
+}

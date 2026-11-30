@@ -1,0 +1,76 @@
+{
+ "frozen (0.5%, 4 of 6)": {
+  "metrics": {
+   "cf5_honest_flagged": 0.03554006968641115,
+   "cf5_attackers_caught": 0.9428571428571428,
+   "cf5_ttc_median": 3.0,
+   "cf5_ttc_p90": 5.0,
+   "cf5_lies_through": 0.03937606501507406,
+   "cf5_manoeuvre_cars_flagged": 0.014634146341463415,
+   "known_honest_flagged": 0.0005555555555555556,
+   "known_attackers_caught": 1.0,
+   "known_ttc_median": 3.0,
+   "known_ttc_p90": 9.0,
+   "known_lies_through": 0.023302390176156713,
+   "known_manoeuvre_cars_flagged": 0.0,
+   "subtle_honest_flagged": 0.0,
+   "subtle_attackers_caught": 0.9691666666666666,
+   "subtle_ttc_median": 6.0,
+   "subtle_ttc_p90": 20.0,
+   "subtle_lies_through": 0.09202903608571229,
+   "subtle_manoeuvre_cars_flagged": 0.0
+  },
+  "reading_level": {
+   "fpr": 0.016831528692233283,
+   "recall": 0.9671254423908768
+  },
+  "rule": [
+   0.005,
+   4,
+   6,
+   0
+  ]
+ },
+ "option-2 rule (0.5%, 4 of 8; reference)": {
+  "metrics": {
+   "cf5_honest_flagged": 0.037630662020905925,
+   "cf5_attackers_caught": 0.9464285714285714,
+   "cf5_ttc_median": 3.0,
+   "cf5_ttc_p90": 5.0,
+   "cf5_lies_through": 0.0382487875213003,
+   "cf5_manoeuvre_cars_flagged": 0.02926829268292683,
+   "known_honest_flagged": 0.0005555555555555556,
+   "known_attackers_caught": 1.0,
+   "known_ttc_median": 3.0,
+   "known_ttc_p90": 7.0,
+   "known_lies_through": 0.021292303194210948,
+   "known_manoeuvre_cars_flagged": 0.0,
+   "subtle_honest_flagged": 0.0,
+   "subtle_attackers_caught": 0.9758333333333333,
+   "subtle_ttc_median": 6.0,
+   "subtle_ttc_p90": 14.0,
+   "subtle_lies_through": 0.08070775458923711,
+   "subtle_manoeuvre_cars_flagged": 0.0
+  },
+  "reading_level": {
+   "fpr": 0.016831528692233283,
+   "recall": 0.9671254423908768
+  },
+  "rule": [
+   0.005,
+   4,
+   8,
+   0
+  ]
+ },
+ "criteria": {
+  "1 CF5 honest cars flagged <= 2%": 0.0,
+  "2 CF5 attacker cars caught >= 98%": 0.0,
+  "3 CF5 median time to catch <= 10 s": 1.0,
+  "4 known: caught >= 98%, honest cars <= 2%, manoeuvre cars <= 3%": 1.0
+ },
+ "honest_cars_ci_over_runs": [
+  0.027100296328004658,
+  0.044086163736701364
+ ]
+}

@@ -1,0 +1,325 @@
+{
+ "settings": {
+  "n": 299,
+  "leaves": 135,
+  "lr": 0.09175569044879545,
+  "sub": 0.7418933821881458,
+  "col": 0.9669162544945972,
+  "mcs": 183,
+  "lam": 1.308914876011731
+ },
+ "calibration_naive_robust": {
+  "route0": [
+   {
+    "rsu[0]": 339.2527078737563,
+    "rsu[1]": 856.1956321425613,
+    "rsu[2]": 1966.3800182060436
+   },
+   {
+    "rsu[0]": 402.0248163980961,
+    "rsu[1]": 505.7699763248143,
+    "rsu[2]": 328.7371532320613
+   }
+  ],
+  "trainmix": [
+   {
+    "rsu[0]": 1304.2964058832638,
+    "rsu[1]": 491.63702867596413,
+    "rsu[2]": 362.38991534342745
+   },
+   {
+    "rsu[0]": 394.2188600172363,
+    "rsu[1]": 506.7315484282719,
+    "rsu[2]": 410.29694188438833
+   }
+  ],
+  "dev_confirm": [
+   {
+    "rsu[1]": 432.65098856891416,
+    "rsu[2]": 533.2490279760389
+   },
+   {
+    "rsu[1]": 516.2199991769613,
+    "rsu[2]": 597.6039260679809
+   }
+  ]
+ },
+ "repeats": {
+  "C per-RSU calibrated + gap": [
+   {
+    "dev_confirm": {
+     "recall": 0.9583780009600598,
+     "honest_fpr": 0.03573763347134452,
+     "per_attack": {
+      "constPosOffset": 0.8266666666666667,
+      "constSpeedOffset": 0.949748743718593,
+      "dataReplay": 0.8571428571428571,
+      "dos": 0.9984662576687117,
+      "feignedBraking": 1.0,
+      "randomPosOffset": 1.0,
+      "randomSpeedOffset": 0.9933774834437086,
+      "suddenStop": 1.0,
+      "zeroSpeed": 1.0
+     },
+     "fpr_beyond_450m": 0.015873015873015872,
+     "fpr_within_450m": 0.03889871179590806
+    },
+    "veyra_test": {
+     "recall": 0.9871352444087571,
+     "honest_fpr": 0.007038130035600524,
+     "per_attack": {
+      "constPosOffset": 0.9316116690578671,
+      "constSpeedOffset": 0.9920358387257342,
+      "dataReplay": 0.9894281595386833,
+      "dos": 0.9987025624391827,
+      "feignedBraking": 0.976775956284153,
+      "randomPosOffset": 1.0,
+      "randomSpeedOffset": 0.9971550497866287,
+      "suddenStop": 0.9994869163673679,
+      "zeroSpeed": 0.9990210474791973
+     },
+     "manoeuvre_fpr": 0.017249205628688154
+    },
+    "subtle_C": 0.8646738885943103,
+    "step5_routes": {
+     "recall": 0.9922895691328455,
+     "honest_fpr": 0.057984568622866495
+    },
+    "step5_dense": {
+     "recall": 0.9939473139123047,
+     "honest_fpr": 0.01223360873727882
+    }
+   },
+   {
+    "dev_confirm": {
+     "recall": 0.9559902684910693,
+     "honest_fpr": 0.030725648289387668,
+     "per_attack": {
+      "constPosOffset": 0.8133333333333334,
+      "constSpeedOffset": 0.949748743718593,
+      "dataReplay": 0.8571428571428571,
+      "dos": 0.9969325153374233,
+      "feignedBraking": 1.0,
+      "randomPosOffset": 1.0,
+      "randomSpeedOffset": 0.9867549668874173,
+      "suddenStop": 1.0,
+      "zeroSpeed": 1.0
+     },
+     "fpr_beyond_450m": 0.02142857142857143,
+     "fpr_within_450m": 0.032205102298560245
+    },
+    "veyra_test": {
+     "recall": 0.9858298567372358,
+     "honest_fpr": 0.007202079820123665,
+     "per_attack": {
+      "constPosOffset": 0.9301769488283118,
+      "constSpeedOffset": 0.9920358387257342,
+      "dataReplay": 0.9889476213358962,
+      "dos": 0.9986214725916315,
+      "feignedBraking": 0.9699453551912568,
+      "randomPosOffset": 1.0,
+      "randomSpeedOffset": 0.9966808914177335,
+      "suddenStop": 0.9994869163673679,
+      "zeroSpeed": 0.9965736661771905
+     },
+     "manoeuvre_fpr": 0.019518837948252384
+    },
+    "subtle_C": 0.8645189474998363,
+    "step5_routes": {
+     "recall": 0.9902496746649159,
+     "honest_fpr": 0.05058062504871016
+    },
+    "step5_dense": {
+     "recall": 0.9925572916453108,
+     "honest_fpr": 0.012162689266338074
+    }
+   },
+   {
+    "dev_confirm": {
+     "recall": 0.9569134026805352,
+     "honest_fpr": 0.031815210285465245,
+     "per_attack": {
+      "constPosOffset": 0.8266666666666667,
+      "constSpeedOffset": 0.9447236180904522,
+      "dataReplay": 0.8571428571428571,
+      "dos": 0.9969325153374233,
+      "feignedBraking": 1.0,
+      "randomPosOffset": 1.0,
+      "randomSpeedOffset": 0.9867549668874173,
+      "suddenStop": 1.0,
+      "zeroSpeed": 1.0
+     },
+     "fpr_beyond_450m": 0.02142857142857143,
+     "fpr_within_450m": 0.03346804748673907
+    },
+    "veyra_test": {
+     "recall": 0.9874208206579436,
+     "honest_fpr": 0.007775904065954656,
+     "per_attack": {
+      "constPosOffset": 0.9383070301291249,
+      "constSpeedOffset": 0.9920358387257342,
+      "dataReplay": 0.9908697741470447,
+      "dos": 0.9987025624391827,
+      "feignedBraking": 0.9726775956284153,
+      "randomPosOffset": 1.0,
+      "randomSpeedOffset": 0.9971550497866287,
+      "suddenStop": 0.9994869163673679,
+      "zeroSpeed": 0.9975526186979932
+     },
+     "manoeuvre_fpr": 0.019064911484339538
+    },
+    "subtle_C": 0.8575864575248975,
+    "step5_routes": {
+     "recall": 0.9860445894424963,
+     "honest_fpr": 0.054165692463564806
+    },
+    "step5_dense": {
+     "recall": 0.9926837493233305,
+     "honest_fpr": 0.01207403992766214
+    }
+   },
+   {
+    "dev_confirm": {
+     "recall": 0.9604178297335567,
+     "honest_fpr": 0.035301808672913486,
+     "per_attack": {
+      "constPosOffset": 0.84,
+      "constSpeedOffset": 0.9547738693467337,
+      "dataReplay": 0.8571428571428571,
+      "dos": 0.9984662576687117,
+      "feignedBraking": 1.0,
+      "randomPosOffset": 1.0,
+      "randomSpeedOffset": 0.9933774834437086,
+      "suddenStop": 1.0,
+      "zeroSpeed": 1.0
+     },
+     "fpr_beyond_450m": 0.024603174603174603,
+     "fpr_within_450m": 0.037004294013639805
+    },
+    "veyra_test": {
+     "recall": 0.9870243618981723,
+     "honest_fpr": 0.0071435263256511145,
+     "per_attack": {
+      "constPosOffset": 0.9340028694404591,
+      "constSpeedOffset": 0.9915380786460926,
+      "dataReplay": 0.9889476213358962,
+      "dos": 0.9986214725916315,
+      "feignedBraking": 0.9754098360655737,
+      "randomPosOffset": 1.0,
+      "randomSpeedOffset": 0.9966808914177335,
+      "suddenStop": 0.9994869163673679,
+      "zeroSpeed": 0.9985315712187959
+     },
+     "manoeuvre_fpr": 0.015433499773036768
+    },
+    "subtle_C": 0.8648713079516648,
+    "step5_routes": {
+     "recall": 0.9855782704794454,
+     "honest_fpr": 0.050970306289455224
+    },
+    "step5_dense": {
+     "recall": 0.9931456536434362,
+     "honest_fpr": 0.011772632176163965
+    }
+   },
+   {
+    "dev_confirm": {
+     "recall": 0.9602584216697259,
+     "honest_fpr": 0.033340597079973854,
+     "per_attack": {
+      "constPosOffset": 0.8266666666666667,
+      "constSpeedOffset": 0.9447236180904522,
+      "dataReplay": 0.8857142857142857,
+      "dos": 0.9984662576687117,
+      "feignedBraking": 1.0,
+      "randomPosOffset": 1.0,
+      "randomSpeedOffset": 0.9867549668874173,
+      "suddenStop": 1.0,
+      "zeroSpeed": 1.0
+     },
+     "fpr_beyond_450m": 0.0380952380952381,
+     "fpr_within_450m": 0.032583985855013896
+    },
+    "veyra_test": {
+     "recall": 0.9868415949269337,
+     "honest_fpr": 0.0068624695521828745,
+     "per_attack": {
+      "constPosOffset": 0.9368723098995696,
+      "constSpeedOffset": 0.9880537580886013,
+      "dataReplay": 0.9908697741470447,
+      "dos": 0.9986214725916315,
+      "feignedBraking": 0.9754098360655737,
+      "randomPosOffset": 1.0,
+      "randomSpeedOffset": 0.9971550497866287,
+      "suddenStop": 0.9994869163673679,
+      "zeroSpeed": 0.9951052373959863
+     },
+     "manoeuvre_fpr": 0.01270994098955969
+    },
+    "subtle_C": 0.8645574870963234,
+    "step5_routes": {
+     "recall": 0.9870939568512017,
+     "honest_fpr": 0.05533473618580002
+    },
+    "step5_dense": {
+     "recall": 0.9947715411246162,
+     "honest_fpr": 0.011683982837488033
+    }
+   }
+  ]
+ },
+ "summary": {
+  "C per-RSU calibrated + gap": {
+   "dev_fpr": 0.03338417955981696,
+   "dev_recall": 0.9583915847069893,
+   "dev_fpr_beyond_450m": 0.024285714285714285,
+   "dev_fpr_within_450m": 0.034832028289972214,
+   "known_recall": 0.9868503757258085,
+   "known_fpr": 0.007204421959902567,
+   "manoeuvre_fpr": 0.016795279164775308,
+   "subtle_C": 0.8632416177334065,
+   "step5_routes_fpr": 0.05380718572207934,
+   "step5_dense_fpr": 0.011985390588986206,
+   "dev_per_attack": {
+    "constPosOffset": 0.8266666666666665,
+    "constSpeedOffset": 0.9487437185929648,
+    "dataReplay": 0.8628571428571428,
+    "dos": 0.9978527607361963,
+    "feignedBraking": 1.0,
+    "randomPosOffset": 1.0,
+    "randomSpeedOffset": 0.9894039735099339,
+    "suddenStop": 1.0,
+    "zeroSpeed": 1.0
+   },
+   "known_per_attack": {
+    "constPosOffset": 0.9341941654710665,
+    "constSpeedOffset": 0.9911398705823793,
+    "dataReplay": 0.989812590100913,
+    "dos": 0.998653908530652,
+    "feignedBraking": 0.9740437158469945,
+    "randomPosOffset": 1.0,
+    "randomSpeedOffset": 0.9969653864390706,
+    "suddenStop": 0.9994869163673679,
+    "zeroSpeed": 0.9973568281938325
+   }
+  }
+ },
+ "pick": {
+  "eligible": {
+   "C per-RSU calibrated + gap": true
+  },
+  "winner": "C per-RSU calibrated + gap",
+  "backup": null
+ },
+ "machine": {
+  "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+  "cpus": 2,
+  "python": "3.13.18",
+  "sklearn": "1.9.1",
+  "lightgbm": "4.7.0",
+  "xgboost": "3.2.0",
+  "pandas": "3.0.5",
+  "smoke": false,
+  "finished": "2026-11-29 10:53:19"
+ }
+}

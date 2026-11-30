@@ -1,0 +1,836 @@
+{
+ "mode": "confirm",
+ "summary": {
+  "WINNER C + gap": {
+   "fpr": 0.09008426415833823,
+   "recall": 0.9716915583073875,
+   "known_recall": 0.9868503757258085,
+   "manoeuvre_fpr": 0.016795279164775308,
+   "subtle_C": 0.8632416177334065,
+   "honest_cars_3of5": 0.11142284569138276,
+   "per_attack": {
+    "constPosOffset": 1.0,
+    "constSpeedOffset": 0.9757575757575758,
+    "dataReplay": 0.8483333333333334,
+    "dos": 0.9951734539969834,
+    "feignedBraking": 0.9448275862068967,
+    "randomPosOffset": 1.0,
+    "randomSpeedOffset": 0.9811320754716981,
+    "suddenStop": 1.0,
+    "zeroSpeed": 1.0
+   }
+  },
+  "BACKUP A + gap": {
+   "fpr": 0.07818930041152264,
+   "recall": 0.9624590895515922,
+   "known_recall": 0.9849131942624,
+   "manoeuvre_fpr": 0.01752156150703586,
+   "subtle_C": 0.8592541771166605,
+   "honest_cars_3of5": 0.10380761523046092,
+   "per_attack": {
+    "constPosOffset": 1.0,
+    "constSpeedOffset": 0.9515151515151515,
+    "dataReplay": 0.8,
+    "dos": 0.991553544494721,
+    "feignedBraking": 0.9379310344827585,
+    "randomPosOffset": 1.0,
+    "randomSpeedOffset": 0.9811320754716981,
+    "suddenStop": 1.0,
+    "zeroSpeed": 1.0
+   }
+  },
+  "round-1 candidate": {
+   "fpr": 0.18953556731334512,
+   "recall": 0.984211337173563,
+   "known_recall": 0.986490602215459,
+   "manoeuvre_fpr": 0.015978211529732184,
+   "subtle_C": 0.8553010350757682,
+   "honest_cars_3of5": 0.3114228456913828,
+   "per_attack": {
+    "constPosOffset": 1.0,
+    "constSpeedOffset": 0.9424242424242426,
+    "dataReplay": 0.95,
+    "dos": 0.9993966817496229,
+    "feignedBraking": 0.9862068965517242,
+    "randomPosOffset": 1.0,
+    "randomSpeedOffset": 0.979874213836478,
+    "suddenStop": 1.0,
+    "zeroSpeed": 1.0
+   }
+  },
+  "baseline (22 features)": {
+   "fpr": 0.39952968841857733,
+   "recall": 0.9980992313067786,
+   "known_recall": 0.9897560175136035,
+   "manoeuvre_fpr": 0.023331820245120295,
+   "subtle_C": 0.8688614790303681,
+   "honest_cars_3of5": 0.7382765531062125,
+   "per_attack": {
+    "constPosOffset": 1.0,
+    "constSpeedOffset": 1.0,
+    "dataReplay": 0.9866666666666667,
+    "dos": 1.0,
+    "feignedBraking": 1.0,
+    "randomPosOffset": 1.0,
+    "randomSpeedOffset": 0.9962264150943396,
+    "suddenStop": 1.0,
+    "zeroSpeed": 1.0
+   }
+  }
+ },
+ "repeats": {
+  "WINNER C + gap": [
+   {
+    "confirm2": {
+     "recall": 0.9772386530126972,
+     "honest_fpr": 0.09396433470507544,
+     "per_attack": {
+      "constPosOffset": 1.0,
+      "constSpeedOffset": 0.9848484848484849,
+      "dataReplay": 0.8666666666666667,
+      "dos": 0.9969834087481146,
+      "feignedBraking": 0.9655172413793104,
+      "randomPosOffset": 1.0,
+      "randomSpeedOffset": 0.9811320754716981,
+      "suddenStop": 1.0,
+      "zeroSpeed": 1.0
+     },
+     "honest_cars_flagged_3of5": 0.11623246492985972,
+     "attacker_cars_flagged_3of5": 0.9629629629629629
+    },
+    "known": {
+     "recall": 0.9871352444087571,
+     "honest_fpr": 0.007038130035600524,
+     "per_attack": {
+      "constPosOffset": 0.9316116690578671,
+      "constSpeedOffset": 0.9920358387257342,
+      "dataReplay": 0.9894281595386833,
+      "dos": 0.9987025624391827,
+      "feignedBraking": 0.976775956284153,
+      "randomPosOffset": 1.0,
+      "randomSpeedOffset": 0.9971550497866287,
+      "suddenStop": 0.9994869163673679,
+      "zeroSpeed": 0.9990210474791973
+     },
+     "manoeuvre_fpr": 0.017249205628688154
+    },
+    "subtle_C": 0.8646738885943103
+   },
+   {
+    "confirm2": {
+     "recall": 0.9701274541672184,
+     "honest_fpr": 0.08612580834803057,
+     "per_attack": {
+      "constPosOffset": 1.0,
+      "constSpeedOffset": 0.9696969696969697,
+      "dataReplay": 0.8583333333333333,
+      "dos": 0.9909502262443439,
+      "feignedBraking": 0.9310344827586207,
+      "randomPosOffset": 1.0,
+      "randomSpeedOffset": 0.9811320754716981,
+      "suddenStop": 1.0,
+      "zeroSpeed": 1.0
+     },
+     "honest_cars_flagged_3of5": 0.11422845691382766,
+     "attacker_cars_flagged_3of5": 0.9629629629629629
+    },
+    "known": {
+     "recall": 0.9858298567372358,
+     "honest_fpr": 0.007202079820123665,
+     "per_attack": {
+      "constPosOffset": 0.9301769488283118,
+      "constSpeedOffset": 0.9920358387257342,
+      "dataReplay": 0.9889476213358962,
+      "dos": 0.9986214725916315,
+      "feignedBraking": 0.9699453551912568,
+      "randomPosOffset": 1.0,
+      "randomSpeedOffset": 0.9966808914177335,
+      "suddenStop": 0.9994869163673679,
+      "zeroSpeed": 0.9965736661771905
+     },
+     "manoeuvre_fpr": 0.019518837948252384
+    },
+    "subtle_C": 0.8645189474998363
+   },
+   {
+    "confirm2": {
+     "recall": 0.9727773735514178,
+     "honest_fpr": 0.09514011365863217,
+     "per_attack": {
+      "constPosOffset": 1.0,
+      "constSpeedOffset": 0.9696969696969697,
+      "dataReplay": 0.8416666666666667,
+      "dos": 0.9969834087481146,
+      "feignedBraking": 0.9655172413793104,
+      "randomPosOffset": 1.0,
+      "randomSpeedOffset": 0.9811320754716981,
+      "suddenStop": 1.0,
+      "zeroSpeed": 1.0
+     },
+     "honest_cars_flagged_3of5": 0.12224448897795591,
+     "attacker_cars_flagged_3of5": 0.9629629629629629
+    },
+    "known": {
+     "recall": 0.9874208206579436,
+     "honest_fpr": 0.007775904065954656,
+     "per_attack": {
+      "constPosOffset": 0.9383070301291249,
+      "constSpeedOffset": 0.9920358387257342,
+      "dataReplay": 0.9908697741470447,
+      "dos": 0.9987025624391827,
+      "feignedBraking": 0.9726775956284153,
+      "randomPosOffset": 1.0,
+      "randomSpeedOffset": 0.9971550497866287,
+      "suddenStop": 0.9994869163673679,
+      "zeroSpeed": 0.9975526186979932
+     },
+     "manoeuvre_fpr": 0.019064911484339538
+    },
+    "subtle_C": 0.8575864575248975
+   },
+   {
+    "confirm2": {
+     "recall": 0.9678524415980883,
+     "honest_fpr": 0.08641975308641975,
+     "per_attack": {
+      "constPosOffset": 1.0,
+      "constSpeedOffset": 0.9696969696969697,
+      "dataReplay": 0.8333333333333334,
+      "dos": 0.995475113122172,
+      "feignedBraking": 0.9310344827586207,
+      "randomPosOffset": 1.0,
+      "randomSpeedOffset": 0.9811320754716981,
+      "suddenStop": 1.0,
+      "zeroSpeed": 1.0
+     },
+     "honest_cars_flagged_3of5": 0.10220440881763528,
+     "attacker_cars_flagged_3of5": 0.9629629629629629
+    },
+    "known": {
+     "recall": 0.9870243618981723,
+     "honest_fpr": 0.0071435263256511145,
+     "per_attack": {
+      "constPosOffset": 0.9340028694404591,
+      "constSpeedOffset": 0.9915380786460926,
+      "dataReplay": 0.9889476213358962,
+      "dos": 0.9986214725916315,
+      "feignedBraking": 0.9754098360655737,
+      "randomPosOffset": 1.0,
+      "randomSpeedOffset": 0.9966808914177335,
+      "suddenStop": 0.9994869163673679,
+      "zeroSpeed": 0.9985315712187959
+     },
+     "manoeuvre_fpr": 0.015433499773036768
+    },
+    "subtle_C": 0.8648713079516648
+   },
+   {
+    "confirm2": {
+     "recall": 0.9704618692075159,
+     "honest_fpr": 0.08877131099353322,
+     "per_attack": {
+      "constPosOffset": 1.0,
+      "constSpeedOffset": 0.9848484848484849,
+      "dataReplay": 0.8416666666666667,
+      "dos": 0.995475113122172,
+      "feignedBraking": 0.9310344827586207,
+      "randomPosOffset": 1.0,
+      "randomSpeedOffset": 0.9811320754716981,
+      "suddenStop": 1.0,
+      "zeroSpeed": 1.0
+     },
+     "honest_cars_flagged_3of5": 0.10220440881763528,
+     "attacker_cars_flagged_3of5": 0.9629629629629629
+    },
+    "known": {
+     "recall": 0.9868415949269337,
+     "honest_fpr": 0.0068624695521828745,
+     "per_attack": {
+      "constPosOffset": 0.9368723098995696,
+      "constSpeedOffset": 0.9880537580886013,
+      "dataReplay": 0.9908697741470447,
+      "dos": 0.9986214725916315,
+      "feignedBraking": 0.9754098360655737,
+      "randomPosOffset": 1.0,
+      "randomSpeedOffset": 0.9971550497866287,
+      "suddenStop": 0.9994869163673679,
+      "zeroSpeed": 0.9951052373959863
+     },
+     "manoeuvre_fpr": 0.01270994098955969
+    },
+    "subtle_C": 0.8645574870963234
+   }
+  ],
+  "BACKUP A + gap": [
+   {
+    "confirm2": {
+     "recall": 0.9604465577216161,
+     "honest_fpr": 0.08034489515970998,
+     "per_attack": {
+      "constPosOffset": 1.0,
+      "constSpeedOffset": 0.9393939393939394,
+      "dataReplay": 0.8,
+      "dos": 0.9924585218702866,
+      "feignedBraking": 0.9310344827586207,
+      "randomPosOffset": 1.0,
+      "randomSpeedOffset": 0.9811320754716981,
+      "suddenStop": 1.0,
+      "zeroSpeed": 1.0
+     },
+     "honest_cars_flagged_3of5": 0.1062124248496994,
+     "attacker_cars_flagged_3of5": 0.9629629629629629
+    },
+    "known": {
+     "recall": 0.985477270384322,
+     "honest_fpr": 0.007752482668165636,
+     "per_attack": {
+      "constPosOffset": 0.9306551889048302,
+      "constSpeedOffset": 0.9915380786460926,
+      "dataReplay": 0.9759730898606439,
+      "dos": 0.9987836522867337,
+      "feignedBraking": 0.9781420765027322,
+      "randomPosOffset": 0.9995039682539683,
+      "randomSpeedOffset": 0.9966808914177335,
+      "suddenStop": 0.9994869163673679,
+      "zeroSpeed": 0.9985315712187959
+     },
+     "manoeuvre_fpr": 0.020426690876078075
+    },
+    "subtle_C": 0.8653654755127664
+   },
+   {
+    "confirm2": {
+     "recall": 0.9621300594051179,
+     "honest_fpr": 0.07916911620615324,
+     "per_attack": {
+      "constPosOffset": 1.0,
+      "constSpeedOffset": 0.9545454545454546,
+      "dataReplay": 0.8,
+      "dos": 0.9924585218702866,
+      "feignedBraking": 0.9310344827586207,
+      "randomPosOffset": 1.0,
+      "randomSpeedOffset": 0.9811320754716981,
+      "suddenStop": 1.0,
+      "zeroSpeed": 1.0
+     },
+     "honest_cars_flagged_3of5": 0.10821643286573146,
+     "attacker_cars_flagged_3of5": 0.9629629629629629
+    },
+    "known": {
+     "recall": 0.9848048868916534,
+     "honest_fpr": 0.006839048154393854,
+     "per_attack": {
+      "constPosOffset": 0.9311334289813487,
+      "constSpeedOffset": 0.9930313588850174,
+      "dataReplay": 0.9740509370494954,
+      "dos": 0.9986214725916315,
+      "feignedBraking": 0.9726775956284153,
+      "randomPosOffset": 0.9995039682539683,
+      "randomSpeedOffset": 0.9962067330488383,
+      "suddenStop": 0.9994869163673679,
+      "zeroSpeed": 0.9985315712187959
+     },
+     "manoeuvre_fpr": 0.016341352700862462
+    },
+    "subtle_C": 0.8575458861278836
+   },
+   {
+    "confirm2": {
+     "recall": 0.9619624710022353,
+     "honest_fpr": 0.08024691358024691,
+     "per_attack": {
+      "constPosOffset": 1.0,
+      "constSpeedOffset": 0.9545454545454546,
+      "dataReplay": 0.8,
+      "dos": 0.9909502262443439,
+      "feignedBraking": 0.9310344827586207,
+      "randomPosOffset": 1.0,
+      "randomSpeedOffset": 0.9811320754716981,
+      "suddenStop": 1.0,
+      "zeroSpeed": 1.0
+     },
+     "honest_cars_flagged_3of5": 0.10821643286573146,
+     "attacker_cars_flagged_3of5": 0.9629629629629629
+    },
+    "known": {
+     "recall": 0.9847946133561892,
+     "honest_fpr": 0.007529979389169945,
+     "per_attack": {
+      "constPosOffset": 0.929220468675275,
+      "constSpeedOffset": 0.9925335988053758,
+      "dataReplay": 0.9754925516578568,
+      "dos": 0.9986214725916315,
+      "feignedBraking": 0.9740437158469946,
+      "randomPosOffset": 0.9995039682539683,
+      "randomSpeedOffset": 0.9962067330488383,
+      "suddenStop": 0.9994869163673679,
+      "zeroSpeed": 0.9980420949583945
+     },
+     "manoeuvre_fpr": 0.021788470267816613
+    },
+    "subtle_C": 0.8565401649780752
+   },
+   {
+    "confirm2": {
+     "recall": 0.9619624710022353,
+     "honest_fpr": 0.07466196355085244,
+     "per_attack": {
+      "constPosOffset": 1.0,
+      "constSpeedOffset": 0.9545454545454546,
+      "dataReplay": 0.8,
+      "dos": 0.9909502262443439,
+      "feignedBraking": 0.9310344827586207,
+      "randomPosOffset": 1.0,
+      "randomSpeedOffset": 0.9811320754716981,
+      "suddenStop": 1.0,
+      "zeroSpeed": 1.0
+     },
+     "honest_cars_flagged_3of5": 0.10020040080160321,
+     "attacker_cars_flagged_3of5": 0.9629629629629629
+    },
+    "known": {
+     "recall": 0.9848900179796245,
+     "honest_fpr": 0.006850758853288365,
+     "per_attack": {
+      "constPosOffset": 0.9282639885222381,
+      "constSpeedOffset": 0.9910403185664509,
+      "dataReplay": 0.9740509370494954,
+      "dos": 0.9987836522867337,
+      "feignedBraking": 0.9781420765027322,
+      "randomPosOffset": 0.9995039682539683,
+      "randomSpeedOffset": 0.9962067330488383,
+      "suddenStop": 0.9994869163673679,
+      "zeroSpeed": 0.9985315712187959
+     },
+     "manoeuvre_fpr": 0.015887426236949616
+    },
+    "subtle_C": 0.8570267554740016
+   },
+   {
+    "confirm2": {
+     "recall": 0.9657938886267563,
+     "honest_fpr": 0.0765236135606506,
+     "per_attack": {
+      "constPosOffset": 1.0,
+      "constSpeedOffset": 0.9545454545454546,
+      "dataReplay": 0.8,
+      "dos": 0.9909502262443439,
+      "feignedBraking": 0.9655172413793104,
+      "randomPosOffset": 1.0,
+      "randomSpeedOffset": 0.9811320754716981,
+      "suddenStop": 1.0,
+      "zeroSpeed": 1.0
+     },
+     "honest_cars_flagged_3of5": 0.09619238476953908,
+     "attacker_cars_flagged_3of5": 0.9629629629629629
+    },
+    "known": {
+     "recall": 0.9845991827002106,
+     "honest_fpr": 0.0068624695521828745,
+     "per_attack": {
+      "constPosOffset": 0.9320899091343855,
+      "constSpeedOffset": 0.9890492782478845,
+      "dataReplay": 0.9750120134550697,
+      "dos": 0.9986214725916315,
+      "feignedBraking": 0.976775956284153,
+      "randomPosOffset": 0.9995039682539683,
+      "randomSpeedOffset": 0.9952584163110479,
+      "suddenStop": 0.9994869163673679,
+      "zeroSpeed": 0.9955947136563876
+     },
+     "manoeuvre_fpr": 0.013163867453472538
+    },
+    "subtle_C": 0.8597926034905754
+   }
+  ],
+  "round-1 candidate": [
+   {
+    "confirm2": {
+     "recall": 0.9838216753033622,
+     "honest_fpr": 0.18048206937095826,
+     "per_attack": {
+      "constPosOffset": 1.0,
+      "constSpeedOffset": 0.9393939393939394,
+      "dataReplay": 0.9416666666666667,
+      "dos": 0.9984917043740573,
+      "feignedBraking": 1.0,
+      "randomPosOffset": 1.0,
+      "randomSpeedOffset": 0.9748427672955975,
+      "suddenStop": 1.0,
+      "zeroSpeed": 1.0
+     },
+     "honest_cars_flagged_3of5": 0.3046092184368738,
+     "attacker_cars_flagged_3of5": 0.9629629629629629
+    },
+    "known": {
+     "recall": 0.987026660652218,
+     "honest_fpr": 0.006347198800824433,
+     "per_attack": {
+      "constPosOffset": 0.9320899091343855,
+      "constSpeedOffset": 0.9915380786460926,
+      "dataReplay": 0.9894281595386833,
+      "dos": 0.9986214725916315,
+      "feignedBraking": 0.9754098360655737,
+      "randomPosOffset": 1.0,
+      "randomSpeedOffset": 0.9971550497866287,
+      "suddenStop": 0.9994869163673679,
+      "zeroSpeed": 0.9995105237395986
+     },
+     "manoeuvre_fpr": 0.021788470267816613
+    },
+    "subtle_C": 0.8614297730058302
+   },
+   {
+    "confirm2": {
+     "recall": 0.9816149956243341,
+     "honest_fpr": 0.19096609837350578,
+     "per_attack": {
+      "constPosOffset": 1.0,
+      "constSpeedOffset": 0.9393939393939394,
+      "dataReplay": 0.95,
+      "dos": 0.9984917043740573,
+      "feignedBraking": 0.9655172413793104,
+      "randomPosOffset": 1.0,
+      "randomSpeedOffset": 0.9811320754716981,
+      "suddenStop": 1.0,
+      "zeroSpeed": 1.0
+     },
+     "honest_cars_flagged_3of5": 0.32064128256513025,
+     "attacker_cars_flagged_3of5": 0.9629629629629629
+    },
+    "known": {
+     "recall": 0.9857532369487024,
+     "honest_fpr": 0.005457185684841671,
+     "per_attack": {
+      "constPosOffset": 0.9277857484457197,
+      "constSpeedOffset": 0.9905425584868094,
+      "dataReplay": 0.9903892359442575,
+      "dos": 0.9986214725916315,
+      "feignedBraking": 0.9726775956284153,
+      "randomPosOffset": 1.0,
+      "randomSpeedOffset": 0.9966808914177335,
+      "suddenStop": 0.9994869163673679,
+      "zeroSpeed": 0.9955947136563876
+     },
+     "manoeuvre_fpr": 0.014979573309123922
+    },
+    "subtle_C": 0.8535624220780571
+   },
+   {
+    "confirm2": {
+     "recall": 0.9839304999682358,
+     "honest_fpr": 0.19831471683323534,
+     "per_attack": {
+      "constPosOffset": 1.0,
+      "constSpeedOffset": 0.9242424242424242,
+      "dataReplay": 0.95,
+      "dos": 1.0,
+      "feignedBraking": 1.0,
+      "randomPosOffset": 1.0,
+      "randomSpeedOffset": 0.9811320754716981,
+      "suddenStop": 1.0,
+      "zeroSpeed": 1.0
+     },
+     "honest_cars_flagged_3of5": 0.30861723446893785,
+     "attacker_cars_flagged_3of5": 0.9629629629629629
+    },
+    "known": {
+     "recall": 0.9866886845192246,
+     "honest_fpr": 0.006546280682031103,
+     "per_attack": {
+      "constPosOffset": 0.9340028694404591,
+      "constSpeedOffset": 0.9920358387257342,
+      "dataReplay": 0.988467083133109,
+      "dos": 0.9987025624391827,
+      "feignedBraking": 0.9713114754098361,
+      "randomPosOffset": 1.0,
+      "randomSpeedOffset": 0.9966808914177335,
+      "suddenStop": 0.9994869163673679,
+      "zeroSpeed": 0.9995105237395986
+     },
+     "manoeuvre_fpr": 0.015887426236949616
+    },
+    "subtle_C": 0.8505621414246833
+   },
+   {
+    "confirm2": {
+     "recall": 0.9843920116366441,
+     "honest_fpr": 0.19684499314128945,
+     "per_attack": {
+      "constPosOffset": 1.0,
+      "constSpeedOffset": 0.9545454545454546,
+      "dataReplay": 0.9583333333333334,
+      "dos": 1.0,
+      "feignedBraking": 0.9655172413793104,
+      "randomPosOffset": 1.0,
+      "randomSpeedOffset": 0.9811320754716981,
+      "suddenStop": 1.0,
+      "zeroSpeed": 1.0
+     },
+     "honest_cars_flagged_3of5": 0.32665330661322645,
+     "attacker_cars_flagged_3of5": 0.9629629629629629
+    },
+    "known": {
+     "recall": 0.987204582157791,
+     "honest_fpr": 0.006569702079820124,
+     "per_attack": {
+      "constPosOffset": 0.9344811095169775,
+      "constSpeedOffset": 0.9900447984071677,
+      "dataReplay": 0.9918308505526189,
+      "dos": 0.9988647421342848,
+      "feignedBraking": 0.9754098360655737,
+      "randomPosOffset": 1.0,
+      "randomSpeedOffset": 0.9966808914177335,
+      "suddenStop": 0.9994869163673679,
+      "zeroSpeed": 0.9980420949583945
+     },
+     "manoeuvre_fpr": 0.016341352700862462
+    },
+    "subtle_C": 0.8602474911975577
+   },
+   {
+    "confirm2": {
+     "recall": 0.987297503335239,
+     "honest_fpr": 0.18106995884773663,
+     "per_attack": {
+      "constPosOffset": 1.0,
+      "constSpeedOffset": 0.9545454545454546,
+      "dataReplay": 0.95,
+      "dos": 1.0,
+      "feignedBraking": 1.0,
+      "randomPosOffset": 1.0,
+      "randomSpeedOffset": 0.9811320754716981,
+      "suddenStop": 1.0,
+      "zeroSpeed": 1.0
+     },
+     "honest_cars_flagged_3of5": 0.2965931863727455,
+     "attacker_cars_flagged_3of5": 0.9629629629629629
+    },
+    "known": {
+     "recall": 0.9857798467993588,
+     "honest_fpr": 0.006019299231778153,
+     "per_attack": {
+      "constPosOffset": 0.9354375896700143,
+      "constSpeedOffset": 0.9850671976107516,
+      "dataReplay": 0.9889476213358962,
+      "dos": 0.9987025624391827,
+      "feignedBraking": 0.9740437158469946,
+      "randomPosOffset": 1.0,
+      "randomSpeedOffset": 0.9962067330488383,
+      "suddenStop": 0.9994869163673679,
+      "zeroSpeed": 0.9941262848751835
+     },
+     "manoeuvre_fpr": 0.010894235133908307
+    },
+    "subtle_C": 0.8507033476727122
+   }
+  ],
+  "baseline (22 features)": [
+   {
+    "confirm2": {
+     "recall": 0.9974493361285816,
+     "honest_fpr": 0.3790907309425828,
+     "per_attack": {
+      "constPosOffset": 1.0,
+      "constSpeedOffset": 1.0,
+      "dataReplay": 0.9833333333333333,
+      "dos": 1.0,
+      "feignedBraking": 1.0,
+      "randomPosOffset": 1.0,
+      "randomSpeedOffset": 0.9937106918238994,
+      "suddenStop": 1.0,
+      "zeroSpeed": 1.0
+     },
+     "honest_cars_flagged_3of5": 0.7374749498997996,
+     "attacker_cars_flagged_3of5": 0.9629629629629629
+    },
+    "known": {
+     "recall": 0.9896017367395983,
+     "honest_fpr": 0.00968474798575979,
+     "per_attack": {
+      "constPosOffset": 0.9521759923481588,
+      "constSpeedOffset": 0.9925335988053758,
+      "dataReplay": 0.9927919269581932,
+      "dos": 0.9995945507622446,
+      "feignedBraking": 0.9726775956284153,
+      "randomPosOffset": 1.0,
+      "randomSpeedOffset": 0.9971550497866287,
+      "suddenStop": 0.9994869163673679,
+      "zeroSpeed": 1.0
+     },
+     "manoeuvre_fpr": 0.01997276441216523
+    },
+    "subtle_C": 0.8616001665028575
+   },
+   {
+    "confirm2": {
+     "recall": 0.9974493361285816,
+     "honest_fpr": 0.41710758377425045,
+     "per_attack": {
+      "constPosOffset": 1.0,
+      "constSpeedOffset": 1.0,
+      "dataReplay": 0.9833333333333333,
+      "dos": 1.0,
+      "feignedBraking": 1.0,
+      "randomPosOffset": 1.0,
+      "randomSpeedOffset": 0.9937106918238994,
+      "suddenStop": 1.0,
+      "zeroSpeed": 1.0
+     },
+     "honest_cars_flagged_3of5": 0.751503006012024,
+     "attacker_cars_flagged_3of5": 0.9629629629629629
+    },
+    "known": {
+     "recall": 0.9898405130281921,
+     "honest_fpr": 0.010808975079632752,
+     "per_attack": {
+      "constPosOffset": 0.9555236728837877,
+      "constSpeedOffset": 0.9930313588850174,
+      "dataReplay": 0.9932724651609803,
+      "dos": 0.9996756406097956,
+      "feignedBraking": 0.9699453551912568,
+      "randomPosOffset": 1.0,
+      "randomSpeedOffset": 0.9976292081555239,
+      "suddenStop": 0.9994869163673679,
+      "zeroSpeed": 1.0
+     },
+     "manoeuvre_fpr": 0.02451202905129369
+    },
+    "subtle_C": 0.8744398194805522
+   },
+   {
+    "confirm2": {
+     "recall": 0.9974493361285816,
+     "honest_fpr": 0.3910444836370762,
+     "per_attack": {
+      "constPosOffset": 1.0,
+      "constSpeedOffset": 1.0,
+      "dataReplay": 0.9833333333333333,
+      "dos": 1.0,
+      "feignedBraking": 1.0,
+      "randomPosOffset": 1.0,
+      "randomSpeedOffset": 0.9937106918238994,
+      "suddenStop": 1.0,
+      "zeroSpeed": 1.0
+     },
+     "honest_cars_flagged_3of5": 0.7114228456913828,
+     "attacker_cars_flagged_3of5": 0.9629629629629629
+    },
+    "known": {
+     "recall": 0.9898797369555508,
+     "honest_fpr": 0.009427112610080569,
+     "per_attack": {
+      "constPosOffset": 0.9531324725011956,
+      "constSpeedOffset": 0.9930313588850174,
+      "dataReplay": 0.992311388755406,
+      "dos": 0.9997567304573467,
+      "feignedBraking": 0.9740437158469946,
+      "randomPosOffset": 1.0,
+      "randomSpeedOffset": 0.9971550497866287,
+      "suddenStop": 0.9994869163673679,
+      "zeroSpeed": 1.0
+     },
+     "manoeuvre_fpr": 0.024058102587380843
+    },
+    "subtle_C": 0.8729587732750401
+   },
+   {
+    "confirm2": {
+     "recall": 0.9990740740740741,
+     "honest_fpr": 0.4101508916323731,
+     "per_attack": {
+      "constPosOffset": 1.0,
+      "constSpeedOffset": 1.0,
+      "dataReplay": 0.9916666666666667,
+      "dos": 1.0,
+      "feignedBraking": 1.0,
+      "randomPosOffset": 1.0,
+      "randomSpeedOffset": 1.0,
+      "suddenStop": 1.0,
+      "zeroSpeed": 1.0
+     },
+     "honest_cars_flagged_3of5": 0.779559118236473,
+     "attacker_cars_flagged_3of5": 0.9629629629629629
+    },
+    "known": {
+     "recall": 0.9897868494596591,
+     "honest_fpr": 0.00983698707138842,
+     "per_attack": {
+      "constPosOffset": 0.953610712577714,
+      "constSpeedOffset": 0.9925335988053758,
+      "dataReplay": 0.9937530033637674,
+      "dos": 0.9997567304573467,
+      "feignedBraking": 0.9713114754098361,
+      "randomPosOffset": 1.0,
+      "randomSpeedOffset": 0.9976292081555239,
+      "suddenStop": 0.9994869163673679,
+      "zeroSpeed": 1.0
+     },
+     "manoeuvre_fpr": 0.02723558783477077
+    },
+    "subtle_C": 0.8665058665568821
+   },
+   {
+    "confirm2": {
+     "recall": 0.9990740740740741,
+     "honest_fpr": 0.40025475210660394,
+     "per_attack": {
+      "constPosOffset": 1.0,
+      "constSpeedOffset": 1.0,
+      "dataReplay": 0.9916666666666667,
+      "dos": 1.0,
+      "feignedBraking": 1.0,
+      "randomPosOffset": 1.0,
+      "randomSpeedOffset": 1.0,
+      "suddenStop": 1.0,
+      "zeroSpeed": 1.0
+     },
+     "honest_cars_flagged_3of5": 0.7114228456913828,
+     "attacker_cars_flagged_3of5": 0.9629629629629629
+    },
+    "known": {
+     "recall": 0.9896712513850178,
+     "honest_fpr": 0.010937792767472363,
+     "per_attack": {
+      "constPosOffset": 0.9545671927307509,
+      "constSpeedOffset": 0.9925335988053758,
+      "dataReplay": 0.992311388755406,
+      "dos": 0.9996756406097956,
+      "feignedBraking": 0.9713114754098361,
+      "randomPosOffset": 1.0,
+      "randomSpeedOffset": 0.9971550497866287,
+      "suddenStop": 0.9994869163673679,
+      "zeroSpeed": 1.0
+     },
+     "manoeuvre_fpr": 0.02088061733999092
+    },
+    "subtle_C": 0.8688027693365085
+   }
+  ]
+ },
+ "machine": {
+  "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+  "cpus": 2,
+  "python": "3.13.18",
+  "sklearn": "1.9.1",
+  "lightgbm": "4.7.0",
+  "xgboost": "3.2.0",
+  "pandas": "3.0.5",
+  "smoke": false,
+  "finished": "2026-11-29 11:41:50"
+ },
+ "criteria": {
+  "WINNER C + gap": {
+   "1 honest false alarms <= 2%": false,
+   "2 caught >= 98%": false,
+   "3 known >= 98% and >= baseline - 0.5": true,
+   "4 manoeuvre false alarms <= 3%": true
+  },
+  "BACKUP A + gap": {
+   "1 honest false alarms <= 2%": false,
+   "2 caught >= 98%": false,
+   "3 known >= 98% and >= baseline - 0.5": true,
+   "4 manoeuvre false alarms <= 3%": true
+  }
+ }
+}

@@ -1,0 +1,42 @@
+  calibration route0 (VEYRA seeds 1-6): robust rsu[0] 402 m, rsu[1] 506 m, rsu[2] 329 m | naive p99.5 rsu[0] 339 m, rsu[1] 856 m, rsu[2] 1966 m  (343028 readings, labels unused)
+  calibration trainmix (TR seeds 21-23): robust rsu[0] 394 m, rsu[1] 507 m, rsu[2] 410 m | naive p99.5 rsu[0] 1304 m, rsu[1] 492 m, rsu[2] 362 m  (51766 readings, labels unused)
+  calibration dev confirmation roads (CF seed 16): robust rsu[1] 516 m, rsu[2] 598 m | naive p99.5 rsu[1] 433 m, rsu[2] 533 m  (2418 readings, labels unused)
+  calibration Step-5 Dense (seed 11): robust rsu[0] 404 m, rsu[1] 500 m, rsu[2] 328 m | naive p99.5 rsu[0] 340 m, rsu[1] 917 m, rsu[2] 733 m  (14463 readings, labels unused)
+  calibration Step-5 Routes (seed 11): robust rsu[0] 470 m, rsu[1] 482 m, rsu[2] 387 m | naive p99.5 rsu[0] 403 m, rsu[1] 486 m, rsu[2] 363 m  (3695 readings, labels unused)
+[genfix2 10:29:18] V0 candidate (450 m) repeat 1/5 dev FPR 22.62 dev recall 97.86 | known 98.7
+[genfix2 10:29:34] V0 candidate (450 m) repeat 2/5 dev FPR 22.16 dev recall 97.8 | known 98.58
+[genfix2 10:29:50] V0 candidate (450 m) repeat 3/5 dev FPR 22.28 dev recall 97.94 | known 98.67
+[genfix2 10:30:06] V0 candidate (450 m) repeat 4/5 dev FPR 22.59 dev recall 97.8 | known 98.72
+[genfix2 10:30:25] V0 candidate (450 m) repeat 5/5 dev FPR 21.73 dev recall 97.29 | known 98.58
+[genfix2 10:30:49] A cap at 1 km repeat 1/5 dev FPR 9.74 dev recall 97.66 | known 98.5
+[genfix2 10:31:05] A cap at 1 km repeat 2/5 dev FPR 9.41 dev recall 97.32 | known 98.5
+[genfix2 10:31:21] A cap at 1 km repeat 3/5 dev FPR 11.68 dev recall 97.36 | known 98.48
+[genfix2 10:31:37] A cap at 1 km repeat 4/5 dev FPR 11.55 dev recall 96.81 | known 98.5
+[genfix2 10:31:54] A cap at 1 km repeat 5/5 dev FPR 9.23 dev recall 96.99 | known 98.44
+[genfix2 10:32:10] B drop rcv_ratio repeat 1/5 dev FPR 9.82 dev recall 97.08 | known 98.55
+[genfix2 10:32:26] B drop rcv_ratio repeat 2/5 dev FPR 11.34 dev recall 97.45 | known 98.43
+[genfix2 10:32:41] B drop rcv_ratio repeat 3/5 dev FPR 11.43 dev recall 97.31 | known 98.44
+[genfix2 10:32:57] B drop rcv_ratio repeat 4/5 dev FPR 10.73 dev recall 97.31 | known 98.42
+[genfix2 10:33:12] B drop rcv_ratio repeat 5/5 dev FPR 9.95 dev recall 97.29 | known 98.41
+[genfix2 10:33:29] C per-RSU calibrated repeat 1/5 dev FPR 11.6 dev recall 97.64 | known 98.74
+[genfix2 10:33:45] C per-RSU calibrated repeat 2/5 dev FPR 10.72 dev recall 97.64 | known 98.63
+[genfix2 10:34:01] C per-RSU calibrated repeat 3/5 dev FPR 13.33 dev recall 97.32 | known 98.63
+[genfix2 10:34:18] C per-RSU calibrated repeat 4/5 dev FPR 13.24 dev recall 97.08 | known 98.66
+[genfix2 10:34:33] C per-RSU calibrated repeat 5/5 dev FPR 13.06 dev recall 97.53 | known 98.6
+[genfix2 10:34:49] C0 per-RSU naive p99.5 (report only) repeat 1/5 dev FPR 13.6 dev recall 97.69 | known 98.63
+[genfix2 10:35:05] C0 per-RSU naive p99.5 (report only) repeat 2/5 dev FPR 11.77 dev recall 97.55 | known 98.59
+[genfix2 10:35:21] C0 per-RSU naive p99.5 (report only) repeat 3/5 dev FPR 12.39 dev recall 97.53 | known 98.63
+[genfix2 10:35:38] C0 per-RSU naive p99.5 (report only) repeat 4/5 dev FPR 13.71 dev recall 97.55 | known 98.7
+[genfix2 10:35:54] C0 per-RSU naive p99.5 (report only) repeat 5/5 dev FPR 12.84 dev recall 97.34 | known 98.56
+# Generalisation fix round 2 - development comparison
+
+| Variant | Dev roads: honest false alarms | of which >450 m | ≤450 m | Dev roads: caught | Known attacks caught | Manoeuvre FA | Subtle (C) | Step-5 routes FA | Dense FA |
+|---|---|---|---|---|---|---|---|---|---|
+| V0 candidate (450 m) | 22.28% | 86.70% | 12.02% | 97.74% | 98.65% | 1.60% | 85.53% | 4.82% | 0.98% |
+| A cap at 1 km | 10.32% | 19.10% | 8.93% | 97.23% | 98.49% | 1.61% | 85.29% | 4.25% | 1.12% |
+| B drop rcv_ratio | 10.65% | 19.79% | 9.20% | 97.29% | 98.45% | 1.61% | 85.43% | 4.28% | 1.14% |
+| C per-RSU calibrated | 12.39% | 31.60% | 9.33% | 97.44% | 98.65% | 1.48% | 85.94% | 5.10% | 1.12% |
+| C0 per-RSU naive p99.5 (report only) | 12.86% | 33.68% | 9.55% | 97.53% | 98.62% | 1.75% | 85.84% | 5.42% | 1.32% |
+
+Eligible (known recall >= 98% and >= V0 - 0.5): {'A cap at 1 km': True, 'B drop rcv_ratio': True, 'C per-RSU calibrated': True}
+Winner: **A cap at 1 km**, backup: **B drop rcv_ratio**
