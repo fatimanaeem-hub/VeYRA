@@ -179,3 +179,26 @@ dataReplay and a stall):
 roads, so the dataset is homogeneous. More routes would make the detector's tests harder and
 fairer, e.g. `randomTrips.py -n erlangen.net.xml -r extra.rou.xml --period 3` added to the
 `.sumocfg`.
+
+## Model-selection protocol, Package 2 (test-only data, new seeds 11–15)
+
+These configs feed Steps 4–5 of the agreed selection protocol (`test-protocol.md` in the FYP
+project). The runs use **new seeds 11–15** (`--seed-start 11`) and are only ever used for testing,
+never for training. No rebuild is needed: only the `.ini`, the route files and `run_experiments.py`
+changed.
+
+| Step | Configs | What is different |
+|---|---|---|
+| 4 (subtle attacks) | `DS-Subtle-ConstSpeedOffset`, `-RandomSpeedOffset`, `-ConstPosOffset`, `-RandomPosOffset`, `-FeignedBraking`, `-Mixed`, plus `DS-Honest` | Smaller lies than in training: speed 0.5–2 m/s (was 1–7), position 5–20 m (was 35–90), fake braking 1–3 m/s² (was 1–10) |
+| 5 (new traffic) | `DS-Routes-Honest`, `DS-Routes-Mixed` | 12 new routes (`erlangen_routes2.rou.xml`), mostly on roads route0 never uses |
+| 5 (new traffic) | `DS-Dense-Honest`, `DS-Dense-Mixed` | route0 at double density (a car every 1.5 s), 80 cars (16 attackers) |
+
+```bash
+python run_experiments.py --seed-start 11 --seeds 5 --configs DS-Honest DS-Subtle-ConstSpeedOffset \
+    DS-Subtle-RandomSpeedOffset DS-Subtle-ConstPosOffset DS-Subtle-RandomPosOffset DS-Subtle-FeignedBraking DS-Subtle-Mixed
+python run_experiments.py --seed-start 11 --seeds 5 --configs DS-Routes-Honest DS-Routes-Mixed DS-Dense-Honest DS-Dense-Mixed
+python export_dataset.py results/batch-<time> --out step4_data --radio-range 450     (or step5_data)
+```
+
+The route files come from `tools/make_routes.py` (fixed seed 2026), so every laptop has identical
+routes. The files are already included; there is no need to re-run it.

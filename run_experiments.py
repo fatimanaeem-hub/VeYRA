@@ -19,6 +19,15 @@ Iteration 2 detector dataset (ATTACKS.md): 10 seeds of every attack, honest runs
         DS-ConstPosOffset DS-RandomPosOffset DS-SuddenStop DS-ZeroSpeed DS-FeignedBraking DS-DataReplay DS-DoS DS-Mixed
     python export_dataset.py results/batch-<time>
 
+Model-selection protocol Package 2 (test-only data on NEW seeds 11-15, see ATTACKS.md):
+
+    python run_experiments.py --seed-start 11 --seeds 5 --configs DS-Honest DS-Subtle-ConstSpeedOffset \
+        DS-Subtle-RandomSpeedOffset DS-Subtle-ConstPosOffset DS-Subtle-RandomPosOffset DS-Subtle-FeignedBraking DS-Subtle-Mixed
+    python run_experiments.py --seed-start 11 --seeds 5 --configs DS-Routes-Honest DS-Routes-Mixed DS-Dense-Honest DS-Dense-Mixed
+    python run_experiments.py --seed-start 21 --seeds 5 --configs TR2-Honest TR2-Mixed ...   # round 2: training site 2 (all 11 TR2-*)
+    python run_experiments.py --seed-start 26 --seeds 11 --configs CF2-Honest CF2-Mixed     # round 2: confirmation (seed 36 = calibration only)
+    python run_experiments.py --seed-start 41 --seeds 11 --configs CF3-Honest CF3-Mixed     # car-level test site (seed 51 = calibration only)
+
 The number of RSUs (and so gateway ports) follows the configuration
 (Replicated6 -> 6, Replicated10 -> 10, everything else -> 3).
 
@@ -121,6 +130,8 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--configs", nargs="+", default=["Default", "ClassicalSizes"])
     ap.add_argument("--seeds", type=int, default=3, help="runs per configuration (seed-set 1..N)")
+    ap.add_argument("--seed-start", type=int, default=1,
+                    help="first seed-set (default 1). Selection protocol Package 2 uses --seed-start 11 (new seeds 11-15)")
     ap.add_argument("--vehicles", type=int, default=20,
                     help="gateway_service.py --vehicles (default 20; AllCars uses 60)")
     ap.add_argument("--rsus", type=int, default=3,
@@ -156,11 +167,12 @@ def main() -> int:
     by_config: dict[str, list[dict]] = {c: [] for c in args.configs}
     total = len(args.configs) * args.seeds
     n = 0
-    for seed in range(1, args.seeds + 1):
+    for seed in range(args.seed_start, args.seed_start + args.seeds):
         for cfg in args.configs:
             n += 1
             # Iteration 2 dataset configs (DS-*) use 40 cars (omnetpp.ini [Config Dataset]).
-            vehicles = CONFIG_VEHICLES.get(cfg, 40 if cfg.startswith("DS-") else args.vehicles)
+            vehicles = CONFIG_VEHICLES.get(cfg, 80 if cfg.startswith("DS-Dense") else
+                                           40 if cfg.startswith(("DS-", "TR-", "CF-", "CF2-", "TR2-", "CF3-", "TR3", "CF4-", "CF5-")) else args.vehicles)
             ports = [9001 + i for i in range(CONFIG_RSUS.get(cfg, args.rsus))]
             tag = f"{cfg}-seed{seed}"
             print(f"[{n}/{total}] {tag}: starting gateway service ({vehicles} vehicles, "

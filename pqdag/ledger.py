@@ -314,6 +314,10 @@ class DagLedger:
         # these, instead of rescanning the whole ledger every cycle - the
         # slow-down noted under "Finalisation gets slower as the ledger grows".
         self._pending: set[str] = set()
+        # When each transaction first reached FT approvals in this ledger, so
+        # time to finality can be split into "waiting for approvals" and
+        # "producing the certificate".
+        self.ft_reached_at: dict[str, float] = {}
         self._genesis()
 
     # -- genesis -----------------------------------------------------------
@@ -450,6 +454,8 @@ class DagLedger:
                 if anc is None or anc.gateway_id == "GENESIS":
                     continue
                 anc.weight += 1
+                if anc.weight == self.FT:
+                    self.ft_reached_at.setdefault(tid, clock.now())
                 if not anc.finalized:
                     nxt.extend(anc.parents)
             frontier = nxt
