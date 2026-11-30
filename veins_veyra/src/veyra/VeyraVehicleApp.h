@@ -7,6 +7,12 @@
 // One vehicle (compromisedIndex) starts reporting false speeds after
 // attackStart: registered, valid keys, false data.
 //
+// Iteration 2 (ATTACKS.md): attackType selects one of nine data-falsification
+// attacks matched to VeReMi NextGen, attackerFraction makes a share of the
+// cars attackers, and honestEventProb lets honest cars hard-brake or stall.
+// Every reading carries evaluation labels (truth, attackType, event) that are
+// logged to messages.csv and never used by the protocol.
+//
 
 #pragma once
 
@@ -36,6 +42,16 @@ protected:
     void sendReading();
     bool heardRecently(int rsu) const;
 
+    // Iteration 2
+    struct Captured { // a reading overheard from another car (dataReplay)
+        double x = 0, y = 0, speedKmh = 0, accel = 0, heading = 0;
+        omnetpp::simtime_t at;
+    };
+    void captureForReplay(const VeyraReading* r);
+    void onEventTimer();
+    double randomSign() { return uniform(0, 1) < 0.5 ? -1.0 : 1.0; }
+    omnetpp::simtime_t currentReadingInterval() const;
+
     struct RsuSeen {
         omnetpp::simtime_t lastHeard;
         double x = 0;
@@ -51,6 +67,7 @@ protected:
         bool ok;
     };
     double distanceTo(int rsu) const;
+    void updateLook(); // colours in Qtenv and (with sumoGui) in sumo-gui
 
     // parameters
     bool active = false;
@@ -65,7 +82,31 @@ protected:
     double hysteresis = 0;
     bool compromised = false;
     double fakeSpeedKmh = 0;
+    bool guiOn = false;
     omnetpp::simtime_t attackStart;
+
+    // Iteration 2 parameters and per-car state
+    std::string attackType;              // what this car does if it is an attacker
+    double speedOffsetMin = 0, speedOffsetMax = 0;
+    double posOffsetMin = 0, posOffsetMax = 0;
+    double feignedBrakingProb = 0, feignedBrakingMin = 0, feignedBrakingMax = 0;
+    double posNoiseStd = 0, speedNoiseStd = 0, headingNoiseStd = 0, accelNoiseStd = 0;
+    double dosFactor = 1;
+    omnetpp::simtime_t replayVictimTimeout;
+    double speedOffsetMs = 0;            // constSpeedOffset: this car's fixed offset (m/s)
+    double posOffsetX = 0, posOffsetY = 0; // constPosOffset: this car's fixed offset (m)
+    omnetpp::simtime_t stopAt;           // suddenStop: when the reported position freezes
+    bool stopped = false;
+    double stopX = 0, stopY = 0;
+    std::string victim;                  // dataReplay: car whose readings are replayed
+    Captured victimLast;
+    bool haveVictimReading = false;
+    std::string eventName;               // honest manoeuvre planned for this car ("" = none)
+    omnetpp::simtime_t eventAt, eventEnd;
+    omnetpp::simtime_t eventLabelUntil;  // readings are labelled with the event until the car has recovered
+    bool eventActive = false;
+    omnetpp::simtime_t hardBrakeHold, stallDuration;
+    omnetpp::cMessage* eventTimer = nullptr;
 
     // state
     std::string name;
@@ -79,6 +120,8 @@ protected:
     omnetpp::simtime_t handshakeFirstSentAt; // first attempt for the current RSU
     int handshakeAttempt = 0;
     long seq = 0;
+    bool lyingNow = false;
+    int lookState = -99; // last colour shown
     double lastSpeed = -1;
     omnetpp::simtime_t lastSpeedAt;
 
@@ -94,6 +137,8 @@ protected:
     long sessions = 0;
     long handovers = 0;
     long falseReadingsSent = 0;
+    long readingsReplayed = 0;
+    long eventsDone = 0;
     std::vector<Attempt> attempts;
     double handshakeLatencySum = 0;
     double handshakeLatencyMax = 0;

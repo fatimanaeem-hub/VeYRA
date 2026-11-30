@@ -42,6 +42,8 @@ Licensed under the Creative Commons Attribution-ShareAlike 2.0 license <http://c
 </configuration>
 -->
 
+<!-- VEYRA: the 20 unnamed map points (<poi>) of the Veins original were removed so they are not
+     confused with the RSU and attacker markers in sumo-gui. Buildings are unchanged. -->
 <shapes>
     <poly id="112552150" type="building" color="1.00,0.00,0.00" fill="1" layer="4" shape="646449.74,5493167.41 646463.56,5493152.97 646486.15,5493174.48 646472.33,5493188.91 646449.74,5493167.41"/>
     <poly id="116904831" type="building" color="1.00,0.00,0.00" fill="1" layer="4" shape="646777.33,5493200.07 646749.03,5493228.32 646745.37,5493231.91 646720.44,5493206.53 646755.79,5493172.00 646780.41,5493197.08 646777.33,5493200.07"/>
@@ -802,24 +804,4 @@ Licensed under the Creative Commons Attribution-ShareAlike 2.0 license <http://c
     <poly id="85415651" type="building" color="1.00,0.00,0.00" fill="1" layer="4" shape="644694.58,5493085.02 644698.31,5493083.56 644694.74,5493075.64 644690.91,5493077.18 644694.58,5493085.02"/>
     <poly id="85415941" type="building" color="1.00,0.00,0.00" fill="1" layer="4" shape="644688.89,5493087.38 644692.42,5493086.12 644688.84,5493078.19 644685.22,5493079.54 644688.89,5493087.38"/>
     <poly id="96583485" type="building" color="1.00,0.00,0.00" fill="1" layer="4" shape="644720.20,5492935.37 644713.03,5492888.75 644786.16,5492878.07 644791.81,5492917.99 644768.38,5492921.30 644770.12,5492933.77 644745.41,5492937.25 644747.35,5492949.55 644727.80,5492952.17 644725.01,5492934.64 644720.20,5492935.37"/>
-    <poi id="1038248898" type="unknown" color="0.20,0.50,1.00" layer="-1" x="646705.72" y="5492883.16"/>
-    <poi id="1038248900" type="unknown" color="0.20,0.50,1.00" layer="-1" x="646620.37" y="5492946.17"/>
-    <poi id="1038248902" type="unknown" color="0.20,0.50,1.00" layer="-1" x="646647.65" y="5493147.55"/>
-    <poi id="1038248909" type="unknown" color="0.20,0.50,1.00" layer="-1" x="646692.06" y="5493189.61"/>
-    <poi id="1038248933" type="unknown" color="0.20,0.50,1.00" layer="-1" x="646683.21" y="5492907.89"/>
-    <poi id="1038255424" type="unknown" color="0.20,0.50,1.00" layer="-1" x="646737.38" y="5493328.51"/>
-    <poi id="1038255426" type="unknown" color="0.20,0.50,1.00" layer="-1" x="646710.57" y="5493283.16"/>
-    <poi id="1109336058" type="unknown" color="0.20,0.50,1.00" layer="-1" x="645670.45" y="5493501.56"/>
-    <poi id="252749939" type="unknown" color="0.20,0.50,1.00" layer="-1" x="646607.12" y="5493197.43"/>
-    <poi id="299539448" type="unknown" color="0.20,0.50,1.00" layer="-1" x="645755.28" y="5493142.14"/>
-    <poi id="299539462" type="unknown" color="0.20,0.50,1.00" layer="-1" x="645362.31" y="5493961.44"/>
-    <poi id="335144768" type="unknown" color="0.20,0.50,1.00" layer="-1" x="646621.46" y="5492975.77"/>
-    <poi id="348267253" type="unknown" color="0.20,0.50,1.00" layer="-1" x="645363.08" y="5493950.94"/>
-    <poi id="348396966" type="unknown" color="0.20,0.50,1.00" layer="-1" x="645755.67" y="5493127.61"/>
-    <poi id="348656755" type="unknown" color="0.20,0.50,1.00" layer="-1" x="646058.45" y="5493688.80"/>
-    <poi id="485664157" type="unknown" color="0.20,0.50,1.00" layer="-1" x="646585.81" y="5493222.62"/>
-    <poi id="485664159" type="unknown" color="0.20,0.50,1.00" layer="-1" x="646537.55" y="5493204.17"/>
-    <poi id="485664178" type="unknown" color="0.20,0.50,1.00" layer="-1" x="646721.33" y="5493266.23"/>
-    <poi id="917373051" type="unknown" color="0.20,0.50,1.00" layer="-1" x="645568.57" y="5494112.14"/>
-    <poi id="917373069" type="unknown" color="0.20,0.50,1.00" layer="-1" x="645588.43" y="5494109.19"/>
 </shapes>

@@ -12,6 +12,9 @@
 
 #include "veins/base/modules/BaseMobility.h"
 #include "veins/base/utils/FindModule.h"
+#include "veins/modules/mobility/traci/TraCICommandInterface.h"
+#include "veins/modules/mobility/traci/TraCIScenarioManager.h"
+#include "veyra/VeyraGui.h"
 
 #ifdef _WIN32
 #include <direct.h>
@@ -34,7 +37,8 @@ int VeyraRsuApp::openRsus = 0;
 
 enum RsuTimerKind {
     BEACON_TIMER = 200,
-    TICK_TIMER = 201
+    TICK_TIMER = 201,
+    OUTBOX_SEND = 202 // a VeyraBackhaulPkt waiting for the gateway to finish
 };
 
 static std::string num(double v, int prec = 3)
@@ -77,6 +81,7 @@ void VeyraRsuApp::initialize(int stage)
             csv = nullptr;
             runDir.clear();
             openRsus = 0;
+            gui::resetForNewRun();
         }
         host = par("gatewayHost").stdstringValue();
         port = par("gatewayPort");
@@ -86,6 +91,9 @@ void VeyraRsuApp::initialize(int stage)
         rsuBeaconInterval = par("rsuBeaconInterval");
         tickInterval = par("tickInterval");
         modelGatewayCpu = par("modelGatewayCpu");
+        ledgerMode = par("ledger").stdstringValue();
+        if (ledgerMode != "shared" && ledgerMode != "replicated")
+            throw cRuntimeError("ledger must be \"shared\" or \"replicated\", not \"%s\"", ledgerMode.c_str());
 
         airDelaySignal = registerSignal("airDelay");
         queueDelaySignal = registerSignal("gatewayQueueDelay");
@@ -105,6 +113,13 @@ void VeyraRsuApp::initialize(int stage)
             y = p.y;
         }
 
+        if (ledgerMode == "replicated") {
+            bh = dynamic_cast<VeyraBackhaulPort*>(getParentModule()->getSubmodule("bh"));
+            if (!bh)
+                throw cRuntimeError("ledger = \"replicated\" needs RSUs with a backhaul: use the network "
+                                    "VeyraScenario3b (configs Replicated*), not VeyraScenario");
+        }
+
         std::string err = link.connectTo(host, port);
         if (!err.empty()) {
             throw cRuntimeError("%s cannot reach the gateway service at %s:%d (%s). "
@@ -113,8 +128,12 @@ void VeyraRsuApp::initialize(int stage)
         }
         std::ostringstream hello;
         hello << "{\"type\":\"HELLO\",\"rsu\":\"" << getParentModule()->getFullName()
-              << "\",\"sim_time\":" << num(simTime().dbl(), 6) << ",\"protocol_version\":1}";
+              << "\",\"sim_time\":" << num(simTime().dbl(), 6) << ",\"protocol_version\":2,\"ledger\":\""
+              << ledgerMode << "\"}";
         std::string reply = rpc(hello.str());
+        if (jsonString(reply, "type") != "HELLO_OK")
+            throw cRuntimeError("%s: the gateway service refused HELLO: %s (is it the Phase 3b gateway_service.py, "
+                                "freshly started?)", getParentModule()->getFullName(), jsonString(reply, "reason").c_str());
         gatewayName = jsonString(reply, "gateway", "?");
         EV_INFO << getParentModule()->getFullName() << " connected to " << gatewayName << " on port " << port
                 << " (FT " << jsonNumber(reply, "FT", -1) << ", crypto " << jsonString(reply, "crypto_backend") << ")" << endl;
@@ -127,8 +146,9 @@ void VeyraRsuApp::initialize(int stage)
         getParentModule()->getDisplayString().setTagArg("t", 0, gatewayName.c_str());
 
         scheduleAt(simTime() + uniform(0, rsuBeaconInterval.dbl()), beaconTimer);
-        // All RSUs tick at the same whole seconds, like fake_omnet.py.
-        scheduleAt(simTime() + tickInterval, tickTimer);
+        // By default all RSUs tick at the same whole seconds, like
+        // fake_omnet.py. tickStagger offsets rsu[j]'s ticks by j * tickStagger.
+        scheduleAt(simTime() + tickInterval + rsuIndex * par("tickStagger").doubleValue(), tickTimer);
     }
 }
 
@@ -146,13 +166,14 @@ void VeyraRsuApp::openCsv(const std::string& resultsDir)
     std::fprintf(csv,
             "sim_s,rsu,gateway,type,vehicle,mode,truth,sent_s,arrived_s,air_ms,queue_ms,proc_ms,"
             "vehicle_ms,end_to_end_ms,reply,stage,bytes,true_speed_kmh,reported_speed_kmh,x,y,"
-            "accel_ms2,heading_deg,seq,detail\n");
+            "accel_ms2,heading_deg,seq,detail,attack_type,event\n");
 
     std::FILE* v = std::fopen((runDir + "/vehicles.csv").c_str(), "w");
     if (v) {
         std::fputs("vehicle,node,entered_s,left_s,readings_sent,not_sent_no_session,not_sent_during_handshake,"
                    "handshakes_sent,handshake_retries,sessions,handovers,false_readings_sent,"
-                   "handshake_latency_mean_ms,handshake_latency_max_ms,time_to_session_mean_ms,time_to_session_max_ms\n", v);
+                   "handshake_latency_mean_ms,handshake_latency_max_ms,time_to_session_mean_ms,time_to_session_max_ms,"
+                   "attack_type,honest_event\n", v);
         std::fclose(v);
     }
 
@@ -169,11 +190,17 @@ void VeyraRsuApp::openCsv(const std::string& resultsDir)
     if (info) {
         std::fprintf(info,
                 "{\n  \"config\": \"%s\",\n  \"run\": %d,\n  \"network\": \"%s\",\n  \"rsus\": %d,\n"
-                "  \"sim_time_limit\": \"%s\",\n  \"model_gateway_cpu\": %s,\n  \"started\": \"%s\"\n}\n",
+                "  \"sim_time_limit\": \"%s\",\n  \"model_gateway_cpu\": %s,\n  \"ledger\": \"%s\",\n"
+                "  \"backhaul_delay_ms\": %s,\n  \"backhaul_datarate_mbps\": %s,\n  \"backhaul_per\": %s,\n"
+                "  \"started\": \"%s\"\n}\n",
                 cfg->getActiveConfigName(), cfg->getActiveRunNumber(), net->getNedTypeName(),
                 net->hasPar("numRsus") ? (int) net->par("numRsus").intValue() : -1,
                 cfg->getConfigValue("sim-time-limit") ? cfg->getConfigValue("sim-time-limit") : "",
-                modelGatewayCpu ? "true" : "false", stamp);
+                modelGatewayCpu ? "true" : "false", ledgerMode.c_str(),
+                net->hasPar("backhaulDelay") ? num(net->par("backhaulDelay").doubleValue() * 1000.0).c_str() : "null",
+                net->hasPar("backhaulDatarate") ? num(net->par("backhaulDatarate").doubleValue() / 1e6).c_str() : "null",
+                net->hasPar("backhaulPer") ? num(net->par("backhaulPer").doubleValue(), 4).c_str() : "null",
+                stamp);
         std::fclose(info);
     }
     std::printf("[veyra] OMNeT++ results -> %s\n", runDir.c_str());
@@ -193,7 +220,10 @@ void VeyraRsuApp::csvRow(const std::string& type, const std::string& vehicle, co
     else {
         row += ",,,,,,";
     }
-    row += "," + csvField(extra) + "\n";
+    row += "," + csvField(extra);
+    // Iteration 2 dataset labels (evaluation only)
+    row += r ? "," + csvField(r->getAttackType()) + "," + csvField(r->getHonestEvent()) : std::string(",,");
+    row += "\n";
     std::fputs(row.c_str(), csv);
 }
 
@@ -229,6 +259,11 @@ void VeyraRsuApp::finish()
     recordScalar("txPublished", txPublished);
     recordScalar("txFinalisedSeenHere", txFinalised);
     recordScalar("ticksDeferredGatewayBusy", ticksDeferred);
+    recordScalar("maliciousReadingsFinalisedSeenHere", maliciousFinalised);
+    if (bh) {
+        recordScalar("backhaulMessagesIn", backhaulIn);
+        recordScalar("backhaulMessagesOut", backhaulOut);
+    }
 
     if (!link.isOpen()) return;
     openRsus--;
@@ -274,6 +309,14 @@ void VeyraRsuApp::handleSelfMsg(cMessage* msg)
         // Ticks stay on the whole-second grid; if the gateway is busy, this
         // tick's work queues behind it (see doTick).
         scheduleAt(simTime() + tickInterval, tickTimer);
+    }
+    else if (msg->getKind() == OUTBOX_SEND) {
+        auto* p = check_and_cast<VeyraBackhaulPkt*>(msg);
+        if (!bh->sendTo(p->getDstRsu(), p->getName(), p->getTxId(), p->getPayloadBytes()))
+            EV_WARN << getParentModule()->getFullName() << ": no backhaul link to node " << p->getDstRsu() << endl;
+        else
+            backhaulOut++;
+        delete p;
     }
     else {
         DemoBaseApplLayer::handleSelfMsg(msg);
@@ -381,6 +424,21 @@ void VeyraRsuApp::onReading(VeyraReading* r)
 
 void VeyraRsuApp::doTick()
 {
+    if (!guiMarkerAdded && gui::enabled(this)) {
+        // A marker on the sumo-gui map, in this RSU's colour.
+        guiMarkerAdded = true;
+        try {
+            auto* mgr = veins::TraCIScenarioManagerAccess().get();
+            if (mgr && mgr->isConnected()) {
+                std::string id = std::string(getParentModule()->getFullName()) + " -> " + gatewayName;
+                mgr->getCommandInterface()->addPoi(id, "veyra-rsu", gui::rsuColor(rsuIndex), 100, veins::Coord(x, y));
+            }
+        }
+        catch (const cRuntimeError& e) {
+            EV_WARN << "could not add the RSU marker to SUMO: " << e.what() << endl;
+        }
+    }
+
     // First come, first served: if the gateway is still busy, the tick starts
     // when it is free, and anything arriving later queues behind the tick.
     simtime_t start = gatewayStart();
@@ -401,10 +459,66 @@ void VeyraRsuApp::doTick()
     int bad = static_cast<int>(jsonSum(reply, "malicious_readings"));
     txFinalised += fin;
     maliciousFinalised += bad;
+    if (bh) sendOutbox(reply, start);
     if (readings > 0 || fin > 0) {
         csvRow("TICK", "", "", "", -1, simTime(), (start - simTime()).dbl() * 1000.0, procMs, 0.0, "ok", "", static_cast<long>(jsonNumber(reply, "c_j_bytes", 0)), nullptr,
                 std::to_string(readings) + " readings published; " + std::to_string(fin) + " tx finalised (" + std::to_string(bad) + " malicious readings)");
     }
+}
+
+void VeyraRsuApp::sendOutbox(const std::string& reply, simtime_t start)
+{
+    // Each message leaves when the gateway has produced it: at_ms into the
+    // work that started at 'start' (with the CPU model), or at once without it.
+    for (const std::string& o : jsonObjects(reply, "outbox")) {
+        simtime_t sendAt = modelGatewayCpu ? start + SimTime(jsonNumber(o, "at_ms", 0) / 1000.0) : simTime();
+        std::string kind = jsonString(o, "kind");
+        auto* p = new VeyraBackhaulPkt(kind.c_str(), OUTBOX_SEND);
+        p->setTxId(jsonString(o, "tx").c_str());
+        p->setSrcRsu(rsuIndex);
+        p->setDstRsu(static_cast<int>(jsonNumber(o, "to", -1)));
+        p->setPayloadBytes(static_cast<long>(jsonNumber(o, "bytes", 0)));
+        scheduleAt(std::max(sendAt, simTime()), p);
+    }
+}
+
+void VeyraRsuApp::noteFinalised(const std::string& reply, simtime_t start, double procMs, long bytes, const std::string& source)
+{
+    int fin = jsonCount(reply, "latency_s");
+    if (fin == 0) return;
+    int bad = static_cast<int>(jsonSum(reply, "malicious_readings"));
+    txFinalised += fin;
+    maliciousFinalised += bad;
+    csvRow("FINALISE", "", "", "", -1, simTime(), (start - simTime()).dbl() * 1000.0, procMs, 0.0, "ok", source, bytes, nullptr,
+            std::to_string(fin) + " tx finalised (" + std::to_string(bad) + " malicious readings)");
+}
+
+void VeyraRsuApp::onBackhaul(VeyraBackhaulPkt* pkt)
+{
+    Enter_Method_Silent();
+    take(pkt);
+    backhaulIn++;
+    simtime_t arrived = simTime();
+    simtime_t start = gatewayStart();
+    double queueMs = (start - arrived).dbl() * 1000.0;
+    std::string kind = pkt->getName();
+
+    std::string reply = rpc("{\"type\":\"" + kind + "\",\"id\":" + std::to_string(++requestId) + ",\"tx\":\"" +
+                            jsonEscape(pkt->getTxId()) + "\",\"from\":" + std::to_string(pkt->getSrcRsu()) +
+                            ",\"sim_time\":" + num(start.dbl(), 6) + "}");
+    double procMs = jsonNumber(reply, "proc_ms");
+    gatewayBusy(start, procMs);
+    if (jsonString(reply, "type") == "ERROR")
+        throw cRuntimeError("%s: gateway service could not handle %s for %s: %s", getParentModule()->getFullName(),
+                kind.c_str(), pkt->getTxId(), jsonString(reply, "reason").c_str());
+
+    std::string status = jsonString(reply, "status");
+    csvRow(kind, "", "", "", pkt->getFirstSentAt(), arrived, queueMs, procMs, 0.0, status,
+            std::string("from ") + (pkt->getSrcRsu() < 0 ? "server" : "rsu[" + std::to_string(pkt->getSrcRsu()) + "]"),
+            pkt->getPayloadBytes(), nullptr, pkt->getTxId());
+    noteFinalised(reply, start, procMs, 0, "Alg.5 (t shares)");
+    sendOutbox(reply, start);
+    delete pkt;
 }
 
 } // namespace veyra

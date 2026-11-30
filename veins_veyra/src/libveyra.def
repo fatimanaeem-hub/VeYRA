@@ -1,0 +1,71 @@
+EXPORTS
+    .refptr._ZTIDn @1 DATA
+    _ZTIN5veins10BaseModuleE @2 DATA
+    _ZTIN5veins12BaseMobilityE @3 DATA
+    _ZTIN5veins13BaseApplLayerE @4 DATA
+    _ZTIN5veins13BatteryAccessE @5 DATA
+    _ZTIN5veins13DeciderResultE @6 DATA
+    _ZTIN5veins15BaseFrame1609_4E @7 DATA
+    _ZTIN5veins17DemoBaseApplLayerE @8 DATA
+    _ZTIN5veins18DeciderResult80211E @9 DATA
+    _ZTIN5veins19PhyToMacControlInfoE @10 DATA
+    _ZTIN5veins20TraCIScenarioManagerE @11 DATA
+    _ZTIN5veins5CoordE @12 DATA
+    _ZTIN5veins9BaseLayerE @13 DATA
+    _ZTIN5veyra11VeyraBeaconE @14 DATA
+    _ZTIN5veyra11VeyraRsuAppE @15 DATA
+    _ZTIN5veyra12BackhaulUserE @16 DATA
+    _ZTIN5veyra12VeyraReadingE @17 DATA
+    _ZTIN5veyra14VeyraServerAppE @18 DATA
+    _ZTIN5veyra15VeyraVehicleAppE @19 DATA
+    _ZTIN5veyra16VeyraAttackerAppE @20 DATA
+    _ZTIN5veyra16VeyraBackhaulPktE @21 DATA
+    _ZTIN5veyra17VeyraBackhaulPortE @22 DATA
+    _ZTIN5veyra17VeyraHandshakeReqE @23 DATA
+    _ZTIN5veyra18VeyraHandshakeRespE @24 DATA
+    _ZTIN5veyra21VeyraBeaconDescriptorE @25 DATA
+    _ZTIN5veyra22VeyraReadingDescriptorE @26 DATA
+    _ZTIN5veyra26VeyraBackhaulPktDescriptorE @27 DATA
+    _ZTIN5veyra27VeyraHandshakeReqDescriptorE @28 DATA
+    _ZTIN5veyra28VeyraHandshakeRespDescriptorE @29 DATA
+    _ZTIN7omnetpp10cComponentE @30 DATA
+    _ZTIN7omnetpp10cExceptionE @31 DATA
+    _ZTIN7omnetpp10cIListenerE @32 DATA
+    _ZTIN7omnetpp10cSoftOwnerE @33 DATA
+    _ZTIN7omnetpp11noncopyableE @34 DATA
+    _ZTIN7omnetpp12cNamedObjectE @35 DATA
+    _ZTIN7omnetpp12cOwnedObjectE @36 DATA
+    _ZTIN7omnetpp13cRuntimeErrorE @37 DATA
+    _ZTIN7omnetpp13cSimpleModuleE @38 DATA
+    _ZTIN7omnetpp16cClassDescriptorE @39 DATA
+    _ZTIN7omnetpp16cDatarateChannelE @40 DATA
+    _ZTIN7omnetpp23cNoncopyableOwnedObjectE @41 DATA
+    _ZTIN7omnetpp29cISimulationLifecycleListenerE @42 DATA
+    _ZTIN7omnetpp6cEventE @43 DATA
+    _ZTIN7omnetpp7cModuleE @44 DATA
+    _ZTIN7omnetpp7cObjectE @45 DATA
+    _ZTIN7omnetpp7cPacketE @46 DATA
+    _ZTIN7omnetpp8cChannelE @47 DATA
+    _ZTIN7omnetpp8cMessageE @48 DATA
+    _ZTIN7omnetpp9cListenerE @49 DATA
+    _ZTIPN5veyra11VeyraBeaconE @50 DATA
+    _ZTIPN5veyra12VeyraReadingE @51 DATA
+    _ZTIPN5veyra16VeyraBackhaulPktE @52 DATA
+    _ZTIPN5veyra17VeyraHandshakeReqE @53 DATA
+    _ZTIPN5veyra18VeyraHandshakeRespE @54 DATA
+    _ZTIPN7omnetpp7cObjectE @55 DATA
+    _ZTISt13runtime_error @56 DATA
+    _ZTISt9exception @57 DATA
+    _ZThn216_N5veins10BaseModule6finishEPN7omnetpp10cComponentEi @58
+    _ZThn216_N5veyra11VeyraRsuAppD0Ev @59
+    _ZThn216_N5veyra11VeyraRsuAppD1Ev @60
+    _ZThn216_N5veyra14VeyraServerApp10onBackhaulEPNS_16VeyraBackhaulPktE @61
+    _ZThn216_N5veyra14VeyraServerAppD0Ev @62
+    _ZThn216_N5veyra14VeyraServerAppD1Ev @63
+    _ZThn216_N5veyra15VeyraVehicleAppD0Ev @64
+    _ZThn216_N5veyra15VeyraVehicleAppD1Ev @65
+    _ZThn216_N5veyra16VeyraAttackerAppD0Ev @66
+    _ZThn216_N5veyra16VeyraAttackerAppD1Ev @67
+    _ZThn568_N5veyra11VeyraRsuApp10onBackhaulEPNS_16VeyraBackhaulPktE @68
+    _ZThn568_N5veyra11VeyraRsuAppD0Ev @69
+    _ZThn568_N5veyra11VeyraRsuAppD1Ev @70

@@ -16,9 +16,11 @@ simple VeyraRsuApp extends DemoBaseApplLayer
         int handshakeRespBytes = default(120B) @unit(B);  // C3; the service's bytes_down overrides it
         double rsuBeaconInterval = default(1s) @unit(s);
         double tickInterval = default(1s) @unit(s);      // publish + finalise once per second
+        double tickStagger = default(0s) @unit(s);       // rsu[j] ticks j * tickStagger after rsu[0]
         bool modelGatewayCpu = default(true);   // work waits while the gateway is busy (queue_ms)
         string resultsDir = default("../../results");    // relative to the simulations folder
         bool shutdownService = default(true);   // stop gateway_service.py at the end of the run
+        string ledger = default("shared");      // "shared" (Phase 3a) or "replicated" (Phase 3b: one ledger per gateway, needs VeyraRSU)
 
         @signal[airDelay](type=simtime_t);
         @statistic[airDelay](title="802.11p delay (sent -> received at RSU)"; unit=s; record=vector,stats,histogram);

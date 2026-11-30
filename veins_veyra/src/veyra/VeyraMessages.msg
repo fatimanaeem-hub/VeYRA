@@ -59,4 +59,24 @@ packet VeyraReading extends veins::BaseFrame1609_4
     double heading;       // degrees
     simtime_t sentAt;
     long seq;
+    // Iteration 2 dataset labels (evaluation only, like mode/truth):
+    string attackType = "none"; // the sender's configured attack ("none" = honest car)
+    string honestEvent = "";    // honest-but-unusual manoeuvre in progress ("hard_brake", "stall")
+}
+
+// Phase 3b - RSU <-> RSU (and RSU -> server) over the wired backhaul.
+// Like the radio packets, it carries identifiers plus a byte length equal to
+// the real payload (a transaction, a signature share or a certificate); the
+// payload itself stays in gateway_service.py.
+//   name: GOSSIP | SIG_SHARE | FINAL | ACK
+packet VeyraBackhaulPkt
+{
+    string txId;
+    int srcRsu;           // -1 = server
+    int dstRsu;           // -1 = server
+    long seq;             // per (src, dst) link, for acknowledgements
+    bool isAck = false;
+    int attempt = 1;
+    long payloadBytes;
+    simtime_t firstSentAt;
 }

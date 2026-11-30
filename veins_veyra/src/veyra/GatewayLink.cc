@@ -289,4 +289,31 @@ double jsonSum(const std::string& json, const std::string& key)
     return sum;
 }
 
+std::vector<std::string> jsonObjects(const std::string& json, const std::string& key)
+{
+    std::vector<std::string> out;
+    size_t q = findKey(json, key, 0);
+    if (q == std::string::npos || q >= json.size() || json[q] != '[') return out;
+    int depth = 0;
+    bool inString = false;
+    size_t start = 0;
+    for (size_t i = q + 1; i < json.size(); i++) {
+        char c = json[i];
+        if (inString) {
+            if (c == '\\') i++;
+            else if (c == '"') inString = false;
+            continue;
+        }
+        if (c == '"') inString = true;
+        else if (c == '{') {
+            if (depth++ == 0) start = i;
+        }
+        else if (c == '}') {
+            if (--depth == 0) out.push_back(json.substr(start, i - start + 1));
+        }
+        else if (c == ']' && depth == 0) break;
+    }
+    return out;
+}
+
 } // namespace veyra

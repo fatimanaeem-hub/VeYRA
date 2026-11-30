@@ -36,6 +36,7 @@
     <copy file="erlangen.net.xml" />
     <copy file="erlangen.rou.xml" />
     <copy file="erlangen.poly.xml" />
+    <copy file="veyra-gui.xml" />
     <copy file="erlangen.sumo.cfg" type="config" />
 </launch>
 

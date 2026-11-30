@@ -34,6 +34,7 @@ protected:
     void handleSelfMsg(omnetpp::cMessage* msg) override;
     bool attack(int kind);
     void sendCopy(const VeyraReading* src, const char* mode, const char* name);
+    veins::Coord position(); // eve is parked: read it from the mobility module
 
     int targetRsu = 0;
     std::string intruder;

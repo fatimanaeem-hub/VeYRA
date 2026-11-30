@@ -6,6 +6,12 @@
 
 #include <cstdio>
 
+#include "veins/modules/mobility/traci/TraCICommandInterface.h"
+#include "veins/modules/mobility/traci/TraCIScenarioManager.h"
+#include "veins/base/modules/BaseMobility.h"
+#include "veins/base/utils/FindModule.h"
+#include "veyra/VeyraGui.h"
+
 using namespace omnetpp;
 using veins::BaseFrame1609_4;
 
@@ -18,7 +24,8 @@ enum AttackKind {
     ATTACK_INTRUDER_READING,
     ATTACK_TAMPER,
     ATTACK_REPLAY_FRESH,
-    ATTACK_REPLAY_OLD
+    ATTACK_REPLAY_OLD,
+    GUI_MARKER = 399
 };
 
 static const char* attackName(int kind)
@@ -31,6 +38,12 @@ static const char* attackName(int kind)
     case ATTACK_REPLAY_OLD: return "replay_old";
     }
     return "?";
+}
+
+veins::Coord VeyraAttackerApp::position()
+{
+    auto* mob = veins::FindModule<veins::BaseMobility*>::findSubModule(getParentModule());
+    return mob ? mob->getPositionAt(simTime()) : curPosition;
 }
 
 VeyraAttackerApp::~VeyraAttackerApp()
@@ -63,6 +76,7 @@ void VeyraAttackerApp::initialize(int stage)
             double t = par(p.param).doubleValue();
             if (t >= 0) scheduleAt(SimTime(t), new cMessage(attackName(p.kind), p.kind));
         }
+        if (gui::enabled(this)) scheduleAt(SimTime(1.5), new cMessage("guiMarker", GUI_MARKER));
     }
 }
 
@@ -87,6 +101,18 @@ void VeyraAttackerApp::onWSM(BaseFrame1609_4* wsm)
 void VeyraAttackerApp::handleSelfMsg(cMessage* msg)
 {
     int kind = msg->getKind();
+    if (kind == GUI_MARKER) {
+        delete msg;
+        try {
+            auto* mgr = veins::TraCIScenarioManagerAccess().get();
+            if (mgr && mgr->isConnected())
+                mgr->getCommandInterface()->addPoi("eve (attacker)", "veyra-attacker", gui::attackerColor(), 100, position());
+        }
+        catch (const cRuntimeError& e) {
+            EV_WARN << "could not add the attacker marker to SUMO: " << e.what() << endl;
+        }
+        return;
+    }
     if (kind < ATTACK_INTRUDER_HANDSHAKE || kind > ATTACK_REPLAY_OLD) {
         DemoBaseApplLayer::handleSelfMsg(msg);
         return;
@@ -133,8 +159,8 @@ bool VeyraAttackerApp::attack(int kind)
         m->setTruth("malicious");
         m->setSpeedKmh(60);
         m->setTrueSpeedKmh(0);
-        m->setX(curPosition.x);
-        m->setY(curPosition.y);
+        m->setX(position().x);
+        m->setY(position().y);
         m->setSentAt(simTime());
         sendDown(m);
         break;

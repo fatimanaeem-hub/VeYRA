@@ -11,6 +11,7 @@
 #pragma once
 
 #include <string>
+#include <vector>
 
 namespace veyra {
 
@@ -56,5 +57,8 @@ int jsonCount(const std::string& json, const std::string& key);
 // Sum of every numeric "key" value (e.g. malicious readings over all
 // finalised transactions).
 double jsonSum(const std::string& json, const std::string& key);
+
+// The flat objects inside the array "key": [{...}, {...}] (Phase 3b outbox).
+std::vector<std::string> jsonObjects(const std::string& json, const std::string& key);
 
 } // namespace veyra

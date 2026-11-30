@@ -15,6 +15,13 @@
 // is still busy waits its turn (queue_ms), so post-quantum processing cost
 // turns into simulated delay.
 //
+// Phase 3b (ledger = "replicated"): every gateway keeps its own ledger. What
+// the gateway wants to tell other gateways (a new transaction, a signature
+// share, a finality certificate) comes back in the reply's "outbox"; the RSU
+// sends it over the wired backhaul (VeyraBackhaulPort "bh") once the gateway
+// has finished the work, and hands what arrives from other RSUs to its
+// gateway as GOSSIP / SIG_SHARE / FINAL - again queued behind the gateway CPU.
+//
 
 #pragma once
 
@@ -22,11 +29,12 @@
 
 #include "veins/modules/application/ieee80211p/DemoBaseApplLayer.h"
 #include "veyra/GatewayLink.h"
+#include "veyra/VeyraBackhaulPort.h"
 #include "veyra/VeyraMessages_m.h"
 
 namespace veyra {
 
-class VeyraRsuApp : public veins::DemoBaseApplLayer {
+class VeyraRsuApp : public veins::DemoBaseApplLayer, public BackhaulUser {
 public:
     // Folder of the current run (VEYRA/results/omnet-run-<time>), "" before
     // the first RSU initialises. Vehicles write vehicles.csv there.
@@ -38,6 +46,7 @@ public:
     ~VeyraRsuApp() override;
     void initialize(int stage) override;
     void finish() override;
+    void onBackhaul(VeyraBackhaulPkt* pkt) override;
 
 protected:
     void onWSM(veins::BaseFrame1609_4* wsm) override;
@@ -49,6 +58,11 @@ protected:
     void sendBeacon();
 
     std::string rpc(const std::string& json);
+    // Phase 3b: send the reply's outbox over the backhaul (each message when
+    // the gateway work that began at 'start' produced it), and count/log any
+    // transactions the reply says were finalised.
+    void sendOutbox(const std::string& reply, omnetpp::simtime_t start);
+    void noteFinalised(const std::string& reply, omnetpp::simtime_t start, double procMs, long bytes, const std::string& source);
     omnetpp::simtime_t gatewayStart(); // when the gateway CPU can start new work
     void gatewayBusy(omnetpp::simtime_t start, double procMs);
 
@@ -65,6 +79,8 @@ protected:
     omnetpp::simtime_t rsuBeaconInterval;
     omnetpp::simtime_t tickInterval;
     bool modelGatewayCpu = true;
+    std::string ledgerMode = "shared";
+    VeyraBackhaulPort* bh = nullptr;
 
     // state
     GatewayLink link;
@@ -75,6 +91,7 @@ protected:
     omnetpp::cMessage* tickTimer = nullptr;
     double x = 0;
     double y = 0;
+    bool guiMarkerAdded = false;
 
     // statistics
     long handshakesOk = 0;
@@ -85,6 +102,8 @@ protected:
     long txFinalised = 0;
     long maliciousFinalised = 0;
     long ticksDeferred = 0;
+    long backhaulIn = 0;
+    long backhaulOut = 0;
     omnetpp::simsignal_t airDelaySignal;
     omnetpp::simsignal_t queueDelaySignal;
     omnetpp::simsignal_t e2eDelaySignal;

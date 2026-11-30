@@ -1,0 +1,15 @@
+<!--
+  VEYRA: how sumo-gui draws the Phase 3a scenario. Loaded through
+  erlangen.sumo.cfg (gui_only section); the command-line sumo ignores it.
+  Cars are drawn 8x larger and labelled; RSU and attacker markers are large.
+  Speed: omnetpp.ini [Config Gui] runs the simulation at real-time pace.
+-->
+<viewsettings>
+    <scheme name="veyra">
+        <vehicles vehicle_exaggeration="8" vehicle_constantSize="0"
+                  vehicleName_show="1" vehicleName_size="50" vehicleName_color="0,0,0"/>
+        <polys polyName_show="0" polyType_show="0"/>
+        <pois poi_exaggeration="15" poiName_show="1" poiName_size="70"
+              poiName_color="0,0,0"/>
+    </scheme>
+</viewsettings>
