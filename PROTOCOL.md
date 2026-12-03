@@ -77,6 +77,29 @@ Fields on `HANDSHAKE_OK`: `pd`, `gateway`, `handover`, `proc_ms`, `reg_ms`,
 `ACK` carries `risk_score: null`. The field is **reserved for the anomaly
 detector**, so adding it later does not change the protocol.
 
+**Iteration 5 (anomaly detector at the gateway).** The RSU also sends the
+reading's send time, acceleration, heading and sequence number, rounded as in
+`messages.csv` (the detector was trained on exactly those values):
+```json
+{"type":"READING","vehicle":"cf5.3","sim_time":10.433728,"speed":9.40,"x":738.95,"y":1884.68,
+ "mode":"normal","truth":"honest","sent_s":10.433473,"accel":0.143,"heading":1.5,"seq":1}
+```
+The four fields are optional: an older RSU still works, but its readings
+cannot be scored (counted as `missing_fields`). When the gateway runs with
+`--detector-site`, `ACK` carries:
+
+| Field | Meaning |
+|---|---|
+| `risk_score` | Detector score (LightGBM log-odds); above the alarm level = suspicious |
+| `suspicious` | This reading scored above the alarm level |
+| `car_flagged` | The car has been flagged (4 of its last 6 readings suspicious) |
+| `quarantined` | This reading will not be published: it passed every check of Alg. 3, but its car is flagged |
+
+Accepted readings wait `hold_s` simulated seconds (`HELLO_OK` reports it;
+default 10 with the detector) before the next `TICK` publishes them. A car's
+held readings are quarantined the moment it is flagged. The RSU logs a
+quarantined reading as `ack` with stage `quarantined`.
+
 ### `TICK`: once per simulated second, per RSU (Eq. 6–7, Alg. 4, Alg. 5)
 ```json
 {"type":"TICK","sim_time":14.0}

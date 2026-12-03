@@ -12,3 +12,10 @@ veins_veyra/src/Makefile
 *.so
 *.dll
 *.dylib
+
+# Large data and packages - kept off GitHub
+*.parquet
+*.zip
+*.tgz
+dataset*/
+github_*/

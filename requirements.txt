@@ -9,3 +9,7 @@ cryptography>=41.0.0
 
 # Iteration 2 dataset exporter (export_dataset.py) only
 # pandas numpy scipy pyarrow
+
+# Iteration 5: the anomaly detector at the gateway (gateway_service.py --detector-site, replay_run.py).
+# Optional: without them the gateway still runs the base pipeline.
+# lightgbm>=4.0 numpy pandas scipy

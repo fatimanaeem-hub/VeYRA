@@ -115,6 +115,10 @@ def port_open(port: int, host: str = "127.0.0.1") -> bool:
         return False
 
 
+# Iteration 5: detector site files (tools/calibrate_site.py) per test site
+DETECTOR_SITES = {"CF4-": "detector/sites/cf4_munich.json", "CF5-": "detector/sites/cf5_vienna.json"}
+
+
 def wait_for_ports(ports: list[int], proc: subprocess.Popen, timeout: float = 60) -> bool:
     end = time.time() + timeout
     while time.time() < end:
@@ -139,6 +143,11 @@ def main() -> int:
     ap.add_argument("--python", default=sys.executable,
                     help="Python that has VEYRA's requirements installed (default: this one)")
     ap.add_argument("--project", default=str(HERE / "veins_veyra"))
+    ap.add_argument("--detector", action="store_true",
+                    help="iteration 5: run the gateway with the anomaly detector (site file picked by config: "
+                         "CF4-* Munich, CF5-* Vienna; or give --detector-site)")
+    ap.add_argument("--detector-site", default=None, help="site file for the detector (overrides the automatic pick)")
+    ap.add_argument("--hold", type=float, default=None, help="seconds readings wait before publish (default 10 with the detector)")
     args = ap.parse_args()
 
     project = Path(args.project)
@@ -180,8 +189,16 @@ def main() -> int:
             before = set((HERE / "results").glob("omnet-run-*"))
 
             svc_log = open(batch / f"service-{tag}.log", "w")
+            extra = []
+            if args.detector or args.detector_site:
+                site = args.detector_site or next((v for k, v in DETECTOR_SITES.items() if cfg.startswith(k)), None)
+                if not site:
+                    sys.exit(f"No detector site file for {cfg}: make one with tools/calibrate_site.py and pass --detector-site")
+                extra += ["--detector-site", site]
+            if args.hold is not None:
+                extra += ["--hold", str(args.hold)]
             svc = subprocess.Popen([args.python, "gateway_service.py", "--vehicles", str(vehicles), "--quiet",
-                                    "--ports", ",".join(map(str, ports)), "--seed", str(seed)],
+                                    "--ports", ",".join(map(str, ports)), "--seed", str(seed)] + extra,
                                    cwd=HERE, stdout=svc_log, stderr=subprocess.STDOUT)
             if not wait_for_ports(ports, svc):
                 svc.kill()
@@ -212,6 +229,9 @@ def main() -> int:
             rows.append(row)
             print(f"    done in {row['wall_s']} s -> {new[-1].name}   "
                   f"checks {row['attack checks passed']}/6, finality p50 {row['finality p50 s']} s")
+            for line in (batch / f"service-{tag}.log").read_text(errors="replace").splitlines():
+                if line.strip().startswith(("detector:", "summary  :")):
+                    print("    gateway " + line.strip())
 
     if not rows:
         return 1

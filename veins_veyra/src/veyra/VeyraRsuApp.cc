@@ -397,7 +397,11 @@ void VeyraRsuApp::onReading(VeyraReading* r)
     js << "{\"type\":\"READING\",\"id\":" << ++requestId << ",\"vehicle\":\"" << jsonEscape(r->getVehicle())
        << "\",\"sim_time\":" << num(start.dbl(), 6) << ",\"speed\":" << num(r->getSpeedKmh(), 2) << ",\"x\":"
        << num(r->getX(), 2) << ",\"y\":" << num(r->getY(), 2) << ",\"mode\":\"" << jsonEscape(r->getMode())
-       << "\",\"truth\":\"" << jsonEscape(r->getTruth()) << "\"}";
+       << "\",\"truth\":\"" << jsonEscape(r->getTruth())
+       // Iteration 5 (anomaly detector at the gateway): send time, acceleration, heading and sequence number,
+       // with the same rounding as messages.csv - the detector was trained on exactly these values.
+       << "\",\"sent_s\":" << num(r->getSentAt().dbl(), 6) << ",\"accel\":" << num(r->getAccel(), 3)
+       << ",\"heading\":" << num(r->getHeading(), 1) << ",\"seq\":" << r->getSeq() << "}";
     std::string reply = rpc(js.str());
     std::string type = jsonString(reply, "type");
     double procMs = jsonNumber(reply, "proc_ms");
@@ -410,7 +414,8 @@ void VeyraRsuApp::onReading(VeyraReading* r)
         double e2e = vehicleMs + (arrived - r->getSentAt()).dbl() * 1000.0 + queueMs + procMs;
         emit(e2eDelaySignal, e2e / 1000.0);
         csvRow("READING", r->getVehicle(), r->getMode(), r->getTruth(), r->getSentAt(), arrived, queueMs, procMs,
-                vehicleMs, "ack", "buffered", static_cast<long>(jsonNumber(reply, "bytes_up", r->getByteLength())), r, "");
+                vehicleMs, "ack", jsonBool(reply, "quarantined") ? "quarantined" : "buffered",
+                static_cast<long>(jsonNumber(reply, "bytes_up", r->getByteLength())), r, "");
     }
     else {
         readingsRejected++;

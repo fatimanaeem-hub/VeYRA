@@ -31,6 +31,13 @@ so the radio still pays the true byte cost.
     python gateway_service.py                       # ports 9001-9003
     python gateway_service.py --vehicles 40         # FT is derived from size
     python gateway_service.py --ports 9001,9002     # two RSUs
+
+Iteration 5 - anomaly detector at the gateway (see ITER5-GATEWAY-DETECTOR.md):
+    python gateway_service.py --vehicles 40 --detector-site detector/sites/cf5_vienna.json
+Every reading that passes Alg. 3 is scored by the frozen LightGBM detector (detector/online.py). A car is flagged
+when 4 of its last 6 readings are suspicious. Readings wait --hold seconds (default 10 with the detector, 0 without)
+in the gateway before Eq. 6-7 / Alg. 4 publish them; a flagged car's held and later readings are quarantined -
+kept out of BC_Data - instead of published. Without --detector-site the gateway behaves exactly as before.
 """
 
 from __future__ import annotations
@@ -45,6 +52,7 @@ import socket
 import statistics
 import sys
 import time
+from collections import deque
 from pathlib import Path
 
 from pqdag import clock, crypto
@@ -107,7 +115,8 @@ def summarise(values: list[float]) -> dict:
 
 class GatewayService:
     def __init__(self, ports: list[int], difficulty: int, t: int, vehicles: int,
-                 freshness_s: float, out_dir: Path, quiet: bool = False):
+                 freshness_s: float, out_dir: Path, quiet: bool = False,
+                 detector_site: str | None = None, hold_s: float | None = None):
         self.sim = SimClock()
         clock.set_clock(self.sim)
         self.quiet = quiet
@@ -172,6 +181,23 @@ class GatewayService:
         self.malicious = {"accepted": 0, "published": 0, "finalised": 0}
         self.honest = {"accepted": 0, "published": 0, "finalised": 0}
 
+        # Iteration 5: anomaly detector + hold before publish. Readings that pass Alg. 3 wait in `held` (per
+        # gateway, arrival order) for hold_s simulated seconds, then go to the gateway buffer that Eq. 6-7 /
+        # Alg. 4 publish. A flagged car's held and later readings are quarantined (never published).
+        self.detector = None
+        self.detector_site = detector_site
+        if detector_site:
+            sys.path.insert(0, str(Path(__file__).resolve().parent / "detector"))
+            from online import OnlineDetector
+            self.detector = OnlineDetector(site=detector_site)
+        self.hold_s = float(hold_s if hold_s is not None else (10.0 if self.detector else 0.0))
+        self.held: dict[str, deque] = {g.gid: deque() for g in self.gateways}
+        self.det_counts = {"scored": 0, "suspicious": 0, "missing_fields": 0}
+        self.cars: dict[str, dict] = {}            # per vehicle: ground truth tallies + detector flag (results only)
+        self.reading_final_s: list[float] = []     # reading accepted -> its transaction final (includes the hold)
+        for d in (self.malicious, self.honest):
+            d["quarantined"] = 0
+
         stamp = time.strftime("%Y%m%d-%H%M%S")
         self.out_dir = out_dir / f"run-{stamp}"
         self.out_dir.mkdir(parents=True, exist_ok=True)
@@ -192,6 +218,11 @@ class GatewayService:
             "difficulty_bits": difficulty, "threshold_t": self.ledger.t,
             "freshness_window_s": freshness_s, "aggregate_mode": "list",
             "ledger_mode": None,
+            "detector": None if not self.detector else {
+                "site": str(detector_site), "site_name": self.detector.site.get("name", ""),
+                "alarm_level": self.detector.alarm, "car_rule": f"{self.detector.k} of last {self.detector.n}",
+                "features": len(self.detector.features)},
+            "hold_s": self.hold_s,
         }
 
     # ---- bookkeeping ----------------------------------------------------
@@ -364,13 +395,93 @@ class GatewayService:
         self._size("reading_uplink_bytes", up)
         self._mode_outcome(mode, "reading_accepted")
         (self.malicious if truth == "malicious" else self.honest)["accepted"] += 1
-        self.pending_labels[g.gid].append({"vehicle": vehicle, "mode": mode, "truth": truth})
-        self._row(g, "READING", vehicle, mode, truth, "ok", "buffered", proc_ms,
-                  vehicle_ms, up, None)
+        entry = g.buffer.pop()                     # the reading Alg. 3 just buffered: it waits in `held` first
+        label = {"vehicle": vehicle, "mode": mode, "truth": truth, "t": self.sim.t}
+        car = self.cars.setdefault(vehicle, {"readings": 0, "lies": 0, "first_lie_s": None, "flag_s": None,
+                                             "lies_published": 0, "lies_finalised": 0, "quarantined": 0})
+        car["readings"] += 1
+        if truth == "malicious":
+            car["lies"] += 1
+            if car["first_lie_s"] is None:
+                car["first_lie_s"] = self.sim.t
+        det, det_ms = None, 0.0
+        if self.detector is not None:
+            t0 = time.perf_counter()
+            det = self._score(g, vehicle, msg, entry)
+            det_ms = (time.perf_counter() - t0) * 1000.0
+            self._time("detector_ms", det_ms)
+            if det and det["newly_flagged"]:
+                car["flag_s"] = self.sim.t
+                n = self._purge(vehicle)
+                self._row(g, "FLAG", vehicle, mode, truth, "flagged", "detector", det_ms, None, None, None, "",
+                          f"{det['recent_suspicious']} of last {self.detector.n} suspicious; {n} held readings quarantined")
+                self._say(f"{g.gid}: car {vehicle} FLAGGED by the detector "
+                          f"({'attacker' if car['lies'] else 'honest'}; {n} held readings quarantined)",
+                          force=not self.quiet or car["lies"] == 0)
+        quarantined = self.detector is not None and self.detector.is_flagged(vehicle)
+        if quarantined:
+            self._quarantine(label)
+            self._row(g, "READING", vehicle, mode, truth, "quarantined", "detector", proc_ms + det_ms,
+                      vehicle_ms, up, None, "", f"score {det['score']}" if det else "car flagged")
+        else:
+            self.held[g.gid].append((self.sim.t, entry, label))
+            self._row(g, "READING", vehicle, mode, truth, "ok", "held" if self.hold_s > 0 else "buffered",
+                      proc_ms + det_ms, vehicle_ms, up, None, "", f"score {det['score']}" if det else "")
         return {"type": "ACK", "ok": True, "vehicle": vehicle, "gateway": g.gid,
-                "buffered": res["buffered"], "proc_ms": round(proc_ms, 3),
+                "buffered": len(self.held[g.gid]) + len(g.buffer), "proc_ms": round(proc_ms + det_ms, 3),
                 "vehicle_ms": round(vehicle_ms, 3), "bytes_up": up,
-                "risk_score": None}       # reserved for the anomaly detector
+                "risk_score": det["score"] if det else None,
+                "suspicious": det["suspicious"] if det else None,
+                "car_flagged": bool(quarantined), "quarantined": bool(quarantined)}
+
+    # ---- Iteration 5: detector, hold and quarantine ------------------------
+    def _score(self, g: Gateway, vehicle: str, msg: dict, entry: dict) -> dict | None:
+        """Score one accepted reading. Speed and position come from the decrypted, authenticated payload; send
+        time, acceleration and heading from the reading message (they would travel inside C_ij on a real car)."""
+        try:
+            t_send = float(msg["sent_s"]); accel = float(msg["accel"]); heading = float(msg["heading"])
+            x, y = float(entry["x"]), float(entry["y"])
+        except (KeyError, TypeError, ValueError):
+            self.det_counts["missing_fields"] += 1
+            return None
+        r = self.detector.score(vehicle, t_send, x, y, float(entry["value"]), accel, heading, self.gw_index[g.gid])
+        self.det_counts["scored"] += 1
+        self.det_counts["suspicious"] += int(r["suspicious"])
+        return r
+
+    def _quarantine(self, label: dict) -> None:
+        (self.malicious if label["truth"] == "malicious" else self.honest)["quarantined"] += 1
+        self.cars[label["vehicle"]]["quarantined"] += 1
+        self._count("readings_quarantined")
+
+    def _purge(self, vehicle: str) -> int:
+        """A car was just flagged: its readings still waiting in any gateway's hold are quarantined."""
+        n = 0
+        for gid, q in self.held.items():
+            keep = deque()
+            for item in q:
+                if item[2]["vehicle"] == vehicle:
+                    self._quarantine(item[2]); n += 1
+                else:
+                    keep.append(item)
+            self.held[gid] = keep
+        return n
+
+    def _release(self, g: Gateway) -> None:
+        """Move readings that have waited hold_s into the buffer that the next publish takes."""
+        q, cutoff = self.held[g.gid], self.sim.t - self.hold_s + 1e-9
+        while q and q[0][0] <= cutoff:
+            _t, entry, label = q.popleft()
+            if self.detector is not None and self.detector.is_flagged(label["vehicle"]):
+                self._quarantine(label)
+                continue
+            g.buffer.append(entry)
+            self.pending_labels[g.gid].append(label)
+
+    def _tally(self, labels: list[dict], key: str) -> None:
+        for l in labels:
+            if l["truth"] == "malicious" and l["vehicle"] in self.cars:
+                self.cars[l["vehicle"]][key] += 1
 
     @staticmethod
     def _stage(res: dict) -> str:
@@ -398,6 +509,7 @@ class GatewayService:
 
     # ---- TICK: Eq. 6-7 + Alg. 4 (publish) and Alg. 5 (finalise) ----------
     def on_tick(self, g: Gateway, msg: dict) -> dict:
+        self._release(g)
         if self.mode == "replicated":
             return self.on_tick_replicated(g, msg)
         t0 = time.perf_counter()
@@ -409,6 +521,7 @@ class GatewayService:
                 tx_id = res["tx"]["tx_id"]
                 tx = self.ledger.txs[tx_id]
                 self.tx_labels[tx_id] = labels
+                self._tally(labels, "lies_published")
                 n_bad = sum(1 for l in labels if l["truth"] == "malicious")
                 self.malicious["published"] += n_bad
                 self.honest["published"] += len(labels) - n_bad
@@ -441,6 +554,8 @@ class GatewayService:
             latency = tx.finalized_at - tx.created_at
             cert = sum(s["bytes"] for s in tx.tpq_sig)
             labels = self.tx_labels.get(tx.tx_id, [])
+            self._tally(labels, "lies_finalised")
+            self.reading_final_s += [tx.finalized_at - l["t"] for l in labels if "t" in l]
             n_bad = sum(1 for l in labels if l["truth"] == "malicious")
             self.malicious["finalised"] += n_bad
             self.honest["finalised"] += len(labels) - n_bad
@@ -484,6 +599,7 @@ class GatewayService:
         tx = g.ledger.txs[tx_id]
         self.canon[tx_id] = tx
         self.tx_labels[tx_id] = labels
+        self._tally(labels, "lies_published")
         n_bad = sum(1 for l in labels if l["truth"] == "malicious")
         self.malicious["published"] += n_bad
         self.honest["published"] += len(labels) - n_bad
@@ -525,6 +641,8 @@ class GatewayService:
         latency = tx.finalized_at - tx.created_at
         cert_bytes = sum(s["bytes"] for s in cert)
         labels = self.tx_labels.get(tx_id, [])
+        self._tally(labels, "lies_finalised")
+        self.reading_final_s += [tx.finalized_at - l["t"] for l in labels if "t" in l]
         n_bad = sum(1 for l in labels if l["truth"] == "malicious")
         self.malicious["finalised"] += n_bad
         self.honest["finalised"] += len(labels) - n_bad
@@ -762,7 +880,44 @@ class GatewayService:
         if self.mode == "replicated":
             out["replication"] = self.replication_summary()
         out["finality_breakdown_s"] = self.finality_breakdown()
+        out["reading_to_final_sim_s"] = summarise(self.reading_final_s)
+        out["detector"] = self.detector_summary()
         return out
+
+    def detector_summary(self) -> dict:
+        """Iteration 5 results. Ground truth (truth / lies) is used only here, never by the gateway's decisions."""
+        held = {"honest": 0, "malicious": 0}
+        for q in self.held.values():
+            for _t, _e, l in q:
+                held["malicious" if l["truth"] == "malicious" else "honest"] += 1
+        hon = {v: c for v, c in self.cars.items() if c["lies"] == 0}
+        att = {v: c for v, c in self.cars.items() if c["lies"] > 0}
+        att5 = {v: c for v, c in att.items() if c["lies"] >= 5}
+        ttf = [c["flag_s"] - c["first_lie_s"] for c in att5.values() if c["flag_s"] is not None]
+        rate = lambda d: round(sum(1 for c in d.values() if c["flag_s"] is not None) / len(d), 4) if d else None
+        lies = sum(c["lies"] for c in att.values())
+        return {
+            "enabled": self.detector is not None, "hold_s": self.hold_s,
+            "site": self.detector.site.get("name", "") if self.detector else None,
+            "alarm_level": self.detector.alarm if self.detector else None,
+            **self.det_counts,
+            "readings_held_at_end": held,
+            "cars": {"honest": len(hon), "honest_flagged": sum(1 for c in hon.values() if c["flag_s"] is not None),
+                     "honest_flagged_share": rate(hon),
+                     "attackers": len(att), "attackers_flagged": sum(1 for c in att.values() if c["flag_s"] is not None),
+                     "attackers_5plus_lies": len(att5), "attackers_5plus_caught_share": rate(att5)},
+            "time_to_flag_s": summarise(ttf),
+            "lies": {"accepted": lies, "published": sum(c["lies_published"] for c in att.values()),
+                     "finalised": sum(c["lies_finalised"] for c in att.values()),
+                     "quarantined": self.malicious["quarantined"]},
+            "flagged_cars": [{"vehicle": v, "truth": "attacker" if c["lies"] else "honest",
+                              "flag_sim_s": round(c["flag_s"], 3),
+                              "first_lie_sim_s": None if c["first_lie_s"] is None else round(c["first_lie_s"], 3),
+                              "readings": c["readings"], "lies": c["lies"], "lies_published": c["lies_published"],
+                              "lies_finalised": c["lies_finalised"], "quarantined": c["quarantined"]}
+                             for v, c in sorted(self.cars.items(), key=lambda kv: kv[1]["flag_s"] or 0)
+                             if c["flag_s"] is not None],
+        }
 
     def finality_breakdown(self) -> dict:
         """Time to finality = (created -> FT approvals in the origin's ledger)
@@ -860,6 +1015,13 @@ def serve(svc: GatewayService, host: str, ports: list[int]) -> None:
     print(f"  network    : {c['network_nodes']} nodes ({len(ports)} gateways + "
           f"{c['expected_vehicles']} vehicles) -> {c['ft_band']}, FT = {c['FT']}")
     print(f"  PoPQW      : {c['difficulty_bits']} bits   tPQ-Sig: {c['threshold_t']}-of-{len(ports)}")
+    if c.get("detector"):
+        d = c["detector"]
+        print(f"  detector   : ON - {d['site_name']}, alarm level {d['alarm_level']:.3f}, car flagged at "
+              f"{d['car_rule']} suspicious; readings held {c['hold_s']:g} s before publish")
+    else:
+        hold = f"; readings held {c['hold_s']:g} s" if c.get("hold_s") else ""
+        print(f"  detector   : off (base pipeline){hold}")
     print(f"  results    : {svc.out_dir}")
     print("  Ctrl+C to stop (summary is written on exit).")
     print("-" * 70, flush=True)
@@ -915,6 +1077,11 @@ def serve(svc: GatewayService, host: str, ports: list[int]) -> None:
         print(f"  sim time {s['sim_time_s']} s | txs {s['ledger']['total']} | finalised "
               f"{s['ledger']['finalized']} | rejected {s['ledger']['rejected']}")
         print(f"  malicious readings: {s['malicious_readings']}")
+        if s["detector"]["enabled"]:
+            dc = s["detector"]["cars"]
+            print(f"  detector: {dc['attackers_flagged']}/{dc['attackers']} attacker cars and "
+                  f"{dc['honest_flagged']}/{dc['honest']} honest cars flagged; "
+                  f"{s['detector']['lies']['quarantined']} lies quarantined")
         print(f"  summary  : {path}")
         print(f"  trace    : {svc.out_dir / 'trace.csv'}")
 
@@ -934,6 +1101,12 @@ def main() -> int:
                     help="Alg. 3 freshness window in seconds (default 120)")
     ap.add_argument("--out", default="results", help="results folder (default results/)")
     ap.add_argument("--quiet", action="store_true", help="only print rejections and errors")
+    ap.add_argument("--detector-site", default=None,
+                    help="turn the anomaly detector on with this site file (detector/sites/*.json, made by "
+                         "tools/calibrate_site.py). Default: off, base pipeline only")
+    ap.add_argument("--hold", type=float, default=None,
+                    help="seconds a reading waits at the gateway before it is published (default 10 with the "
+                         "detector, 0 without)")
     ap.add_argument("--seed", type=int, default=None,
                     help="seed for the random choice of parents (Alg. 4), so a run can be "
                          "repeated exactly; default: different every run")
@@ -944,7 +1117,8 @@ def main() -> int:
 
     ports = [int(p) for p in args.ports.split(",") if p.strip()]
     svc = GatewayService(ports, args.difficulty, args.t, args.vehicles,
-                         args.freshness, Path(args.out), args.quiet)
+                         args.freshness, Path(args.out), args.quiet,
+                         detector_site=args.detector_site, hold_s=args.hold)
     serve(svc, args.host, ports)
     return 0
 

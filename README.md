@@ -1,5 +1,7 @@
 # Post-Quantum DAG Blockchain for Vehicular Sensor Networks — Proposal-Stage PoC
 
+> **Iteration 5 - anomaly detector in the gateway.** `gateway_service.py --detector-site detector/sites/<site>.json` scores every accepted reading, flags lying cars and keeps their readings out of the ledger. See [ITER5-GATEWAY-DETECTOR.md](ITER5-GATEWAY-DETECTOR.md).
+
 A small, honest feasibility proof for the FYP proposal defence. It is **not** an MVP
 and not a product. Its only job is to test the riskiest assumption in the proposal
 and to report what that test actually showed.

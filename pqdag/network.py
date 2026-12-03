@@ -181,8 +181,15 @@ class SensorNode:
             self.handshake_ms = (time.perf_counter() - t0) * 1000.0
             return resp
 
-        # sensor decrypts C3 = SymEnc_{R_ij}(R_j || H_j || Nn), checks H_j
-        r_j, h_j, nn = crypto.sym_decrypt(r_ij, resp["c3"]).split(b"||")
+        # sensor decrypts C3 = SymEnc_{R_ij}(R_j || H_j || Nn), checks H_j.
+        # Iteration 5 fix: the fields have fixed lengths (R_j 16 bytes, H_j 64 hex characters, Nn 8 bytes), so they
+        # are cut by position. Splitting on b"||" failed whenever the random R_j or Nn happened to contain the byte
+        # "|" in the wrong place (about 1 handshake in 200): "gateway hash check failed" or a crash.
+        pt = crypto.sym_decrypt(r_ij, resp["c3"])
+        if len(pt) != 92 or pt[16:18] != b"||" or pt[82:84] != b"||":
+            self.handshake_ms = (time.perf_counter() - t0) * 1000.0
+            return {"ok": False, "error": "malformed C3"}
+        r_j, h_j, nn = pt[:16], pt[18:82], pt[84:]
         if crypto.sha256(r_j) != h_j.decode():
             self.handshake_ms = (time.perf_counter() - t0) * 1000.0
             return {"ok": False, "error": "gateway hash check failed"}
