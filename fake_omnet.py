@@ -15,7 +15,8 @@ against what the base paper should do:
     reading with no session            -> REJECT  (Alg. 3 session lookup)
     one flipped bit                    -> REJECT  (Alg. 3, AEAD)
     replay older than the window       -> REJECT  (Alg. 3 line 6)
-    replay inside the window           -> ACCEPT  (paper gap: no duplicate check)
+    replay inside the window           -> REJECT  (iteration 6: seen-packet cache; the base paper accepted it -
+                                                  run the service with --no-replay-cache to see the old gap)
     compromised registered vehicle     -> ACCEPT and FINALISED (the gap VEYRA targets)
 
 Start the service first, then run this in a second window:
@@ -149,8 +150,8 @@ def main() -> int:
             "unregistered": Check("Unregistered vehicle handshake", "REJECT", "Alg. 2 line 10"),
             "no_session": Check("Reading with no session", "REJECT", "Alg. 3 session lookup"),
             "tamper": Check("One flipped bit in transit", "REJECT", "Alg. 3 AEAD"),
-            "replay_fresh": Check("Replay inside freshness window", "ACK",
-                                  "paper gap: no duplicate check"),
+            "replay_fresh": Check("Replay inside freshness window", "REJECT",
+                                  "seen-packet cache (iteration 6; base paper: ACK)"),
             "replay_old": Check("Replay older than freshness window", "REJECT",
                                 "Alg. 3 line 6"),
             "compromised": Check("Compromised registered vehicle, false speed", "ACK",

@@ -1,5 +1,7 @@
 # Post-Quantum DAG Blockchain for Vehicular Sensor Networks — Proposal-Stage PoC
 
+> **Iteration 6 - the whole system as one.** `--rl` adds the RL agent (v3) that sets the finalisation threshold every 10 s from the detector's alarm level and the ledger backlog; the gateway now also rejects packets replayed inside the 120 s window. `python console/serve.py` opens the operator console (live or saved runs). See [ITER6-RL-IN-GATEWAY.md](ITER6-RL-IN-GATEWAY.md), [RL-CITY-TEST.md](RL-CITY-TEST.md) and [console/README.md](console/README.md); the baseline agent is in [rl/baseline/](rl/baseline/README.md).
+
 > **Iteration 5 - anomaly detector in the gateway.** `gateway_service.py --detector-site detector/sites/<site>.json` scores every accepted reading, flags lying cars and keeps their readings out of the ledger. See [ITER5-GATEWAY-DETECTOR.md](ITER5-GATEWAY-DETECTOR.md).
 
 A small, honest feasibility proof for the FYP proposal defence. It is **not** an MVP

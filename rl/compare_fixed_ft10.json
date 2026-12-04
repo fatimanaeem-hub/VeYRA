@@ -1,0 +1,9 @@
+{
+ "type": "static",
+ "FT": 10,
+ "name": "Fixed FT 10 (Table III, through the controller)",
+ "epoch_s": 10,
+ "actions": [
+  10
+ ]
+}

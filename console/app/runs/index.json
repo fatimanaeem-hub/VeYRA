@@ -1,0 +1,883 @@
+{
+ "runs": [
+  {
+   "id": "full",
+   "label": "Full system",
+   "note": "Detector, 10 s hold and the RL agent (v3) setting FT",
+   "group": "Vienna \u00b7 recorded live run, 3 Dec",
+   "source": "Live OMNeT++ run of 3 Dec (CF5-Mixed, seed 91), replayed through the real gateway",
+   "site": "Vienna (CF5)",
+   "events": "runs/full/events.json",
+   "cars": {
+    "cf5.11": {
+     "attack": "none",
+     "event": "hard_brake",
+     "in": 33.1,
+     "out": 189.0,
+     "lies": 0
+    },
+    "cf5.5": {
+     "attack": "none",
+     "event": "",
+     "in": 15.8,
+     "out": 197.3,
+     "lies": 0
+    },
+    "cf5.9": {
+     "attack": "dos",
+     "event": "",
+     "in": 27.1,
+     "out": 236.8,
+     "lies": 575
+    },
+    "cf5.0": {
+     "attack": "none",
+     "event": "hard_brake",
+     "in": 0.1,
+     "out": 240.0,
+     "lies": 0
+    },
+    "cf5.1": {
+     "attack": "none",
+     "event": "stall",
+     "in": 3.1,
+     "out": 240.0,
+     "lies": 0
+    },
+    "cf5.2": {
+     "attack": "none",
+     "event": "stall",
+     "in": 6.1,
+     "out": 240.0,
+     "lies": 0
+    },
+    "cf5.3": {
+     "attack": "none",
+     "event": "hard_brake",
+     "in": 9.1,
+     "out": 240.0,
+     "lies": 0
+    },
+    "cf5.4": {
+     "attack": "dataReplay",
+     "event": "",
+     "in": 12.1,
+     "out": 240.0,
+     "lies": 0
+    },
+    "cf5.6": {
+     "attack": "none",
+     "event": "",
+     "in": 18.8,
+     "out": 240.0,
+     "lies": 0
+    },
+    "cf5.7": {
+     "attack": "none",
+     "event": "",
+     "in": 21.1,
+     "out": 240.0,
+     "lies": 0
+    },
+    "cf5.8": {
+     "attack": "none",
+     "event": "stall",
+     "in": 24.1,
+     "out": 240.0,
+     "lies": 0
+    },
+    "cf5.10": {
+     "attack": "none",
+     "event": "",
+     "in": 31.0,
+     "out": 240.0,
+     "lies": 0
+    },
+    "cf5.12": {
+     "attack": "none",
+     "event": "",
+     "in": 37.0,
+     "out": 240.0,
+     "lies": 0
+    },
+    "cf5.13": {
+     "attack": "none",
+     "event": "",
+     "in": 39.1,
+     "out": 240.0,
+     "lies": 0
+    },
+    "cf5.14": {
+     "attack": "constSpeedOffset",
+     "event": "",
+     "in": 43.8,
+     "out": 240.0,
+     "lies": 15
+    },
+    "cf5.15": {
+     "attack": "none",
+     "event": "",
+     "in": 45.1,
+     "out": 240.0,
+     "lies": 0
+    },
+    "cf5.16": {
+     "attack": "none",
+     "event": "",
+     "in": 48.1,
+     "out": 240.0,
+     "lies": 0
+    },
+    "cf5.17": {
+     "attack": "none",
+     "event": "",
+     "in": 51.1,
+     "out": 240.0,
+     "lies": 0
+    },
+    "cf5.18": {
+     "attack": "none",
+     "event": "",
+     "in": 54.1,
+     "out": 240.0,
+     "lies": 0
+    },
+    "cf5.19": {
+     "attack": "randomSpeedOffset",
+     "event": "",
+     "in": 57.1,
+     "out": 240.0,
+     "lies": 3
+    },
+    "cf5.20": {
+     "attack": "none",
+     "event": "",
+     "in": 60.1,
+     "out": 240.0,
+     "lies": 0
+    },
+    "cf5.21": {
+     "attack": "none",
+     "event": "",
+     "in": 63.1,
+     "out": 240.0,
+     "lies": 0
+    },
+    "cf5.22": {
+     "attack": "none",
+     "event": "stall",
+     "in": 66.1,
+     "out": 240.0,
+     "lies": 0
+    },
+    "cf5.23": {
+     "attack": "none",
+     "event": "",
+     "in": 69.1,
+     "out": 240.0,
+     "lies": 0
+    },
+    "cf5.24": {
+     "attack": "constPosOffset",
+     "event": "",
+     "in": 72.1,
+     "out": 240.0,
+     "lies": 102
+    },
+    "cf5.25": {
+     "attack": "none",
+     "event": "",
+     "in": 75.1,
+     "out": 240.0,
+     "lies": 0
+    },
+    "cf5.26": {
+     "attack": "none",
+     "event": "",
+     "in": 78.1,
+     "out": 240.0,
+     "lies": 0
+    },
+    "cf5.27": {
+     "attack": "none",
+     "event": "",
+     "in": 81.1,
+     "out": 240.0,
+     "lies": 0
+    },
+    "cf5.28": {
+     "attack": "none",
+     "event": "hard_brake",
+     "in": 84.1,
+     "out": 240.0,
+     "lies": 0
+    },
+    "cf5.29": {
+     "attack": "randomPosOffset",
+     "event": "",
+     "in": 87.1,
+     "out": 240.0,
+     "lies": 8
+    },
+    "cf5.30": {
+     "attack": "none",
+     "event": "",
+     "in": 90.1,
+     "out": 240.0,
+     "lies": 0
+    },
+    "cf5.31": {
+     "attack": "none",
+     "event": "",
+     "in": 93.1,
+     "out": 240.0,
+     "lies": 0
+    },
+    "cf5.32": {
+     "attack": "none",
+     "event": "",
+     "in": 96.1,
+     "out": 240.0,
+     "lies": 0
+    },
+    "cf5.33": {
+     "attack": "none",
+     "event": "",
+     "in": 99.1,
+     "out": 240.0,
+     "lies": 0
+    },
+    "cf5.34": {
+     "attack": "suddenStop",
+     "event": "",
+     "in": 102.8,
+     "out": 240.0,
+     "lies": 2
+    },
+    "cf5.35": {
+     "attack": "none",
+     "event": "",
+     "in": 105.1,
+     "out": 240.0,
+     "lies": 0
+    },
+    "cf5.36": {
+     "attack": "none",
+     "event": "",
+     "in": 108.1,
+     "out": 240.0,
+     "lies": 0
+    },
+    "cf5.37": {
+     "attack": "none",
+     "event": "",
+     "in": 111.1,
+     "out": 240.0,
+     "lies": 0
+    },
+    "cf5.38": {
+     "attack": "none",
+     "event": "",
+     "in": 114.1,
+     "out": 240.0,
+     "lies": 0
+    },
+    "cf5.39": {
+     "attack": "zeroSpeed",
+     "event": "",
+     "in": 117.2,
+     "out": 240.0,
+     "lies": 15
+    }
+   },
+   "sim_time_s": 240.091,
+   "map": "vienna"
+  },
+  {
+   "id": "ft10",
+   "label": "Detector, fixed FT 10",
+   "note": "Detector and 10 s hold; FT fixed by network size",
+   "group": "Vienna \u00b7 recorded live run, 3 Dec",
+   "source": "Live OMNeT++ run of 3 Dec (CF5-Mixed, seed 91), replayed through the real gateway",
+   "site": "Vienna (CF5)",
+   "events": "runs/ft10/events.json",
+   "cars": {
+    "cf5.11": {
+     "attack": "none",
+     "event": "hard_brake",
+     "in": 33.1,
+     "out": 189.0,
+     "lies": 0
+    },
+    "cf5.5": {
+     "attack": "none",
+     "event": "",
+     "in": 15.8,
+     "out": 197.3,
+     "lies": 0
+    },
+    "cf5.9": {
+     "attack": "dos",
+     "event": "",
+     "in": 27.1,
+     "out": 236.8,
+     "lies": 575
+    },
+    "cf5.0": {
+     "attack": "none",
+     "event": "hard_brake",
+     "in": 0.1,
+     "out": 240.0,
+     "lies": 0
+    },
+    "cf5.1": {
+     "attack": "none",
+     "event": "stall",
+     "in": 3.1,
+     "out": 240.0,
+     "lies": 0
+    },
+    "cf5.2": {
+     "attack": "none",
+     "event": "stall",
+     "in": 6.1,
+     "out": 240.0,
+     "lies": 0
+    },
+    "cf5.3": {
+     "attack": "none",
+     "event": "hard_brake",
+     "in": 9.1,
+     "out": 240.0,
+     "lies": 0
+    },
+    "cf5.4": {
+     "attack": "dataReplay",
+     "event": "",
+     "in": 12.1,
+     "out": 240.0,
+     "lies": 0
+    },
+    "cf5.6": {
+     "attack": "none",
+     "event": "",
+     "in": 18.8,
+     "out": 240.0,
+     "lies": 0
+    },
+    "cf5.7": {
+     "attack": "none",
+     "event": "",
+     "in": 21.1,
+     "out": 240.0,
+     "lies": 0
+    },
+    "cf5.8": {
+     "attack": "none",
+     "event": "stall",
+     "in": 24.1,
+     "out": 240.0,
+     "lies": 0
+    },
+    "cf5.10": {
+     "attack": "none",
+     "event": "",
+     "in": 31.0,
+     "out": 240.0,
+     "lies": 0
+    },
+    "cf5.12": {
+     "attack": "none",
+     "event": "",
+     "in": 37.0,
+     "out": 240.0,
+     "lies": 0
+    },
+    "cf5.13": {
+     "attack": "none",
+     "event": "",
+     "in": 39.1,
+     "out": 240.0,
+     "lies": 0
+    },
+    "cf5.14": {
+     "attack": "constSpeedOffset",
+     "event": "",
+     "in": 43.8,
+     "out": 240.0,
+     "lies": 15
+    },
+    "cf5.15": {
+     "attack": "none",
+     "event": "",
+     "in": 45.1,
+     "out": 240.0,
+     "lies": 0
+    },
+    "cf5.16": {
+     "attack": "none",
+     "event": "",
+     "in": 48.1,
+     "out": 240.0,
+     "lies": 0
+    },
+    "cf5.17": {
+     "attack": "none",
+     "event": "",
+     "in": 51.1,
+     "out": 240.0,
+     "lies": 0
+    },
+    "cf5.18": {
+     "attack": "none",
+     "event": "",
+     "in": 54.1,
+     "out": 240.0,
+     "lies": 0
+    },
+    "cf5.19": {
+     "attack": "randomSpeedOffset",
+     "event": "",
+     "in": 57.1,
+     "out": 240.0,
+     "lies": 3
+    },
+    "cf5.20": {
+     "attack": "none",
+     "event": "",
+     "in": 60.1,
+     "out": 240.0,
+     "lies": 0
+    },
+    "cf5.21": {
+     "attack": "none",
+     "event": "",
+     "in": 63.1,
+     "out": 240.0,
+     "lies": 0
+    },
+    "cf5.22": {
+     "attack": "none",
+     "event": "stall",
+     "in": 66.1,
+     "out": 240.0,
+     "lies": 0
+    },
+    "cf5.23": {
+     "attack": "none",
+     "event": "",
+     "in": 69.1,
+     "out": 240.0,
+     "lies": 0
+    },
+    "cf5.24": {
+     "attack": "constPosOffset",
+     "event": "",
+     "in": 72.1,
+     "out": 240.0,
+     "lies": 102
+    },
+    "cf5.25": {
+     "attack": "none",
+     "event": "",
+     "in": 75.1,
+     "out": 240.0,
+     "lies": 0
+    },
+    "cf5.26": {
+     "attack": "none",
+     "event": "",
+     "in": 78.1,
+     "out": 240.0,
+     "lies": 0
+    },
+    "cf5.27": {
+     "attack": "none",
+     "event": "",
+     "in": 81.1,
+     "out": 240.0,
+     "lies": 0
+    },
+    "cf5.28": {
+     "attack": "none",
+     "event": "hard_brake",
+     "in": 84.1,
+     "out": 240.0,
+     "lies": 0
+    },
+    "cf5.29": {
+     "attack": "randomPosOffset",
+     "event": "",
+     "in": 87.1,
+     "out": 240.0,
+     "lies": 8
+    },
+    "cf5.30": {
+     "attack": "none",
+     "event": "",
+     "in": 90.1,
+     "out": 240.0,
+     "lies": 0
+    },
+    "cf5.31": {
+     "attack": "none",
+     "event": "",
+     "in": 93.1,
+     "out": 240.0,
+     "lies": 0
+    },
+    "cf5.32": {
+     "attack": "none",
+     "event": "",
+     "in": 96.1,
+     "out": 240.0,
+     "lies": 0
+    },
+    "cf5.33": {
+     "attack": "none",
+     "event": "",
+     "in": 99.1,
+     "out": 240.0,
+     "lies": 0
+    },
+    "cf5.34": {
+     "attack": "suddenStop",
+     "event": "",
+     "in": 102.8,
+     "out": 240.0,
+     "lies": 2
+    },
+    "cf5.35": {
+     "attack": "none",
+     "event": "",
+     "in": 105.1,
+     "out": 240.0,
+     "lies": 0
+    },
+    "cf5.36": {
+     "attack": "none",
+     "event": "",
+     "in": 108.1,
+     "out": 240.0,
+     "lies": 0
+    },
+    "cf5.37": {
+     "attack": "none",
+     "event": "",
+     "in": 111.1,
+     "out": 240.0,
+     "lies": 0
+    },
+    "cf5.38": {
+     "attack": "none",
+     "event": "",
+     "in": 114.1,
+     "out": 240.0,
+     "lies": 0
+    },
+    "cf5.39": {
+     "attack": "zeroSpeed",
+     "event": "",
+     "in": 117.2,
+     "out": 240.0,
+     "lies": 15
+    }
+   },
+   "sim_time_s": 240.243,
+   "map": "vienna"
+  },
+  {
+   "id": "base",
+   "label": "Base paper",
+   "note": "Original pipeline: no detector, FT fixed by network size",
+   "group": "Vienna \u00b7 recorded live run, 3 Dec",
+   "source": "Live OMNeT++ run of 3 Dec (CF5-Mixed, seed 91), replayed through the real gateway",
+   "site": "",
+   "events": "runs/base/events.json",
+   "cars": {
+    "cf5.11": {
+     "attack": "none",
+     "event": "hard_brake",
+     "in": 33.1,
+     "out": 189.0,
+     "lies": 0
+    },
+    "cf5.5": {
+     "attack": "none",
+     "event": "",
+     "in": 15.8,
+     "out": 197.3,
+     "lies": 0
+    },
+    "cf5.9": {
+     "attack": "dos",
+     "event": "",
+     "in": 27.1,
+     "out": 236.8,
+     "lies": 575
+    },
+    "cf5.0": {
+     "attack": "none",
+     "event": "hard_brake",
+     "in": 0.1,
+     "out": 240.0,
+     "lies": 0
+    },
+    "cf5.1": {
+     "attack": "none",
+     "event": "stall",
+     "in": 3.1,
+     "out": 240.0,
+     "lies": 0
+    },
+    "cf5.2": {
+     "attack": "none",
+     "event": "stall",
+     "in": 6.1,
+     "out": 240.0,
+     "lies": 0
+    },
+    "cf5.3": {
+     "attack": "none",
+     "event": "hard_brake",
+     "in": 9.1,
+     "out": 240.0,
+     "lies": 0
+    },
+    "cf5.4": {
+     "attack": "dataReplay",
+     "event": "",
+     "in": 12.1,
+     "out": 240.0,
+     "lies": 0
+    },
+    "cf5.6": {
+     "attack": "none",
+     "event": "",
+     "in": 18.8,
+     "out": 240.0,
+     "lies": 0
+    },
+    "cf5.7": {
+     "attack": "none",
+     "event": "",
+     "in": 21.1,
+     "out": 240.0,
+     "lies": 0
+    },
+    "cf5.8": {
+     "attack": "none",
+     "event": "stall",
+     "in": 24.1,
+     "out": 240.0,
+     "lies": 0
+    },
+    "cf5.10": {
+     "attack": "none",
+     "event": "",
+     "in": 31.0,
+     "out": 240.0,
+     "lies": 0
+    },
+    "cf5.12": {
+     "attack": "none",
+     "event": "",
+     "in": 37.0,
+     "out": 240.0,
+     "lies": 0
+    },
+    "cf5.13": {
+     "attack": "none",
+     "event": "",
+     "in": 39.1,
+     "out": 240.0,
+     "lies": 0
+    },
+    "cf5.14": {
+     "attack": "constSpeedOffset",
+     "event": "",
+     "in": 43.8,
+     "out": 240.0,
+     "lies": 15
+    },
+    "cf5.15": {
+     "attack": "none",
+     "event": "",
+     "in": 45.1,
+     "out": 240.0,
+     "lies": 0
+    },
+    "cf5.16": {
+     "attack": "none",
+     "event": "",
+     "in": 48.1,
+     "out": 240.0,
+     "lies": 0
+    },
+    "cf5.17": {
+     "attack": "none",
+     "event": "",
+     "in": 51.1,
+     "out": 240.0,
+     "lies": 0
+    },
+    "cf5.18": {
+     "attack": "none",
+     "event": "",
+     "in": 54.1,
+     "out": 240.0,
+     "lies": 0
+    },
+    "cf5.19": {
+     "attack": "randomSpeedOffset",
+     "event": "",
+     "in": 57.1,
+     "out": 240.0,
+     "lies": 3
+    },
+    "cf5.20": {
+     "attack": "none",
+     "event": "",
+     "in": 60.1,
+     "out": 240.0,
+     "lies": 0
+    },
+    "cf5.21": {
+     "attack": "none",
+     "event": "",
+     "in": 63.1,
+     "out": 240.0,
+     "lies": 0
+    },
+    "cf5.22": {
+     "attack": "none",
+     "event": "stall",
+     "in": 66.1,
+     "out": 240.0,
+     "lies": 0
+    },
+    "cf5.23": {
+     "attack": "none",
+     "event": "",
+     "in": 69.1,
+     "out": 240.0,
+     "lies": 0
+    },
+    "cf5.24": {
+     "attack": "constPosOffset",
+     "event": "",
+     "in": 72.1,
+     "out": 240.0,
+     "lies": 102
+    },
+    "cf5.25": {
+     "attack": "none",
+     "event": "",
+     "in": 75.1,
+     "out": 240.0,
+     "lies": 0
+    },
+    "cf5.26": {
+     "attack": "none",
+     "event": "",
+     "in": 78.1,
+     "out": 240.0,
+     "lies": 0
+    },
+    "cf5.27": {
+     "attack": "none",
+     "event": "",
+     "in": 81.1,
+     "out": 240.0,
+     "lies": 0
+    },
+    "cf5.28": {
+     "attack": "none",
+     "event": "hard_brake",
+     "in": 84.1,
+     "out": 240.0,
+     "lies": 0
+    },
+    "cf5.29": {
+     "attack": "randomPosOffset",
+     "event": "",
+     "in": 87.1,
+     "out": 240.0,
+     "lies": 8
+    },
+    "cf5.30": {
+     "attack": "none",
+     "event": "",
+     "in": 90.1,
+     "out": 240.0,
+     "lies": 0
+    },
+    "cf5.31": {
+     "attack": "none",
+     "event": "",
+     "in": 93.1,
+     "out": 240.0,
+     "lies": 0
+    },
+    "cf5.32": {
+     "attack": "none",
+     "event": "",
+     "in": 96.1,
+     "out": 240.0,
+     "lies": 0
+    },
+    "cf5.33": {
+     "attack": "none",
+     "event": "",
+     "in": 99.1,
+     "out": 240.0,
+     "lies": 0
+    },
+    "cf5.34": {
+     "attack": "suddenStop",
+     "event": "",
+     "in": 102.8,
+     "out": 240.0,
+     "lies": 2
+    },
+    "cf5.35": {
+     "attack": "none",
+     "event": "",
+     "in": 105.1,
+     "out": 240.0,
+     "lies": 0
+    },
+    "cf5.36": {
+     "attack": "none",
+     "event": "",
+     "in": 108.1,
+     "out": 240.0,
+     "lies": 0
+    },
+    "cf5.37": {
+     "attack": "none",
+     "event": "",
+     "in": 111.1,
+     "out": 240.0,
+     "lies": 0
+    },
+    "cf5.38": {
+     "attack": "none",
+     "event": "",
+     "in": 114.1,
+     "out": 240.0,
+     "lies": 0
+    },
+    "cf5.39": {
+     "attack": "zeroSpeed",
+     "event": "",
+     "in": 117.2,
+     "out": 240.0,
+     "lies": 15
+    }
+   },
+   "sim_time_s": 240.277,
+   "map": "vienna"
+  }
+ ]
+}

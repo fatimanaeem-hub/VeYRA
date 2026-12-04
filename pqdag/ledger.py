@@ -298,11 +298,12 @@ class DagLedger:
                  threshold_t: int = 3):
         self.txs: dict[str, Transaction] = {}
         self.order: list[str] = []
-        # Table III: the threshold follows from the size of the network. It is
-        # read-only on purpose - there is no setter and no constructor override.
+        # Table III: the threshold follows from the size of the network. That stays the default; the only way to
+        # change it is set_ft() below (iteration 6: the RL controller), which logs every change.
         self.ft_band = finalization_threshold(network_nodes)
         self.network_nodes = network_nodes
         self.FT = self.ft_band["FT"]
+        self.ft_changes: list[tuple[float, int, str]] = []
         self.difficulty = difficulty_bits
         self.t = threshold_t
         self.lock = threading.RLock()
@@ -454,7 +455,7 @@ class DagLedger:
                 if anc is None or anc.gateway_id == "GENESIS":
                     continue
                 anc.weight += 1
-                if anc.weight == self.FT:
+                if anc.weight >= self.FT:      # >= : FT can change while the ledger runs (set_ft)
                     self.ft_reached_at.setdefault(tid, clock.now())
                 if not anc.finalized:
                     nxt.extend(anc.parents)
@@ -466,6 +467,24 @@ class DagLedger:
             return f"TX-{self._counter:05d}"
 
     # -- finalisation (Alg. 5, lines 23-34) -------------------------------
+    def set_ft(self, ft: int, reason: str = "") -> bool:
+        """Iteration 6 hook: change the finalisation threshold while the ledger runs (the RL controller in
+        gateway_service.py). Table III stays the default. Lowering FT lets transactions that already have >= FT
+        approvals finalise at the next check; raising it only affects transactions not yet finalised.
+        Returns True if FT changed."""
+        ft = int(ft)
+        if ft < 1:
+            raise ValueError("FT must be at least 1")
+        with self.lock:
+            if ft == self.FT:
+                return False
+            self.FT = ft
+            self.ft_changes.append((clock.now(), ft, reason))
+            for tid, tx in self.txs.items():
+                if not tx.finalized and tx.weight >= ft:
+                    self.ft_reached_at.setdefault(tid, clock.now())
+            return True
+
     def finalize_ready(self, gateways: list) -> list[Transaction]:
         """Any transaction with references >= FT gets a t-of-n PQ certificate."""
         newly = []

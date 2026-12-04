@@ -11,6 +11,11 @@ what the gateway does with accepted readings:
     base      the base pipeline (no detector, published at the next tick)          = the original run
     det0      detector on, no hold: readings published at the next tick; only readings after the flag are kept out
     det10     detector on, readings held 10 s before publish; a flagged car's held and later readings quarantined
+    det10rl   det10 + the RL controller setting the finalisation threshold (FT) every 10 s, baseline agent (27 Nov)
+    det10rl2  det10 + the RL controller with the updated agent (rl/policy_v2.json, retrained for the gateway)
+    det10rl3  det10 + the RL controller with the trained agent v3 (rl/policy_v3.json)
+    det10fix4 det10 + FT fixed at 4 (the best fixed threshold on the RL training runs) - comparison
+    det10rule det10 + the hand rule for FT - comparison
 
     python replay_run.py results/omnet-run-20261130-163907 --site detector/sites/cf5_vienna.json
     python replay_run.py results/batch-20261130-163651 --site detector/sites/cf5_vienna.json --variants base det10
@@ -34,7 +39,13 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
-VARIANTS = {"base": (False, 0.0), "det0": (True, 0.0), "det10": (True, 10.0)}
+VARIANTS = {"base": (False, 0.0, None), "det0": (True, 0.0, None), "det10": (True, 10.0, None),
+            "det10rl": (True, 10.0, "policy.json"), "det10rl2": (True, 10.0, "policy_v2.json"),
+            "det10rl3": (True, 10.0, "policy_v3.json"),
+            "det10fix4": (True, 10.0, "compare_fixed_ft4.json"), "det10rule": (True, 10.0, "compare_hand_rule.json"),
+            # simulator calibration only (dev site CF3): fixed FT through the controller
+            "cal2": (True, 10.0, "calib_ft2.json"), "cal3": (True, 10.0, "calib_ft3.json"),
+            "cal5": (True, 10.0, "calib_ft5.json"), "cal7": (True, 10.0, "calib_ft7.json")}
 PORTS = [9001, 9002, 9003]
 
 
@@ -63,14 +74,15 @@ def find_runs(paths: list[str]) -> list[tuple[Path, str, int]]:
 def replay(run: Path, config: str, seed: int, variant: str, site: str | None, out: Path,
            vehicles: int = 40) -> dict:
     from gateway_service import GatewayService
-    detect, hold = VARIANTS[variant]
+    detect, hold, use_rl = VARIANTS[variant]
     info = json.loads((run / "run_info.json").read_text()) if (run / "run_info.json").exists() else {}
     ledger = info.get("ledger", "shared")
     delay = float(info.get("backhaul_delay_ms", 2.0)) / 1000.0
     rate = float(info.get("backhaul_datarate_mbps", 1000.0)) * 1e6
     random.seed(seed)
     svc = GatewayService(PORTS, 12, 3, vehicles, 120.0, out / f"{run.name}__{variant}", quiet=True,
-                         detector_site=site if detect else None, hold_s=hold)
+                         detector_site=site if detect else None, hold_s=hold,
+                         rl_policy=str(HERE / "rl" / use_rl) if use_rl else None)
     for j, port in enumerate(PORTS):
         svc.handle(port, json.dumps({"type": "HELLO", "rsu": f"rsu[{j}]", "sim_time": 0.0,
                                      "protocol_version": 2, "ledger": ledger}).encode())
@@ -127,6 +139,11 @@ def replay(run: Path, config: str, seed: int, variant: str, site: str | None, ou
             "reading_to_final_p50": (s["reading_to_final_sim_s"] or {}).get("p50"),
             "reading_to_final_p95": (s["reading_to_final_sim_s"] or {}).get("p95"),
             "detector_ms_p50": (s["processing_ms"].get("detector_ms") or {}).get("p50"),
+            "FT_mean": s["rl"]["FT_mean"] if s["rl"]["enabled"] else s["config"]["FT"],
+            "exposure": s["rl"]["exposure"],
+            "rl_reward": s["rl"]["score"]["reward"], "wait_reading_s": s["rl"]["score"]["wait_reading_s"],
+            "ft_changes": sum(1 for a, b in zip(s["rl"]["log"], s["rl"]["log"][1:]) if a["FT"] != b["FT"]),
+            "ft_distinct": len({d["FT"] for d in s["rl"]["log"]}) if s["rl"]["log"] else 1,
             "handler_errors": s["counts"].get("handler_errors", 0),
             "original_accepted": original_acks,
             "same_acceptance_as_original": original_acks == s["malicious_readings"]["accepted"] + s["honest_readings"]["accepted"],

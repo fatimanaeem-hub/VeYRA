@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VEYRA Operator Console</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="shell">
+
+<aside class="side">
+  <div class="brand">
+    <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="var(--blue)"/><path d="M9 23 17 10 25 23Z" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/><circle cx="17" cy="10" r="2.8" fill="#fff"/><circle cx="9" cy="23" r="2.8" fill="#fff"/><circle cx="25" cy="23" r="2.8" fill="#fff"/><circle cx="17" cy="23" r="2.4" fill="#F4A62A"/></svg>
+    <div><b>VEYRA</b><small>PQ-VehicleGuard console</small></div>
+  </div>
+  <nav class="nav" aria-label="Views">
+    <a href="#overview" data-v="overview"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg><span>Overview</span><kbd>1</kbd></a>
+    <a href="#network" data-v="network"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Network map</span><kbd>2</kbd></a>
+    <a href="#detector" data-v="detector"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.6 3.4 8.4 8 9 4.6-.6 8-4.4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg><span>Detector</span><kbd>3</kbd></a>
+    <a href="#ledger" data-v="ledger"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2.5"/><circle cx="12" cy="5" r="2.5"/><circle cx="12" cy="19" r="2.5"/><circle cx="19" cy="12" r="2.5"/><path d="M7 11 10 7M7 13l3 4M14 6l3 4M14 18l3-4"/></svg><span>DAG ledger</span><kbd>4</kbd></a>
+    <a href="#agent" data-v="agent"><svg viewBox="0 0 24 24"><path d="M4 16a8 8 0 1 1 16 0"/><path d="m12 16 4-5"/><circle cx="12" cy="16" r="1.3"/></svg><span>RL agent</span><kbd>5</kbd></a>
+    <a href="#compare" data-v="compare"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="9" width="5" height="11" rx="1.5"/><rect x="17" y="13" width="4" height="7" rx="1.5"/></svg><span>Compare systems</span><kbd>6</kbd></a>
+  </nav>
+  <div class="sidecard">
+    <div><span class="k">Site</span><br><b id="scSite">Vienna</b></div>
+    <div><span class="k">Run</span><br><span id="scRun">–</span></div>
+    <label class="switch" title="Marks which cars really lie. The gateway never sees this: it is for evaluation only."><span>Ground truth</span><input type="checkbox" id="truthT"></label>
+    <span class="k" style="font-size:11.5px">Shows real attackers. Evaluation only: the gateway never sees it.</span>
+  </div>
+</aside>
+
+<div class="main">
+  <header class="topbar">
+    <div class="ttl"><h1 id="pgTitle">Overview</h1><p id="pgSub"></p></div>
+    <select class="sel" id="runSel" aria-label="Run"></select>
+    <span class="chip" id="srcChip">Loading</span>
+  </header>
+
+  <div class="content" id="content">
+
+  <!-- OVERVIEW -->
+  <section class="view" id="v-overview">
+    <div class="s12 kpis">
+      <div class="card kpi red" id="kc0"><span class="l">Lies made permanent</span><span class="v fig" id="k0">0</span><span class="d" id="k0d"></span><div class="cv"><canvas id="sp0"></canvas></div></div>
+      <div class="card kpi amber"><span class="l">Readings kept out</span><span class="v fig" id="k1">0</span><span class="d" id="k1d"></span><div class="cv"><canvas id="sp1"></canvas></div></div>
+      <div class="card kpi green"><span class="l">Honest readings final</span><span class="v fig" id="k2">0%</span><span class="d" id="k2d"></span><div class="cv"><canvas id="sp2"></canvas></div></div>
+      <div class="card kpi"><span class="l">Time to finality, median</span><span class="v fig" id="k3">–</span><span class="d" id="k3d"></span><div class="cv"><canvas id="sp3"></canvas></div></div>
+      <div class="card kpi blue"><span class="l">FT in force</span><span class="v fig" id="k4">–</span><span class="d" id="k4d"></span><div class="cv"><canvas id="sp4"></canvas></div></div>
+    </div>
+    <div class="card s8">
+      <header><h2>Every reading’s route through the system</h2><div class="legend"><span><i style="background:var(--blue)"></i>Reading</span><span><i style="background:var(--amber)"></i>Scored suspicious / kept out</span><span><i style="background:var(--green)"></i>Final</span></div></header>
+      <div class="cv flowbox" id="flowBox"><canvas id="flow"></canvas></div>
+    </div>
+    <div class="card s4 ov-feed" style="grid-row:span 2;max-height:680px">
+      <header><h2>Live activity</h2><small>Newest first</small></header>
+      <div class="feed" id="feed"></div>
+    </div>
+    <div class="card s4 ov-mini">
+      <header><h2>RL agent</h2><button class="link" data-go="agent">Open</button></header>
+      <div class="mini"><span class="big fig" id="mFt">–</span><div class="rows tnum" id="mRl"></div></div>
+    </div>
+    <div class="card s4 ov-mini">
+      <header><h2>Detector</h2><button class="link" data-go="detector">Open</button></header>
+      <div class="mini"><span class="big fig" id="mFl" style="color:var(--amber)">0</span><div class="rows tnum" id="mDet"></div></div>
+    </div>
+  </section>
+
+  <!-- NETWORK -->
+  <section class="view" id="v-network">
+    <div class="card mapcard s8">
+      <div class="maptop"><div class="glass"><b id="mapName">Vienna</b> <span class="muted" id="mapSub">· 3 roadside units</span></div><div class="glass legend" id="mapLegend"></div></div>
+      <div class="cv" id="mapBox"><canvas id="map"></canvas></div>
+      <div class="mapbot glass muted" style="font-size:12px">Scroll to zoom · drag to pan · click a car</div>
+      <div class="zoom"><button id="zIn" aria-label="Zoom in">+</button><button id="zOut" aria-label="Zoom out">−</button><button id="zFit" aria-label="Fit" style="font-size:12px">⤢</button></div>
+    </div>
+    <div class="card s4" style="max-height:min(calc(100vh - 230px),860px);min-height:460px">
+      <header><h2>Roadside units</h2><small>readings waiting in the 10 s hold</small></header>
+      <div class="gws" id="gws"></div>
+      <div id="carDetail"></div>
+      <header><h2>Vehicles</h2><small id="carCount"></small></header>
+      <div class="list" id="carList"></div>
+    </div>
+  </section>
+
+  <!-- DETECTOR -->
+  <section class="view" id="v-detector">
+    <div class="s12 stats">
+      <div class="card stat"><span class="l">Readings scored</span><span class="v fig" id="d0">0</span><span class="d" id="d0d"></span></div>
+      <div class="card stat"><span class="l">Scored suspicious</span><span class="v fig" id="d1" style="color:var(--amber)">0</span><span class="d" id="d1d"></span></div>
+      <div class="card stat"><span class="l">Cars flagged</span><span class="v fig" id="d2">0</span><span class="d" id="d2d"></span></div>
+      <div class="card stat"><span class="l">Readings kept out</span><span class="v fig" id="d3" style="color:var(--amber)">0</span><span class="d" id="d3d"></span></div>
+    </div>
+    <div class="card s12">
+      <header><h2>Every reading’s detector score</h2><div class="legend"><span><i style="background:var(--blue)"></i>Below the alarm level</span><span><i style="background:var(--amber)"></i>Suspicious</span><span id="scLegT" hidden><i class="r" style="border-color:var(--red)"></i>From an attacker (ground truth)</span><span><i class="l" style="background:var(--amber)"></i>Alarm level</span></div></header>
+      <div class="cv" style="height:300px"><canvas id="scat"></canvas></div>
+    </div>
+    <div class="card s7">
+      <header><h2>Flagged cars</h2><small id="flRule">A car is flagged when 4 of its last 6 readings are suspicious</small></header>
+      <div class="tw"><table class="t tnum"><thead><tr><th>Car</th><th>Gateway</th><th class="num">Flagged at</th><th class="num">Kept out</th><th id="thTruth">Status</th></tr></thead><tbody id="flTable"></tbody></table></div>
+    </div>
+    <div class="card s5">
+      <header><h2 id="ruleTitle">Why the car was flagged</h2></header>
+      <p class="muted" id="ruleText" style="margin:0;font-size:13px">The last six readings of the car at the moment it was flagged. Amber ones scored above the alarm level.</p>
+      <div class="rule" id="rule"></div>
+      <p class="muted" style="margin:0;font-size:12.5px">From then on its readings are quarantined, including the ones still waiting in the 10 s hold, so they never reach the ledger.</p>
+    </div>
+  </section>
+
+  <!-- LEDGER -->
+  <section class="view" id="v-ledger">
+    <div class="card s12">
+      <header><h2>The DAG, gateway by gateway</h2>
+        <div class="legend"><span><i class="r" style="border-color:var(--faint)"></i>Waiting for approvals</span><span><i class="r" style="border-color:var(--blue)"></i>Approvals so far / FT</span><span><i style="background:var(--green)"></i>Final: 3 of 3 signed</span><span><i style="background:var(--red)"></i>Holds a lie (ground truth)</span>
+        <span class="seg" id="dagWin"><button data-w="30" aria-pressed="false">30 s</button><button data-w="60" aria-pressed="true">60 s</button><button data-w="120" aria-pressed="false">120 s</button></span></div></header>
+      <div class="cv" style="height:min(46vh,440px);min-height:300px"><canvas id="dag"></canvas></div>
+    </div>
+    <div class="card s7">
+      <header><h2>Latest transactions</h2><small>Click one for its history</small></header>
+      <div class="tw"><table class="t tnum"><thead><tr><th>Transaction</th><th>Gateway</th><th class="num">Readings</th><th>Approvals / FT</th><th>Signed</th><th>Status</th><th class="num">Final after</th></tr></thead><tbody id="txTable"></tbody></table></div>
+    </div>
+    <div class="card s5">
+      <header><h2>Time to finality</h2><small id="finMed"></small></header>
+      <div class="cv" style="height:150px"><canvas id="hist"></canvas></div>
+      <div class="gws" id="reps"></div>
+      <div id="txDetail"></div>
+    </div>
+  </section>
+
+  <!-- AGENT -->
+  <section class="view" id="v-agent">
+    <div class="card s5">
+      <header><h2>Finalisation threshold</h2><small id="agName"></small></header>
+      <div class="cv dial"><canvas id="dial"></canvas></div>
+      <div class="meter"><div class="top"><span>Cars flagged (share of active cars)</span><b class="tnum" id="mA">–</b></div><div class="track" id="trA"></div><div class="scale" id="scA"></div></div>
+      <div class="meter"><div class="top"><span>Backlog (transactions not final)</span><b class="tnum" id="mB">–</b></div><div class="track" id="trB"></div><div class="scale" id="scB"></div></div>
+    </div>
+    <div class="card s7">
+      <header><h2>What the agent learned</h2><small>Its 12 situations and the FT it picks in each</small></header>
+      <div class="heat" id="heat"></div>
+      <p class="muted" style="margin:0;font-size:13px" id="agNote">Every 10 s the agent reads two numbers, finds the matching cell and applies that FT to all three gateways at once.</p>
+    </div>
+    <div class="card s7">
+      <header><h2>FT and detector alarm over the run</h2><div class="legend"><span><i class="l" style="background:var(--blue)"></i>FT</span><span><i style="background:var(--amber);opacity:.5;border-radius:2px"></i>Cars flagged</span></div></header>
+      <div class="cv" style="height:220px"><canvas id="agChart"></canvas></div>
+    </div>
+    <div class="card s5">
+      <header><h2>Decisions</h2><small>Newest first</small></header>
+      <div class="tw" style="max-height:236px;overflow:auto"><table class="t tnum"><thead><tr><th>Time</th><th class="num">Flagged</th><th class="num">Backlog</th><th class="num">FT</th></tr></thead><tbody id="decTable"></tbody></table></div>
+    </div>
+  </section>
+
+  <!-- COMPARE -->
+  <section class="view" id="v-compare">
+    <div class="s12"><p class="lead" id="cmpLead">Loading the comparison…</p><span class="muted" id="cmpSrc" style="font-size:13px"></span></div>
+    <div class="s12" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px" id="cmpCols"></div>
+    <div class="card s12">
+      <header><h2>Lies made permanent over the run</h2><div class="legend" id="cmpLeg"></div></header>
+      <div class="cv" style="height:220px"><canvas id="cmpChart"></canvas></div>
+      <p class="muted" style="margin:0;font-size:12.5px">All three replay the same live OMNeT++ recording through the real gateway: post-quantum checks, DAG and t-of-n certificates are identical; only what the gateway does with accepted readings changes. “Lies” are readings the attacker cars falsified (ground truth, never used by the gateway).</p>
+    </div>
+  </section>
+
+  </div>
+
+  <footer class="transport">
+    <div class="tbtns">
+      <button class="ib" id="bRestart" title="Restart (Home)" aria-label="Restart"><svg viewBox="0 0 16 16"><path d="M3 2h2v12H3zM14 2v12L6 8z"/></svg></button>
+      <button class="ib play" id="bPlay" title="Play or pause (Space)" aria-label="Pause"><svg viewBox="0 0 16 16" id="playIcon"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg></button>
+      <button class="ib" id="bLive" hidden title="Back to the newest event" style="width:auto;padding:0 12px;font-weight:600;font-size:12.5px">Go live</button>
+    </div>
+    <div class="seg" id="speeds" aria-label="Speed"><button data-s="1">1×</button><button data-s="2">2×</button><button data-s="5" aria-pressed="true">5×</button><button data-s="10">10×</button><button data-s="30">30×</button></div>
+    <div class="cv scrub" id="scrubBox"><canvas id="scrub"></canvas></div>
+    <div class="clock"><b id="clock">0.0 s</b><small id="clockSub">of 240 s</small></div>
+  </footer>
+</div>
+</div>
+
+<div class="tip" id="tip" hidden></div>
+<div class="loading" id="loading"><b style="font:600 18px 'Space Grotesk',system-ui">Loading the run…</b><div class="bar"><i id="lbar" style="width:0"></i></div><span class="muted" id="lmsg">0 KB</span></div>
+<script src="app.js"></script>
+</body>
+</html>

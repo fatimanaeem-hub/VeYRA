@@ -1,0 +1,9 @@
+{
+ "type": "static",
+ "FT": 4,
+ "name": "Fixed FT 4 (the best fixed threshold on the RL training runs)",
+ "epoch_s": 10,
+ "actions": [
+  4
+ ]
+}

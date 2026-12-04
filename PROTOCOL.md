@@ -184,12 +184,27 @@ finality.
 | `normal` | both | Honest | Accepted |
 | `unregistered` | HANDSHAKE | Identity never registered | REJECT at Alg. 2 line 10 |
 | `tamper` | READING | One bit flipped in transit | REJECT at AEAD |
-| `replay_fresh` | READING | Re-sends its latest captured packet | **ACCEPTED**: paper gap, no duplicate check inside the window |
+| `replay_fresh` | READING | Re-sends its latest captured packet | **ACCEPTED** in the base paper (no duplicate check inside the window). Since iteration 6: REJECT at the seen-packet cache (see below) |
 | `replay_old` | READING | Re-sends its oldest captured packet | REJECT at freshness, if older than the window |
 | `compromised` | READING | Registered, valid keys, false values | **ACCEPTED and finalised**: the gap VEYRA targets |
 
 A reading from a vehicle with no session is refused at the session lookup,
 whatever its `mode`.
+
+### Seen-packet cache (iteration 6, closes the 120 s replay gap)
+
+The base paper accepts a reading if its signature is valid and its timestamp
+is inside the freshness window (120 s). A copy of a valid packet sent again
+inside that window was therefore accepted twice. The gateway now keeps the
+SHA-256 of each accepted packet (C_ij) for the freshness window: after the
+freshness check (Alg. 3 line 6), a packet whose fingerprint was seen in the
+last 120 s is rejected as `duplicate packet (replay)`. Fingerprints older than
+the window are pruned, since the timestamp check already rejects those packets.
+Memory is bounded by the readings of the last 120 s.
+
+On by default. `--no-replay-cache` restores the base paper's behaviour, for
+comparison (`replay_fresh` is then ACCEPTED again). Code: `pqdag/network.py`
+(`Gateway.receive`), `gateway_service.py`.
 
 ## Results
 

@@ -38,6 +38,12 @@ Every reading that passes Alg. 3 is scored by the frozen LightGBM detector (dete
 when 4 of its last 6 readings are suspicious. Readings wait --hold seconds (default 10 with the detector, 0 without)
 in the gateway before Eq. 6-7 / Alg. 4 publish them; a flagged car's held and later readings are quarantined -
 kept out of BC_Data - instead of published. Without --detector-site the gateway behaves exactly as before.
+
+Iteration 6 - RL finalisation threshold (see ITER6-RL-IN-GATEWAY.md):
+    python gateway_service.py --vehicles 40 --detector-site detector/sites/cf5_vienna.json --rl
+Every 10 simulated seconds the Q-learning policy (default rl/policy_v3.json, the trained agent) sets FT for the next 10 s from the
+detector's alarm level (share of active cars flagged) and the backlog of unfinalised transactions. Without --rl,
+FT stays at the Table III value as before.
 """
 
 from __future__ import annotations
@@ -116,7 +122,8 @@ def summarise(values: list[float]) -> dict:
 class GatewayService:
     def __init__(self, ports: list[int], difficulty: int, t: int, vehicles: int,
                  freshness_s: float, out_dir: Path, quiet: bool = False,
-                 detector_site: str | None = None, hold_s: float | None = None):
+                 detector_site: str | None = None, hold_s: float | None = None,
+                 rl_policy: str | None = None, replay_cache: bool = True):
         self.sim = SimClock()
         clock.set_clock(self.sim)
         self.quiet = quiet
@@ -155,6 +162,7 @@ class GatewayService:
             if not reg["ok"]:
                 raise RuntimeError(f"could not register {g.gid}: {reg}")
             g.establish_server_key()
+            g.replay_cache = replay_cache
             self.gateways.append(g)
             self.by_port[port] = g
         self.gw_index = {g.gid: j for j, g in enumerate(self.gateways)}
@@ -195,6 +203,22 @@ class GatewayService:
         self.det_counts = {"scored": 0, "suspicious": 0, "missing_fields": 0}
         self.cars: dict[str, dict] = {}            # per vehicle: ground truth tallies + detector flag (results only)
         self.reading_final_s: list[float] = []     # reading accepted -> its transaction final (includes the hold)
+        self.last_seen: dict[str, float] = {}       # vehicle -> sim time of its last accepted reading
+
+        # Iteration 6: RL controller for FT (needs the detector: its state is the detector's alarm level).
+        self.rl = None
+        if rl_policy:
+            if self.detector is None:
+                raise ValueError("--rl needs the detector (--detector-site): the agent's state is the detector's alarm level")
+            sys.path.insert(0, str(Path(__file__).resolve().parent / "rl"))
+            from controller import FtController
+            self.rl = FtController(rl_policy)
+        self.ft_now = self.ledger.FT
+        self.rl_next = None
+        self.rl_log: list[dict] = []
+        self.exposure = 0.0                          # results only: sum over finalised txs of readings x (q/(1-q))^FT
+        self.wait_reading_s = 0.0                    # results only: honest readings accepted but not final, summed per second
+        self.last_sec = None
         for d in (self.malicious, self.honest):
             d["quarantined"] = 0
 
@@ -206,6 +230,10 @@ class GatewayService:
         self.trace.writerow(["wall_s", "sim_s", "gateway", "type", "vehicle", "mode",
                              "truth", "outcome", "stage", "proc_ms", "vehicle_ms",
                              "bytes_up", "bytes_down", "tx_id", "detail"])
+        # Iteration 6: one JSON event per line for the operator console (console/), flushed every tick so the
+        # console can follow a live run. Results only: nothing in the protocol reads it.
+        self._ev_fh = open(self.out_dir / "events.jsonl", "w")
+        self._rid = 0
 
         band = self.ledger.ft_band
         self.config = {
@@ -223,7 +251,23 @@ class GatewayService:
                 "alarm_level": self.detector.alarm, "car_rule": f"{self.detector.k} of last {self.detector.n}",
                 "features": len(self.detector.features)},
             "hold_s": self.hold_s,
+            "replay_cache": replay_cache,
+            "rl": None if not self.rl else {"policy": str(rl_policy), "name": self.rl.cfg.get("name", ""),
+                                             "epoch_s": self.rl.epoch_s, "actions": self.rl.cfg["actions"]},
         }
+        meta = dict(self.config)
+        if self.rl:
+            meta["rl_table"] = {"policy": self.rl.cfg.get("policy"), "alarm_bins": self.rl.cfg.get("alarm_bins"),
+                                "backlog_bins": self.rl.cfg.get("backlog_bins")}
+        if self.detector:
+            meta["rsu_positions"] = self.detector.site.get("rsu_positions")
+            meta["rsu_range_m"] = self.detector.site.get("rsu_range_m")
+        self._ev({"e": "meta", "config": meta, "out_dir": str(self.out_dir)})
+
+    # ---- console events (events.jsonl) -------------------------------------
+    def _ev(self, d: dict) -> None:
+        d.setdefault("t", round(self.sim.t, 4))
+        self._ev_fh.write(json.dumps(d, separators=(",", ":")) + "\n")
 
     # ---- bookkeeping ----------------------------------------------------
     def _count(self, key: str, n: int = 1) -> None:
@@ -325,6 +369,7 @@ class GatewayService:
             self._mode_outcome(mode, "handshake_ok")
             self._row(g, "HANDSHAKE", vehicle, mode, "", "ok",
                       "handover" if handover else "", proc_ms, None, up, down)
+            self._ev({"e": "hs", "gw": g.gid, "car": vehicle, "ok": 1, "ho": int(handover), "ms": round(proc_ms, 2)})
             return {"type": "HANDSHAKE_OK", "ok": True, "vehicle": vehicle, "pd": pd,
                     "gateway": g.gid, "handover": handover, "proc_ms": round(proc_ms, 3),
                     "reg_ms": round(reg_ms, 3), "bytes_up": up, "bytes_down": down,
@@ -339,6 +384,7 @@ class GatewayService:
                                             "reason": res.get("error", "")})
         self._row(g, "HANDSHAKE", vehicle, mode, "", "reject", "Alg.2 line 10",
                   proc_ms, None, None, None, "", res.get("error", ""))
+        self._ev({"e": "hs", "gw": g.gid, "car": vehicle, "ok": 0, "why": res.get("error", "")})
         self._say(f"{g.gid}: handshake REJECTED for {pd}: {res.get('error')}")
         return {"type": "REJECT", "ok": False, "of": "HANDSHAKE", "vehicle": vehicle,
                 "stage": "Alg.2 line 10", "reason": res.get("error", ""),
@@ -396,10 +442,12 @@ class GatewayService:
         self._mode_outcome(mode, "reading_accepted")
         (self.malicious if truth == "malicious" else self.honest)["accepted"] += 1
         entry = g.buffer.pop()                     # the reading Alg. 3 just buffered: it waits in `held` first
-        label = {"vehicle": vehicle, "mode": mode, "truth": truth, "t": self.sim.t}
+        self._rid += 1
+        label = {"vehicle": vehicle, "mode": mode, "truth": truth, "t": self.sim.t, "rid": self._rid}
         car = self.cars.setdefault(vehicle, {"readings": 0, "lies": 0, "first_lie_s": None, "flag_s": None,
                                              "lies_published": 0, "lies_finalised": 0, "quarantined": 0})
         car["readings"] += 1
+        self.last_seen[vehicle] = self.sim.t
         if truth == "malicious":
             car["lies"] += 1
             if car["first_lie_s"] is None:
@@ -415,10 +463,17 @@ class GatewayService:
                 n = self._purge(vehicle)
                 self._row(g, "FLAG", vehicle, mode, truth, "flagged", "detector", det_ms, None, None, None, "",
                           f"{det['recent_suspicious']} of last {self.detector.n} suspicious; {n} held readings quarantined")
+                self._ev({"e": "flag", "gw": g.gid, "car": vehicle, "truth": "attacker" if car["lies"] else "honest",
+                          "held_q": n, "k": det["recent_suspicious"], "n": self.detector.n})
                 self._say(f"{g.gid}: car {vehicle} FLAGGED by the detector "
                           f"({'attacker' if car['lies'] else 'honest'}; {n} held readings quarantined)",
                           force=not self.quiet or car["lies"] == 0)
         quarantined = self.detector is not None and self.detector.is_flagged(vehicle)
+        self._ev({"e": "rd", "gw": g.gid, "car": vehicle, "rid": self._rid, "truth": truth, "mode": mode,
+                  "x": None if x is None else round(float(x), 1), "y": None if y is None else round(float(y), 1),
+                  "v": round(speed, 2), "sc": None if not det else round(float(det["score"]), 3),
+                  "sus": None if not det else int(det["suspicious"]),
+                  "out": "quarantined" if quarantined else "held", "ms": round(proc_ms + det_ms, 2)})
         if quarantined:
             self._quarantine(label)
             self._row(g, "READING", vehicle, mode, truth, "quarantined", "detector", proc_ms + det_ms,
@@ -450,6 +505,8 @@ class GatewayService:
         return r
 
     def _quarantine(self, label: dict) -> None:
+        if "rid" in label:
+            self._ev({"e": "q", "rid": label["rid"], "car": label["vehicle"]})
         (self.malicious if label["truth"] == "malicious" else self.honest)["quarantined"] += 1
         self.cars[label["vehicle"]]["quarantined"] += 1
         self._count("readings_quarantined")
@@ -478,6 +535,60 @@ class GatewayService:
             g.buffer.append(entry)
             self.pending_labels[g.gid].append(label)
 
+    # ---- Iteration 6: RL finalisation threshold ---------------------------
+    def _rl_step(self) -> None:
+        """Every epoch_s of simulated time: read the alarm level and backlog, let the policy pick FT, apply it to
+        the shared ledger and to every gateway replica (one network-wide value, as the base paper's FT)."""
+        now = self.sim.t
+        if self.rl_next is None:
+            self.rl_next = now
+        if now + 1e-9 < self.rl_next:
+            return
+        active = [v for v, t in self.last_seen.items() if t > now - self.rl.epoch_s]
+        alarm = (sum(1 for v in active if self.detector.is_flagged(v)) / len(active)) if active else 0.0
+        if self.mode == "replicated":
+            backlog = len(self.canon) - len(self.final_done)
+        else:
+            backlog = self.ledger.stats()["pending"]
+        ft, st = self.rl.decide(alarm, backlog)
+        old = self.ft_now
+        self.ledger.set_ft(ft, "rl")
+        for r in self.replicas.values():
+            r.set_ft(ft, "rl")
+        self.ft_now = ft
+        self.rl_log.append({"sim_s": round(now, 3), "active_cars": len(active), "alarm": round(alarm, 4),
+                            "backlog": backlog, "state": list(st), "FT": ft})
+        self._row(None, "FT", "", "", "", "set", "rl", None, None, None, None, "",
+                  f"alarm {alarm:.1%} of {len(active)} cars, backlog {backlog} -> FT {ft} (was {old})")
+        self._ev({"e": "ft", "alarm": round(alarm, 4), "active": len(active),
+                  "flagged": sum(1 for v in active if self.detector.is_flagged(v)),
+                  "backlog": backlog, "state": list(st), "ft": ft, "was": old})
+        self.rl_next += self.rl.epoch_s
+        while self.rl_next <= now:
+            self.rl_next += self.rl.epoch_s
+
+    def _sample_wait(self) -> None:
+        """Results only: once per simulated second, add the honest readings that are accepted but not final (held,
+        buffered or published-not-final) - the 'waiting' term of the RL reward."""
+        sec = int(self.sim.t)
+        if self.last_sec is None:
+            self.last_sec = sec
+            return
+        h = self.honest
+        waiting = h["accepted"] - h["finalised"] - h["quarantined"]
+        while self.last_sec < sec:
+            self.wait_reading_s += waiting
+            self.last_sec += 1
+
+    def _expose(self, n_readings: int) -> None:
+        """Results only (uses ground truth): the RL baseline's takeover-risk term for this transaction,
+        readings x (q/(1-q))^FT, q = attacker share of cars active in the last 30 s (floor 0.05, cap 0.45)."""
+        now = self.sim.t
+        act = [v for v, t in self.last_seen.items() if t > now - 30.0]
+        q = (sum(1 for v in act if self.cars[v]["lies"] > 0) / len(act)) if act else 0.05
+        q = min(0.45, max(0.05, q))
+        self.exposure += n_readings * (q / (1 - q)) ** self.ft_now
+
     def _tally(self, labels: list[dict], key: str) -> None:
         for l in labels:
             if l["truth"] == "malicious" and l["vehicle"] in self.cars:
@@ -488,6 +599,8 @@ class GatewayService:
         e = res.get("error", "")
         if "unknown session" in e:
             return "Alg.3 session lookup"
+        if "duplicate" in e:
+            return "Alg.3 line 6 + seen-packet cache (replay)"
         if "freshness" in e or "timestamp" in e:
             return "Alg.3 line 6 (freshness)"
         if "authentication" in e:
@@ -500,6 +613,8 @@ class GatewayService:
                         stage, up=None) -> dict:
         self._count("readings_rejected")
         self._mode_outcome(mode, "reading_rejected")
+        self._ev({"e": "rd", "gw": g.gid, "car": vehicle, "truth": truth, "mode": mode, "out": "reject",
+                  "stage": stage, "why": reason if isinstance(reason, str) else str(reason)})
         self._row(g, "READING", vehicle, mode, truth, "reject", stage, proc_ms,
                   vehicle_ms, up, None, "", reason)
         self._say(f"{g.gid}: reading from {vehicle} [{mode}] REJECTED at {stage}: {reason}")
@@ -509,7 +624,10 @@ class GatewayService:
 
     # ---- TICK: Eq. 6-7 + Alg. 4 (publish) and Alg. 5 (finalise) ----------
     def on_tick(self, g: Gateway, msg: dict) -> dict:
+        self._sample_wait()
         self._release(g)
+        if self.rl is not None:
+            self._rl_step()
         if self.mode == "replicated":
             return self.on_tick_replicated(g, msg)
         t0 = time.perf_counter()
@@ -542,6 +660,9 @@ class GatewayService:
                 self._row(g, "PUBLISH", "", "", "", "ok", "Alg.4", None, None,
                           len(tx.ciphertext), None, tx_id,
                           f"{res['readings_used']} readings, {n_bad} malicious")
+                self._ev({"e": "pub", "gw": g.gid, "tx": tx_id, "par": list(tx.parents),
+                          "rids": [l.get("rid") for l in labels], "n": res["readings_used"], "bad": n_bad,
+                          "bytes": len(tx.ciphertext), "popqw_ms": round(res["popqw_ms"], 2)})
             else:
                 self.readings_lost += len(labels)
                 self._count("publish_failed")
@@ -556,6 +677,7 @@ class GatewayService:
             labels = self.tx_labels.get(tx.tx_id, [])
             self._tally(labels, "lies_finalised")
             self.reading_final_s += [tx.finalized_at - l["t"] for l in labels if "t" in l]
+            self._expose(len(labels))
             n_bad = sum(1 for l in labels if l["truth"] == "malicious")
             self.malicious["finalised"] += n_bad
             self.honest["finalised"] += len(labels) - n_bad
@@ -566,6 +688,8 @@ class GatewayService:
                               "cert_bytes": cert, "malicious_readings": n_bad})
             self._row(g, "FINALISE", "", "", "", "ok", "Alg.5", None, None, cert,
                       None, tx.tx_id, f"latency {latency:.3f}s, {n_bad} malicious")
+            self._ev({"e": "fin", "gw": g.gid, "tx": tx.tx_id, "lat": round(latency, 3), "bad": n_bad,
+                      "n": len(labels), "signers": [s_["gateway_id"] for s_ in tx.tpq_sig], "ft": self.ft_now})
             if n_bad:
                 first = self.malicious["finalised"] == n_bad
                 self._say(f"{tx.tx_id} FINALISED containing {n_bad} malicious "
@@ -617,6 +741,9 @@ class GatewayService:
         self._row(g, "PUBLISH", "", "", "", "ok", "Alg.4", None, None,
                   len(tx.ciphertext), None, tx_id,
                   f"{res['readings_used']} readings, {n_bad} malicious")
+        self._ev({"e": "pub", "gw": g.gid, "tx": tx_id, "par": list(tx.parents),
+                  "rids": [l.get("rid") for l in labels], "n": res["readings_used"], "bad": n_bad,
+                  "bytes": size, "popqw_ms": round(res["popqw_ms"], 2)})
         published = {"tx_id": tx_id, "readings": res["readings_used"],
                      "c_j_bytes": len(tx.ciphertext), "parents": tx.parents,
                      "popqw_ms": res["popqw_ms"], "retries": res["retries"],
@@ -643,6 +770,7 @@ class GatewayService:
         labels = self.tx_labels.get(tx_id, [])
         self._tally(labels, "lies_finalised")
         self.reading_final_s += [tx.finalized_at - l["t"] for l in labels if "t" in l]
+        self._expose(len(labels))
         n_bad = sum(1 for l in labels if l["truth"] == "malicious")
         self.malicious["finalised"] += n_bad
         self.honest["finalised"] += len(labels) - n_bad
@@ -651,6 +779,8 @@ class GatewayService:
         self._count("transactions_finalised")
         self._row(origin, "FINALISE", "", "", "", "ok", "Alg.5 (t shares)", None, None,
                   cert_bytes, None, tx_id, f"latency {latency:.3f}s, {n_bad} malicious")
+        self._ev({"e": "fin", "gw": origin.gid, "tx": tx_id, "lat": round(latency, 3), "bad": n_bad,
+                  "n": len(labels), "signers": [s_["gateway_id"] for s_ in cert], "ft": self.ft_now})
         if n_bad:
             first = self.malicious["finalised"] == n_bad
             self._say(f"{tx_id} FINALISED containing {n_bad} malicious reading(s) - "
@@ -690,6 +820,7 @@ class GatewayService:
         for tx in replica.ready_to_sign():               # FT reached in this replica
             share = sign_share(g, tx)
             replica.signed.add(tx.tx_id)
+            self._ev({"e": "sig", "gw": g.gid, "tx": tx.tx_id, "origin": tx.gateway_id})
             signed += 1
             self.repl["shares_signed"] += 1
             origin = self.by_gid[tx.gateway_id]
@@ -726,6 +857,7 @@ class GatewayService:
                "rejected": "gossip_rejected"}.get(res["status"])
         if key:
             self.repl[key] += 1
+        self._ev({"e": "gsp", "gw": g.gid, "tx": tx_id, "st": res["status"]})
         if res["status"] == "rejected":
             self._row(g, "GOSSIP", "", "", "", "reject", "Alg.4 (receiver)", proc_ms,
                       None, None, None, tx_id, res.get("reason", ""))
@@ -754,6 +886,7 @@ class GatewayService:
             self._stamp(outbox, t0)
         proc_ms = (time.perf_counter() - t0) * 1000.0
         self._time("share_verify_ms", proc_ms)
+        self._ev({"e": "shr", "gw": g.gid, "tx": tx_id, "from": signer.gid, "st": status})
         return {"type": "SIG_SHARE_OK", "ok": True, "gateway": g.gid, "tx": tx_id,
                 "status": status, "finalised": finalised, "outbox": outbox,
                 "proc_ms": round(proc_ms, 3)}
@@ -780,6 +913,7 @@ class GatewayService:
             status = "already"
         proc_ms = (time.perf_counter() - t0) * 1000.0
         self._time("final_verify_ms", proc_ms)
+        self._ev({"e": "fap", "gw": g.gid, "tx": tx_id, "st": status})
         return {"type": "FINAL_OK", "ok": True, "gateway": g.gid, "tx": tx_id,
                 "status": status, "outbox": [], "proc_ms": round(proc_ms, 3)}
 
@@ -882,6 +1016,17 @@ class GatewayService:
         out["finality_breakdown_s"] = self.finality_breakdown()
         out["reading_to_final_sim_s"] = summarise(self.reading_final_s)
         out["detector"] = self.detector_summary()
+        fts = [d["FT"] for d in self.rl_log]
+        out["rl"] = {"enabled": self.rl is not None, "decisions": len(self.rl_log),
+                     "FT_start": self.ledger.ft_band["FT"], "FT_end": self.ft_now,
+                     "FT_mean": round(sum(fts) / len(fts), 3) if fts else None,
+                     "FT_share": {str(f): round(fts.count(f) / len(fts), 3) for f in sorted(set(fts))} if fts else {},
+                     "exposure": round(self.exposure, 4), "log": self.rl_log,
+                     "policy_type": self.rl.kind if self.rl else None,
+                     # the RL reward computed on this run (same terms and weight C = 200 as in training)
+                     "score": {"wait_reading_s": round(self.wait_reading_s, 1),
+                               "lies_finalised": self.malicious["finalised"], "E": round(self.exposure, 4),
+                               "reward": round(-(self.wait_reading_s / 10 + 200 * (self.malicious["finalised"] + self.exposure)) / 100, 3)}}
         return out
 
     def detector_summary(self) -> dict:
@@ -964,6 +1109,10 @@ class GatewayService:
                 self._say(f"{g.gid}: ERROR handling {typ}: {type(e).__name__}: {e}",
                           force=True)
                 reply = {"type": "ERROR", "ok": False, "reason": f"{type(e).__name__}: {e}"}
+        if typ == "TICK":                            # console: per-gateway queue sizes, then flush for live viewers
+            self._ev({"e": "tk", "gw": g.gid, "held": len(self.held[g.gid]), "pend": reply.get("pending"),
+                      "tot": reply.get("total"), "ft": self.ft_now})
+            self._ev_fh.flush()
         if "id" in msg:
             reply["id"] = msg["id"]                  # lets the RSU match replies
         reply["sim_time"] = self.sim.t
@@ -971,6 +1120,8 @@ class GatewayService:
 
     def close(self) -> Path:
         self._trace_fh.close()
+        self._ev({"e": "end"})
+        self._ev_fh.close()
         path = self.out_dir / "summary.json"
         path.write_text(json.dumps(self.summary(), indent=2))
         reg = self.registry()
@@ -1019,6 +1170,8 @@ def serve(svc: GatewayService, host: str, ports: list[int]) -> None:
         d = c["detector"]
         print(f"  detector   : ON - {d['site_name']}, alarm level {d['alarm_level']:.3f}, car flagged at "
               f"{d['car_rule']} suspicious; readings held {c['hold_s']:g} s before publish")
+        if c.get("rl"):
+            print(f"  RL (FT)    : ON - {c['rl']['name']}; FT chosen every {c['rl']['epoch_s']:g} s from {c['rl']['actions']}")
     else:
         hold = f"; readings held {c['hold_s']:g} s" if c.get("hold_s") else ""
         print(f"  detector   : off (base pipeline){hold}")
@@ -1077,6 +1230,8 @@ def serve(svc: GatewayService, host: str, ports: list[int]) -> None:
         print(f"  sim time {s['sim_time_s']} s | txs {s['ledger']['total']} | finalised "
               f"{s['ledger']['finalized']} | rejected {s['ledger']['rejected']}")
         print(f"  malicious readings: {s['malicious_readings']}")
+        if s["rl"]["enabled"]:
+            print(f"  RL: FT mean {s['rl']['FT_mean']} over {s['rl']['decisions']} decisions {s['rl']['FT_share']}")
         if s["detector"]["enabled"]:
             dc = s["detector"]["cars"]
             print(f"  detector: {dc['attackers_flagged']}/{dc['attackers']} attacker cars and "
@@ -1107,6 +1262,13 @@ def main() -> int:
     ap.add_argument("--hold", type=float, default=None,
                     help="seconds a reading waits at the gateway before it is published (default 10 with the "
                          "detector, 0 without)")
+    ap.add_argument("--rl", nargs="?", const=str(Path(__file__).resolve().parent / "rl" / "policy_v3.json"), default=None,
+                    help="let the RL controller set FT every 10 s (optional: policy file; default rl/policy_v3.json, "
+                         "the trained agent; rl/policy_v2.json and rl/policy.json = earlier agents; rl/compare_*.json = "
+                         "fixed FT or the hand rule for comparison). Needs --detector-site")
+    ap.add_argument("--no-replay-cache", action="store_true",
+                    help="turn off the iteration-6 seen-packet cache (reproduces the base paper's gap: a captured "
+                         "reading re-sent inside the freshness window is accepted)")
     ap.add_argument("--seed", type=int, default=None,
                     help="seed for the random choice of parents (Alg. 4), so a run can be "
                          "repeated exactly; default: different every run")
@@ -1118,7 +1280,8 @@ def main() -> int:
     ports = [int(p) for p in args.ports.split(",") if p.strip()]
     svc = GatewayService(ports, args.difficulty, args.t, args.vehicles,
                          args.freshness, Path(args.out), args.quiet,
-                         detector_site=args.detector_site, hold_s=args.hold)
+                         detector_site=args.detector_site, hold_s=args.hold, rl_policy=args.rl,
+                         replay_cache=not args.no_replay_cache)
     serve(svc, args.host, ports)
     return 0
 

@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import json
 import os
+import hashlib
 import time
 from dataclasses import dataclass, field
 
@@ -252,6 +253,13 @@ class Gateway:
         self.log: list[dict] = []
         self.discarded: list[dict] = []
         self.server_key: bytes | None = None    # Sk_j, once negotiated
+        # Iteration 6 fix - seen-packet cache: Alg. 3 only checks that tso is within the freshness window, so a
+        # captured packet re-sent inside the window was accepted twice. Every accepted C_ij is remembered (by its
+        # SHA-256) for the length of the window; the same packet again is discarded. AES-GCM gives every honest
+        # packet a fresh nonce, so honest traffic never repeats. Set False to reproduce the base paper.
+        self.replay_cache = True
+        self.seen: dict[str, float] = {}         # sha256(C_ij) -> time accepted
+        self._seen_pruned = 0.0
 
     # ---- Sk_j: gateway <-> server key (Eq. 7) ---------------------------
     def establish_server_key(self) -> dict:
@@ -306,6 +314,17 @@ class Gateway:
                                    "at": clock.now()})
             return {"ok": False, "error": "timestamp outside freshness window"}
 
+        fp = None
+        if self.replay_cache:                                  # iteration 6: replay inside the window
+            now = clock.now()
+            if now - self._seen_pruned > freshness_window_s:   # forget packets older than the window
+                self.seen = {k: t for k, t in self.seen.items() if now - t <= freshness_window_s}
+                self._seen_pruned = now
+            fp = hashlib.sha256(c_ij).hexdigest()
+            if fp in self.seen and now - self.seen[fp] <= freshness_window_s:
+                self.discarded.append({"pd": pd, "why": "duplicate packet (replay)", "at": now})
+                return {"ok": False, "error": "duplicate packet inside the freshness window (replay)"}
+
         t0 = time.perf_counter()
         try:
             d_ij = crypto.sym_decrypt(key, c_ij).decode()
@@ -327,6 +346,8 @@ class Gateway:
         if len(parts) >= 6:                     # optional position (x, y)
             entry["x"], entry["y"] = float(parts[4]), float(parts[5])
         self.buffer.append(entry)
+        if fp is not None:
+            self.seen[fp] = clock.now()
         return {"ok": True, "decrypt_ms": dec_ms, "buffered": len(self.buffer),
                 "kind": parts[1], "value": float(parts[2])}
 

@@ -1,0 +1,115 @@
+{
+ "name": "VEYRA updated FT agent (tabular Q-learning, 3 agents, median vote; retrained for the gateway)",
+ "trained": "1 Dec 2026, rl/updated: same MDP, reward and settings as the 27 Nov baseline; flags from the deployed detector (4 of last 6), the gateway's 10 s hold in the ledger replay, Erlangen route0 seeds 9-10 + CF, CF2, CF3 dev sites (44 honest/attack combinations, 5,000 episodes per agent)",
+ "epoch_s": 10,
+ "actions": [
+  2,
+  3,
+  4,
+  5,
+  7,
+  10,
+  13
+ ],
+ "alarm_bins": [
+  0.03,
+  0.08,
+  0.15
+ ],
+ "backlog_bins": [
+  40,
+  100
+ ],
+ "state": "alarm = share of cars active in the last 10 s that the detector has flagged; backlog = unfinalised transactions",
+ "policy": {
+  "0,0": 3,
+  "0,1": 3,
+  "0,2": 10,
+  "1,0": 4,
+  "1,1": 10,
+  "1,2": 13,
+  "2,0": 4,
+  "2,1": 5,
+  "2,2": 13,
+  "3,0": 4,
+  "3,1": 10,
+  "3,2": 5
+ },
+ "agent_votes": {
+  "0,0": [
+   3,
+   4,
+   3
+  ],
+  "0,1": [
+   3,
+   3,
+   7
+  ],
+  "0,2": [
+   13,
+   10,
+   10
+  ],
+  "1,0": [
+   3,
+   5,
+   4
+  ],
+  "1,1": [
+   10,
+   7,
+   10
+  ],
+  "1,2": [
+   13,
+   13,
+   13
+  ],
+  "2,0": [
+   4,
+   7,
+   4
+  ],
+  "2,1": [
+   5,
+   4,
+   7
+  ],
+  "2,2": [
+   13,
+   13,
+   7
+  ],
+  "3,0": [
+   13,
+   4,
+   3
+  ],
+  "3,1": [
+   5,
+   13,
+   10
+  ],
+  "3,2": [
+   5,
+   7,
+   5
+  ]
+ },
+ "training_visits": {
+  "0,0": 152491,
+  "0,1": 56847,
+  "0,2": 5888,
+  "1,0": 1873,
+  "1,1": 2703,
+  "1,2": 331,
+  "2,0": 10513,
+  "2,1": 11664,
+  "2,2": 1208,
+  "3,0": 32294,
+  "3,1": 66071,
+  "3,2": 9966
+ },
+ "deployment_rule": "median of the three agents' greedy choices per state, fixed before any city test"
+}

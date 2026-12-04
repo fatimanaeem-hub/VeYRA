@@ -15,7 +15,9 @@ from pathlib import Path
 import pandas as pd
 
 NAMES = {"base": "Base pipeline (no detector)", "det0": "Detector, no hold",
-         "det10": "Detector + 10 s hold"}
+         "det10": "Detector + 10 s hold", "det10rl": "Detector + 10 s hold + RL, baseline agent",
+         "det10rl2": "Detector + 10 s hold + RL agent v2 (1 Dec)", "det10rl3": "Detector + 10 s hold + RL agent v3 (trained)",
+         "det10fix4": "Detector + 10 s hold + fixed FT 4", "det10rule": "Detector + 10 s hold + hand rule"}
 
 
 def site_of(config: str) -> str:
@@ -52,9 +54,9 @@ def main() -> int:
         lines += [f"## {site} - {runs} runs ({', '.join(sorted(g.config.unique()))}), seeds {g.seed.min()}-{g.seed.max()}", "",
                   "| Variant | Lies that entered the ledger | Lies finalised by end of run | Lies quarantined | "
                   "Honest readings quarantined | Honest cars flagged | Attacker cars (≥ 5 lies) caught | "
-                  "Time to flag, median / p90 | Reading → final, median / p95 |",
-                  "|---|---|---|---|---|---|---|---|---|"]
-        for v in ["base", "det0", "det10"]:
+                  "Time to flag, median / p90 | Reading → final, median / p95 | FT, mean | Takeover-risk term E |",
+                  "|---|---|---|---|---|---|---|---|---|---|---|"]
+        for v in ["base", "det0", "det10", "det10fix4", "det10rule", "det10rl", "det10rl2", "det10rl3"]:
             x = g[g.variant == v]
             if x.empty:
                 continue
@@ -68,14 +70,17 @@ def main() -> int:
                    f"{P(c['a5c'] / c['a5'])} ({c['a5c']} of {c['a5']}) | "
                    + ("- (needs the run summaries) | " if c["ttf_p50"] != c["ttf_p50"] else f"{c['ttf_p50']:.1f} s / {c['ttf_p90']:.1f} s | ")
                    if c else "- | - | - | ")
-                + f"{x.reading_to_final_p50.median():.1f} s / {x.reading_to_final_p95.median():.1f} s |")
+                + f"{x.reading_to_final_p50.median():.1f} s / {x.reading_to_final_p95.median():.1f} s |"
+                + (f" {x.FT_mean.mean():.1f} | {x.exposure.sum():.1f} |" if "FT_mean" in x and x.FT_mean.notna().all() else " - | - |"))
         errs = int(g.handler_errors.sum())
         lines += ["", f"Detector cost per reading at the gateway: median {g.detector_ms_p50.dropna().median():.2f} ms. "
                       f"Handler errors: {errs}.", ""]
     lines += ["Notes: *entered the ledger* = published in a DAG transaction (it would be finalised later even if the run "
               "ended first). Reading → final = from the gateway accepting a reading to its transaction being final "
               "(median over runs of each run's median / p95). Honest cars flagged and attackers caught are the same "
-              "car-level measures as the offline tests."]
+              "car-level measures as the offline tests. E is the RL baseline's model of the risk that a compromised "
+              "gateway rewrites finalised data: the sum over finalised transactions of readings x (q/(1-q))^FT, with q "
+              "the attacker share of active cars (lower is safer; it is a model, not a simulated attack)."]
     text = "\n".join(lines) + "\n"
     print(text)
     if a.out:

@@ -1,0 +1,17 @@
+{
+ "type": "rule",
+ "eps": 0.003,
+ "q0": 0.05,
+ "qmax": 0.45,
+ "name": "Hand rule: smallest FT with (q/(1-q))^FT <= 0.003 (eps picked on the RL training runs)",
+ "epoch_s": 10,
+ "actions": [
+  2,
+  3,
+  4,
+  5,
+  7,
+  10,
+  13
+ ]
+}

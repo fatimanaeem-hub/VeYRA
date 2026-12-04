@@ -148,6 +148,10 @@ def main() -> int:
                          "CF4-* Munich, CF5-* Vienna; or give --detector-site)")
     ap.add_argument("--detector-site", default=None, help="site file for the detector (overrides the automatic pick)")
     ap.add_argument("--hold", type=float, default=None, help="seconds readings wait before publish (default 10 with the detector)")
+    ap.add_argument("--rl", nargs="?", const="rl/policy_v3.json", default=None,
+                    help="iteration 6: the RL controller sets the finalisation threshold every 10 s (needs --detector). "
+                         "Default policy: the trained agent rl/policy_v3.json; --rl rl/policy_v2.json or rl/policy.json for "
+                         "the earlier agents, --rl rl/compare_hand_rule.json for the hand rule")
     args = ap.parse_args()
 
     project = Path(args.project)
@@ -197,6 +201,10 @@ def main() -> int:
                 extra += ["--detector-site", site]
             if args.hold is not None:
                 extra += ["--hold", str(args.hold)]
+            if args.rl:
+                if not (args.detector or args.detector_site):
+                    sys.exit("--rl needs --detector: the agent's state is the detector's alarm level")
+                extra += ["--rl", args.rl]
             svc = subprocess.Popen([args.python, "gateway_service.py", "--vehicles", str(vehicles), "--quiet",
                                     "--ports", ",".join(map(str, ports)), "--seed", str(seed)] + extra,
                                    cwd=HERE, stdout=svc_log, stderr=subprocess.STDOUT)
@@ -230,7 +238,7 @@ def main() -> int:
             print(f"    done in {row['wall_s']} s -> {new[-1].name}   "
                   f"checks {row['attack checks passed']}/6, finality p50 {row['finality p50 s']} s")
             for line in (batch / f"service-{tag}.log").read_text(errors="replace").splitlines():
-                if line.strip().startswith(("detector:", "summary  :")):
+                if line.strip().startswith(("detector:", "RL:", "summary  :")):
                     print("    gateway " + line.strip())
 
     if not rows:
